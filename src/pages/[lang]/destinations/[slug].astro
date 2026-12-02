@@ -57,7 +57,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristDestination', na
     <section class="section section--sand" aria-labelledby="h-dacts">
       <div class="container">
         <div class="section-head"><div><span class="eyebrow">{t.nav.activities}</span><h2 id="h-dacts">{fmt(t.destination.activitiesHere, { name })}</h2></div><a class="link-arrow" href={`${url(lang, 'activities')}?destination=${d.slug}`}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
-        <div class="grid grid--3">{dActs.slice(0, 6).map((a) => <ActivityCard activity={a} lang={lang} />)}</div>
+        <div class="grid grid--3">{dActs.slice(0, 9).map((a) => <ActivityCard activity={a} lang={lang} />)}</div>
       </div>
     </section>
   )}
