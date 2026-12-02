@@ -10,8 +10,10 @@ interface Props {
   lead?: string;
   image?: string;
   crumbs?: Crumb[];
+  /** Show the photo at full colour (destination pages). */
+  vivid?: boolean;
 }
-const { lang, title, eyebrow, lead, image, crumbs = [] } = Astro.props;
+const { lang, title, eyebrow, lead, image, crumbs = [], vivid = false } = Astro.props;
 const t = useTranslations(lang);
 const trail: Crumb[] = [{ label: t.nav.home, href: url(lang) }, ...crumbs];
 const site = Astro.site?.href ?? 'https://www.wellxplore.com/';
@@ -21,7 +23,7 @@ const breadcrumbLd = {
   itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: c.href ? new URL(c.href, site).href : undefined })),
 };
 ---
-<section class:list={['page-hero', { 'page-hero--plain': !image }]}>
+<section class:list={['page-hero', { 'page-hero--plain': !image, 'page-hero--vivid': vivid && image }]}>
   {image && <Img image={image} alt="" sizes="100vw" widths={[800, 1400, 2000]} eager />}
   <div class="container">
     <nav class="breadcrumbs" aria-label={t.nav.breadcrumb}>

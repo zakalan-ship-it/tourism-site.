@@ -6,9 +6,9 @@ import Icon from '../../../components/Icon.astro';
 import TourCard from '../../../components/TourCard.astro';
 import ActivityCard from '../../../components/ActivityCard.astro';
 import DestinationCard from '../../../components/DestinationCard.astro';
-import { fmt, langs, pick, url, useTranslations, type Lang } from '../../../i18n';
+import { fmt, formatPrice, langs, pick, url, useTranslations, type Lang } from '../../../i18n';
 import { destinations, regions } from '../../../data/destinations';
-import { toursFor } from '../../../data/tours';
+import { offerPrice, toursFor } from '../../../data/tours';
 import { activities } from '../../../data/activities';
 import type { Destination } from '../../../data/types';
 
@@ -19,14 +19,48 @@ const { destination: d } = Astro.props as { destination: Destination };
 const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
 const name = pick(d.name, lang);
-const dTours = toursFor(lang).filter((x) => x.destinations.includes(d.slug));
+// Tours based only here come first (shortest first), then multi-destination trips that pass through.
+const dTours = toursFor(lang)
+  .filter((x) => x.destinations.includes(d.slug))
+  .map((x, i) => ({ x, i }))
+  .sort((a, b) => (a.x.destinations.length > 1 ? 1 : 0) - (b.x.destinations.length > 1 ? 1 : 0) || a.x.days - b.x.days || a.i - b.i)
+  .map(({ x }) => x);
+const perPerson = dTours.filter((x) => x.priceFrom !== null && (x.priceUnit ?? 'person') === 'person').map((x) => (x.offer ? offerPrice(x.priceFrom!, x.offer.discount) : x.priceFrom!));
+const minPrice = perPerson.length ? Math.min(...perPerson) : null;
 const dActs = activities.filter((a) => a.destination === d.slug);
 const others = destinations.filter((x) => x.slug !== d.slug && x.region === d.region).concat(destinations.filter((x) => x.region !== d.region)).slice(0, 4);
 const gallery = d.gallery?.length ? d.gallery.slice(0, 2) : [];
 const ld = { '@context': 'https://schema.org', '@type': 'TouristDestination', name, description: pick(d.intro, lang), touristType: pick(d.tagline, lang), containedInPlace: { '@type': 'Country', name: 'Türkiye' } };
 ---
 <BaseLayout lang={lang} title={`${name} — ${pick(d.tagline, lang)}`} description={pick(d.intro, lang)} image={d.image} jsonLd={ld}>
-  <PageHero lang={lang} title={name} eyebrow={pick(regions[d.region], lang)} lead={pick(d.tagline, lang)} image={d.image} crumbs={[{ label: t.nav.destinations, href: url(lang, 'destinations') }, { label: name }]} />
+  <PageHero lang={lang} title={name} eyebrow={pick(regions[d.region], lang)} lead={pick(d.tagline, lang)} image={d.image} crumbs={[{ label: t.nav.destinations, href: url(lang, 'destinations') }, { label: name }]} vivid>
+    {dTours.length > 0 && (
+      <div class="hero__ctas">
+        <a class="btn btn--primary" href="#h-dtours">{t.destination.seeTours} <Icon name="arrow-right" /></a>
+        {minPrice !== null && <span class="badge hero-price">{fmt(t.destination.toursFrom, { price: formatPrice(minPrice, lang) })}</span>}
+      </div>
+    )}
+  </PageHero>
+
+  <section class="section" aria-labelledby="h-dtours">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">{t.nav.tours}</span><h2 id="h-dtours">{fmt(t.destination.toursHere, { name })}</h2></div></div>
+      {dTours.length ? (
+        <div class="grid grid--3">{dTours.map((x) => <TourCard tour={x} lang={lang} />)}</div>
+      ) : (
+        <div class="empty-state"><p>{t.destination.noTours}</p><a class="btn btn--primary" href={url(lang, 'inquiry')}>{t.home.privateCta}</a></div>
+      )}
+    </div>
+  </section>
+
+  {dActs.length > 0 && (
+    <section class="section section--sand" aria-labelledby="h-dacts">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">{t.nav.activities}</span><h2 id="h-dacts">{fmt(t.destination.activitiesHere, { name })}</h2></div><a class="link-arrow" href={`${url(lang, 'activities')}?destination=${d.slug}`}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
+        <div class="grid grid--3">{dActs.slice(0, 6).map((a) => <ActivityCard activity={a} lang={lang} />)}</div>
+      </div>
+    </section>
+  )}
 
   <section class="section">
     <div class="container split">
@@ -64,27 +98,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristDestination', na
     </div>
   </section>
 
-  <section class="section section--sand" aria-labelledby="h-dtours">
-    <div class="container">
-      <div class="section-head"><div><span class="eyebrow">{t.nav.tours}</span><h2 id="h-dtours">{fmt(t.destination.toursHere, { name })}</h2></div></div>
-      {dTours.length ? (
-        <div class="grid grid--3">{dTours.map((x) => <TourCard tour={x} lang={lang} />)}</div>
-      ) : (
-        <div class="empty-state"><p>{t.destination.noTours}</p><a class="btn btn--primary" href={url(lang, 'inquiry')}>{t.home.privateCta}</a></div>
-      )}
-    </div>
-  </section>
-
-  {dActs.length > 0 && (
-    <section class="section" aria-labelledby="h-dacts">
-      <div class="container">
-        <div class="section-head"><div><span class="eyebrow">{t.nav.activities}</span><h2 id="h-dacts">{fmt(t.destination.activitiesHere, { name })}</h2></div><a class="link-arrow" href={`${url(lang, 'activities')}?destination=${d.slug}`}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
-        <div class="grid grid--3">{dActs.slice(0, 3).map((a) => <ActivityCard activity={a} lang={lang} />)}</div>
-      </div>
-    </section>
-  )}
-
-  <section class="section section--paper" aria-labelledby="h-more">
+  <section class="section section--sand" aria-labelledby="h-more">
     <div class="container">
       <div class="section-head"><div><span class="eyebrow">{t.nav.destinations}</span><h2 id="h-more">{t.nav.allDestinations}</h2></div><a class="link-arrow" href={url(lang, 'destinations')}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
       <div class="dest-row dest-row--4">{others.map((o) => <DestinationCard destination={o} lang={lang} />)}</div>

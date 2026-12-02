@@ -313,6 +313,8 @@ const zh: UI = {
     tabs: '线路信息',
   },
   destination: {
+    toursFrom: '线路每人{price}起',
+    seeTours: '查看线路与价格',
     eyebrow: '目的地',
     attractions: '必游景点',
     bestTime: '最佳旅行时间',

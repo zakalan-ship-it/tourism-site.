@@ -311,6 +311,8 @@ const en = {
     tabs: 'Tour sections',
   },
   destination: {
+    toursFrom: 'Tours from {price} per person',
+    seeTours: 'See tours & prices',
     eyebrow: 'Destination',
     attractions: 'Top attractions',
     bestTime: 'Best time to visit',
