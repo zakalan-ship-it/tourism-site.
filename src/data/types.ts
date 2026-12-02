@@ -81,6 +81,8 @@ export interface Tour {
   featured?: boolean;
   /** Who guides this tour, if not Mesut or Özlem in person (e.g. partner guides in Cappadocia). */
   ledBy?: L;
+  /** Named stops shown as picture cards (e.g. the photo tour). image only where we have a real photo of that place. */
+  stops?: { name: L; text: L; image?: ImageKey }[];
   /** Languages the tour is offered in (default: all). E.g. ['zh'] for Chinese-only products. */
   langs?: Lang[];
 }

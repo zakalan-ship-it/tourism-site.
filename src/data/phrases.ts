@@ -28,7 +28,7 @@ export const phrases: Record<string, L> = {
   flightCertificate: { en: 'Flight certificate and celebration drink', zh: '飞行证书及庆祝饮品' },
 
   guideOnly8h: { en: 'Your private licensed Mandarin-speaking guide (Mesut or Özlem) for about 8 hours', zh: '专属持证中文导游（Mesut 或 Özlem）全程讲解，约8小时' },
-  guideOnly2d: { en: 'Your private licensed Mandarin-speaking guide (Mesut or Özlem) for 2 days, about 8 hours a day', zh: '专属持证中文导游（Mesut 或 Özlem）两天全程讲解，每天约8小时' },
+  guide2d: { en: 'Your private licensed guide (Mesut or Özlem) in English or Chinese for 2 days, about 8 hours a day', zh: '专属持证导游（Mesut 或 Özlem）两天全程中英文讲解，每天约8小时' },
   ticketAdvice: { en: 'Advice on buying entrance tickets online in advance, and timing to avoid the longest queues', zh: '协助提前在线购买门票，并合理安排时间避开长队' },
   transportGuidance: { en: 'Your guide travels with you by tram, ferry and on foot', zh: '导游陪同您乘坐电车、渡轮并步行游览' },
   restaurantTips: { en: 'Recommendations for local restaurants — no tourist-factory restaurants', zh: '推荐地道本地餐厅——不去团餐“工厂”餐厅' },

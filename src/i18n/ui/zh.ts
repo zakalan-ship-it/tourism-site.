@@ -282,6 +282,8 @@ const zh: UI = {
     sameLocation: '上车地点和下车地点不能相同。',
   },
   tour: {
+    stops: '行程站点',
+    stopsLead: '每个地方想停多久就停多久——导游会根据光线安排最佳顺序。',
     overview: '行程概览',
     itinerary: '每日行程',
     dayN: '第{n}天',

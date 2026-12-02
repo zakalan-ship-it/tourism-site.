@@ -146,7 +146,7 @@ await test('floating chat button is not covered by anything (e.g. a host badge)'
   }
 });
 
-await test('Istanbul day tours lead the homepage; Chinese-only 2-day tour; date rules; safe language switch', async () => {
+await test('Istanbul day tours lead the homepage; 2-day tour in both languages; photo stops; date rules; safe language switch', async () => {
   const page = await newPage();
   for (const l of ['en', 'zh']) {
     await page.goto(`${BASE}/${l}/`);
@@ -156,11 +156,14 @@ await test('Istanbul day tours lead the homepage; Chinese-only 2-day tour; date 
   await page.goto(`${BASE}/en/tours/istanbul-bosphorus-private-car-tour/`);
   assert((await page.textContent('.price-box')).includes('$450'), 'car tour $450');
   await page.goto(`${BASE}/en/tours/`);
-  assert((await page.locator('a[href*="istanbul-2-day-private-guide"]').count()) === 0, '2-day guide tour not listed in English');
+  assert((await page.locator('a[href*="istanbul-2-day-private-guide"]').count()) > 0, '2-day guide tour listed in English');
   await page.goto(`${BASE}/zh/tours/istanbul-2-day-private-guide/`);
   await page.click('.lang-switch__btn');
   await page.click('#lang-menu a[hreflang="en"]');
-  await page.waitForURL('**/en/tours/');
+  await page.waitForURL('**/en/tours/istanbul-2-day-private-guide/');
+  await page.goto(`${BASE}/en/tours/istanbul-photo-tour-private-car/`);
+  assert((await page.locator('#stops .stop').count()) === 9, 'photo tour shows nine stops');
+  assert((await page.textContent('.page-hero__meta')).includes('Istanbul'), 'destination in hero');
   await page.goto(`${BASE}/zh/tours/istanbul-old-city-private-guide-day/`);
   assert((await page.textContent('.price-box')).includes('$250'), 'walking tour $250');
   await page.fill('#date-check', '2027-06-08'); // Tuesday — Topkapı closed

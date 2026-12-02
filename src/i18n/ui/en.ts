@@ -280,6 +280,8 @@ const en = {
     sameLocation: 'Pickup and drop-off must be different.',
   },
   tour: {
+    stops: 'Stops on this tour',
+    stopsLead: 'Stay as long as you like at each one — your guide sets the order for the best light.',
     overview: 'Overview',
     itinerary: 'Day-by-day itinerary',
     dayN: 'Day {n}',

@@ -38,6 +38,7 @@ const dep = tour.departures;
 const weekdayNames = dep?.weekdays?.map((d) => t.weekday[d - 1]);
 const sections = [
   ['overview', tt.overview],
+  ...(tour.stops?.length ? [['stops', tt.stops]] : []),
   ['itinerary', tt.itinerary],
   ['included', `${tt.included} / ${tt.excluded}`],
   ...(tour.hotels?.length ? [['hotels', tt.hotels]] : []),
@@ -63,6 +64,7 @@ const waText = `${t.tour.inquireTitle}: ${title}`;
 <BaseLayout lang={lang} availableLangs={tour.langs} title={title} description={pick(tour.summary, lang)} image={tour.image} jsonLd={ld}>
   <PageHero lang={lang} title={title} eyebrow={t.tourCategory[tour.category]} lead={pick(tour.summary, lang)} image={tour.image} crumbs={[{ label: t.nav.tours, href: url(lang, 'tours') }, { label: title }]} vivid>
     <div class="page-hero__meta">
+      <span class="badge"><Icon name="pin" />{places.map((p) => pick(p!.name, lang)).join(' · ')}</span>
       <span class="badge"><Icon name="clock" />{durationText}</span>
       <span class="badge"><Icon name="users" />{t.tourType[tour.type]}</span>
       {tour.maxGroup && <span class="badge"><Icon name="user" />{fmt(t.common.upTo, { n: tour.maxGroup })}</span>}
@@ -98,6 +100,25 @@ const waText = `${t.tour.inquireTitle}: ${title}`;
           {places.map((p) => <a class="chip" href={url(lang, `destinations/${p!.slug}`)}><Icon name="pin" />{pick(p!.name, lang)}</a>)}
         </div>
       </section>
+
+      {tour.stops && tour.stops.length > 0 && (
+        <section class="detail-section" id="stops" aria-labelledby="h-stops">
+          <h2 id="h-stops">{tt.stops}</h2>
+          <p style="margin-top:-6px">{tt.stopsLead}</p>
+          <ol class="stops">
+            {tour.stops.map((st, i) => (
+              <li class:list={['stop', { 'stop--noimg': !st.image }]}>
+                {st.image ? <Img image={st.image} alt={pick(st.name, lang)} sizes="(max-width: 640px) 100vw, 260px" widths={[400, 600]} /> : <div class="stop__ph" aria-hidden="true"><Icon name="pin" /></div>}
+                <div class="stop__body">
+                  <span class="stop__num">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{pick(st.name, lang)}</h3>
+                  <p>{pick(st.text, lang)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <section class="detail-section" id="itinerary" aria-labelledby="h-itin">
         <h2 id="h-itin">{tt.itinerary}</h2>

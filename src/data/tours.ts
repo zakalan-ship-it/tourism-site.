@@ -167,6 +167,17 @@ export const tours: Tour[] = [
       { en: 'The red tram on İstiklal Street and the Galata Tower', zh: '独立大街的红色电车与加拉塔塔' },
       { en: 'The colourful houses of Balat', zh: '巴拉特的彩色房屋' },
     ],
+    stops: [
+      { name: { en: 'Seven Hills Restaurant terrace', zh: '七丘餐厅（Seven Hills）露台' }, text: { en: 'The classic rooftop shot: Hagia Sophia and the Blue Mosque side by side, with the sea behind.', zh: '经典屋顶机位：圣索菲亚与蓝色清真寺同框，背景是大海。' }, image: 'istanbul-hagia-sophia' },
+      { name: { en: 'Ortaköy', zh: '奥塔科伊' }, text: { en: 'The baroque mosque right on the water, under the Bosphorus Bridge.', zh: '紧邻海水的巴洛克风格清真寺，就在博斯普鲁斯大桥下。' }, image: 'ortakoy' },
+      { name: { en: '212 restaurant, Sirkeci', zh: '锡尔凯吉212餐厅' }, text: { en: 'A favourite photo stop in old Sirkeci, near the historic railway station.', zh: '锡尔凯吉老城区的人气拍照点，靠近历史悠久的火车站。' } },
+      { name: { en: 'Konak Café', zh: 'Konak咖啡馆' }, text: { en: 'A café stop with Turkish coffee and a photogenic setting.', zh: '来一杯土耳其咖啡，环境很出片。' } },
+      { name: { en: 'İstiklal Street tram', zh: '独立大街复古电车' }, text: { en: 'The red nostalgic tram rolling down Istanbul’s busiest street.', zh: '红色复古电车驶过伊斯坦布尔最热闹的街道。' }, image: 'istanbul-tram' },
+      { name: { en: 'Galata', zh: '加拉塔' }, text: { en: 'Galata Tower and the steep, characterful streets around it.', zh: '加拉塔塔及周边充满特色的坡道老街。' }, image: 'istanbul-galata' },
+      { name: { en: 'Barnathan Hotel', zh: 'Barnathan酒店' }, text: { en: 'A stylish stop for city views and portraits.', zh: '时尚的拍照点，适合拍城市风景和人像。' } },
+      { name: { en: 'Arnavutköy pier', zh: '阿尔纳武特柯伊码头' }, text: { en: 'Wooden Ottoman mansions lining the Bosphorus — one of its prettiest villages.', zh: '博斯普鲁斯沿岸的奥斯曼木质宅邸——海峡最美的村落之一。' }, image: 'arnavutkoy' },
+      { name: { en: 'Balat', zh: '巴拉特' }, text: { en: 'Steep lanes of colourful houses, old churches and cafés.', zh: '彩色房屋林立的坡道小巷、古老教堂和咖啡馆。' }, image: 'balat' },
+    ],
     itinerary: [
       {
         title: { en: 'Nine photo stops (about 8 hours)', zh: '九个拍照点（约8小时）' },
@@ -184,7 +195,6 @@ export const tours: Tour[] = [
       'bigGroups',
     ],
   },
-  // ---- Chinese-only, guide-only Istanbul days (what most Chinese inquiries ask for) ----
   // ---- Cappadocia day tours (run with licensed partner guides based in Cappadocia) ----
   {
     slug: 'cappadocia-red-tour',
@@ -313,7 +323,6 @@ export const tours: Tour[] = [
   },
   {
     slug: 'istanbul-2-day-private-guide',
-    langs: ['zh'],
     featured: true,
     category: 'cultural',
     type: 'private',
@@ -327,13 +336,13 @@ export const tours: Tour[] = [
     departures: { from: '2026-11-18', to: '2027-12-30', weekdays: [1, 3, 4, 5] },
     image: 'istanbul-hagia-sophia',
     gallery: ['topkapi', 'bosphorus-ferry', 'istanbul-galata'],
-    title: { en: 'Istanbul in 2 Days — Private Chinese-Speaking Guide', zh: '伊斯坦布尔两日游 · 私人中文导游' },
+    title: { en: 'Istanbul in 2 Days — Private Guide', zh: '伊斯坦布尔两日游 · 私人中文导游' },
     summary: {
-      en: 'Day 1: Topkapı Palace, Hagia Sophia, the Hippodrome, the Blue Mosque and the Basilica Cistern. Day 2: the Grand Bazaar, a Bosphorus boat tour, Dolmabahçe Palace, İstiklal Street and Galata — with your own licensed Mandarin-speaking guide.',
+      en: 'Day 1: Topkapı Palace, Hagia Sophia, the Hippodrome, the Blue Mosque and the Basilica Cistern. Day 2: the Grand Bazaar, a Bosphorus boat tour, Dolmabahçe Palace, İstiklal Street and Galata — with your own licensed guide, in English or Chinese.',
       zh: '第一天：托普卡帕宫、圣索菲亚、古竞技场、蓝色清真寺和地下水宫；第二天：大巴扎、博斯普鲁斯海峡游船、多尔玛巴赫切宫、独立大街和加拉塔——专属持证中文导游全程陪同。',
     },
     overview: {
-      en: 'The two days most of our Chinese guests ask for. Mesut or Özlem guides you privately in Mandarin, you buy your own tickets (we help you book them in advance) and eat where you like. We move by tram, ferry and on foot — the way locals do — and keep the pace comfortable. $480 for both days instead of $500.',
+      en: 'The two days most of our guests ask for. Mesut or Özlem guides you privately in English or Chinese, you buy your own tickets (we help you book them in advance) and eat where you like. We move by tram, ferry and on foot — the way locals do — and keep the pace comfortable. $480 for both days instead of $500.',
       zh: '我们的中文客人最常预订的两日行程。Mesut 或 Özlem 全程中文私人讲解，门票自行购买（我们协助提前预订），餐厅自由选择。我们像本地人一样乘电车、渡轮并步行游览，节奏舒适。两天合计480美元（原价500美元）。',
     },
     highlights: [
@@ -358,7 +367,7 @@ export const tours: Tour[] = [
         },
       },
     ],
-    included: ['guideOnly2d', 'ticketAdvice', 'transportGuidance', 'restaurantTips'],
+    included: ['guide2d', 'ticketAdvice', 'transportGuidance', 'restaurantTips'],
     excluded: ['entranceTickets', 'cruiseTicket', 'mealsExcluded', 'publicTransport', 'guideTips'],
     important: [{ en: 'Topkapı Palace is closed on Tuesdays, the Grand Bazaar on Sundays and Dolmabahçe Palace on Mondays — so this tour starts on a Monday, Wednesday, Thursday or Friday.', zh: '托普卡帕宫周二闭馆，大巴扎周日休市，多尔玛巴赫切宫周一闭馆——因此本行程请于周一、周三、周四或周五出发。' }, 'hagiaSophiaVisit', 'dressCode', 'extraGuests'],
   },
