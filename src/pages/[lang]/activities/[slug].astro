@@ -32,7 +32,7 @@ const ld = {
 };
 ---
 <BaseLayout lang={lang} title={title} description={pick(a.summary, lang)} image={a.image} jsonLd={ld}>
-  <PageHero lang={lang} title={title} eyebrow={t.activityCategory[a.category]} lead={pick(a.summary, lang)} image={a.image} crumbs={[{ label: t.nav.activities, href: url(lang, 'activities') }, { label: title }]}>
+  <PageHero lang={lang} title={title} eyebrow={t.activityCategory[a.category]} lead={pick(a.summary, lang)} image={a.image} crumbs={[{ label: t.nav.activities, href: url(lang, 'activities') }, { label: title }]} vivid>
     <div class="page-hero__meta">
       <span class="badge"><Icon name="clock" />{hoursLabel(lang, a.hours)}</span>
       <span class="badge"><Icon name="pin" />{place}</span>

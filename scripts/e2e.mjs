@@ -153,7 +153,7 @@ await test('Istanbul day tours lead the homepage; Chinese-only 2-day tour; date 
     const homeTours = await page.locator('[aria-labelledby="tours-title"] h3 a').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
     assert(homeTours[0].includes('istanbul-old-city-private-guide-day') && homeTours.some((h) => h.includes('express')), `Istanbul day tours on /${l}/`);
   }
-  await page.goto(`${BASE}/en/tours/istanbul-bosphorus-balat-private-car-tour/`);
+  await page.goto(`${BASE}/en/tours/istanbul-bosphorus-private-car-tour/`);
   assert((await page.textContent('.price-box')).includes('$450'), 'car tour $450');
   await page.goto(`${BASE}/en/tours/`);
   assert((await page.locator('a[href*="istanbul-2-day-private-guide"]').count()) === 0, '2-day guide tour not listed in English');

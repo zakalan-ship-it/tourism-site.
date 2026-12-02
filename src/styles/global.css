@@ -497,7 +497,7 @@ body.menu-open .site-header .brand__logo--light { display: none; }
 .page-hero--vivid .hero__ctas { align-items: center; }
 .hero-price { background: rgba(255, 255, 255, 0.16); color: #fff; backdrop-filter: blur(6px); font-size: 0.95rem; padding: 10px 16px; }
 #h-dtours { scroll-margin-top: calc(var(--header-h) + 24px); }
-.page-hero--vivid::after { background: linear-gradient(180deg, rgba(10, 20, 26, 0.45) 0%, rgba(10, 20, 26, 0) 22%), linear-gradient(0deg, rgba(10, 20, 26, 0.78) 0%, rgba(10, 20, 26, 0.35) 30%, rgba(10, 20, 26, 0) 55%); }
+.page-hero--vivid::after { background: linear-gradient(180deg, rgba(10, 20, 26, 0.45) 0%, rgba(10, 20, 26, 0) 22%), linear-gradient(0deg, rgba(10, 20, 26, 0.78) 0%, rgba(10, 20, 26, 0.35) 30%, rgba(10, 20, 26, 0) 55%), linear-gradient(90deg, rgba(10, 20, 26, 0.45) 0%, rgba(10, 20, 26, 0) 60%); }
 .page-hero--vivid h1, .page-hero--vivid .lead, .page-hero--vivid .breadcrumbs { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45); }
 .page-hero__meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .page-hero__meta .badge { background: rgba(255, 255, 255, 0.14); color: #fff; backdrop-filter: blur(6px); }

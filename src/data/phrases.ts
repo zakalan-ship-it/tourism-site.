@@ -59,7 +59,6 @@ export const phrases: Record<string, L> = {
   publicTransport: { en: 'Public transport fares (tram, ferry; about $1–2 per ride) and taxis', zh: '公共交通费用（电车、渡轮，每次约1–2美元）及出租车费' },
   extraGuests: { en: 'Groups of more than 6, or more than 8 hours: price on request', zh: '超过6人或超过8小时：价格另询' },
   cruiseTicket: { en: 'Bosphorus cruise ticket (about $10–25 per person, depending on the boat)', zh: '博斯普鲁斯游船船票（每人约10–25美元，视船型而定）' },
-  pierreLotiCable: { en: 'Pierre Loti cable car (optional, a few dollars)', zh: '皮埃尔·洛蒂山缆车（自选，费用很低）' },
   bigGroups: { en: 'Groups of more than 6 or extra hours: price on request', zh: '超过6人或超时：价格另询' },
   capBalloonExtra: { en: 'Hot air balloon flight (optional, bookable with us)', zh: '热气球飞行（自选，可通过我们预订）' },
   // Important

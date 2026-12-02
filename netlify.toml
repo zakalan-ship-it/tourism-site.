@@ -21,3 +21,14 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Renamed tour (Balat and Pierre Loti removed).
+[[redirects]]
+  from = "/en/tours/istanbul-bosphorus-balat-private-car-tour/*"
+  to = "/en/tours/istanbul-bosphorus-private-car-tour/"
+  status = 301
+
+[[redirects]]
+  from = "/zh/tours/istanbul-bosphorus-balat-private-car-tour/*"
+  to = "/zh/tours/istanbul-bosphorus-private-car-tour/"
+  status = 301

@@ -61,7 +61,7 @@ const ld = {
 const waText = `${t.tour.inquireTitle}: ${title}`;
 ---
 <BaseLayout lang={lang} availableLangs={tour.langs} title={title} description={pick(tour.summary, lang)} image={tour.image} jsonLd={ld}>
-  <PageHero lang={lang} title={title} eyebrow={t.tourCategory[tour.category]} lead={pick(tour.summary, lang)} image={tour.image} crumbs={[{ label: t.nav.tours, href: url(lang, 'tours') }, { label: title }]}>
+  <PageHero lang={lang} title={title} eyebrow={t.tourCategory[tour.category]} lead={pick(tour.summary, lang)} image={tour.image} crumbs={[{ label: t.nav.tours, href: url(lang, 'tours') }, { label: title }]} vivid>
     <div class="page-hero__meta">
       <span class="badge"><Icon name="clock" />{durationText}</span>
       <span class="badge"><Icon name="users" />{t.tourType[tour.type]}</span>
