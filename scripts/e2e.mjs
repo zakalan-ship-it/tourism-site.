@@ -228,7 +228,8 @@ await test('experience category chips filter the list', async () => {
   assert(cats.length === 2 && cats.every((c) => c === 'bosphorus'), `got ${cats}`);
   assert(page.url().includes('category=bosphorus'), 'URL updated');
   await page.goto(`${BASE}/en/activities/?category=balloon`);
-  assert((await visibleCards(page).count()) === 1, 'deep link works');
+  const bcats = await visibleCards(page).evaluateAll((els) => els.map((e) => e.dataset.category));
+  assert(bcats.length >= 1 && bcats.every((c) => c === 'balloon'), 'deep link works');
   await page.context().close();
 });
 

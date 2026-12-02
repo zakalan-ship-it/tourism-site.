@@ -84,7 +84,7 @@ const waText = `${t.tour.inquireTitle}: ${title}`;
         </div>
         <h2 id="h-overview" style="margin-top:36px">{tt.overview}</h2>
         <p class="lead">{pick(tour.overview, lang)}</p>
-        <p class="led-by"><Icon name="user" />{tt.ledBy}</p>
+        <p class="led-by"><Icon name="user" />{tour.ledBy ? pick(tour.ledBy, lang) : tt.ledBy}</p>
         <dl class="facts">
           <div><dt>{t.common.duration}</dt><dd>{durationText}</dd></div>
           <div><dt>{t.common.type}</dt><dd>{t.tourType[tour.type]}</dd></div>
@@ -197,7 +197,7 @@ const waText = `${t.tour.inquireTitle}: ${title}`;
           <li><Icon name="clock" />{durationText}</li>
           <li><Icon name="pin" />{places.map((p) => pick(p!.name, lang)).join(' · ')}</li>
           <li><Icon name="calendar" />{dep ? (weekdayNames ? fmt(tt.weekdays, { days: joinList(lang, weekdayNames) }) : tt.daily) : tt.onRequest}</li>
-          <li><Icon name="user" />{tt.ledBy}</li>
+          <li><Icon name="user" />{tour.ledBy ? pick(tour.ledBy, lang) : tt.ledBy}</li>
           <li><Icon name="bag" />{tt.noShopping}</li>
           <li><Icon name="shield" />{t.form.notice}</li>
         </ul>

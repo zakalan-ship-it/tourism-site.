@@ -33,6 +33,9 @@ const offerItems = [
   ...activities.filter((x) => x.offer).map((x) => ({ kind: 'activity' as const, item: x })),
 ].slice(0, 3);
 const istanbulActs = activities.filter((a) => a.destination === 'istanbul').slice(0, 4);
+// Cappadocia: the day tours plus the balloon flight.
+const capTours = lt.filter((x) => x.days === 1 && x.destinations.length === 1 && x.destinations[0] === 'cappadocia');
+const capBalloon = activities.find((a) => a.slug === 'cappadocia-hot-air-balloon');
 const cultural = lt.filter((x) => (x.category === 'historical' || x.category === 'cultural') && !popular.includes(x)).slice(0, 3);
 const trustIcons = ['award', 'bag', 'users', 'route'];
 // Chinese visitors meet their Chinese-speaking guide first.
@@ -183,6 +186,38 @@ const whyIcons = ['pin', 'globe', 'route', 'briefcase'];
           ))}
         </div>
         <a class="btn btn--primary" href={`${url(lang, 'activities')}?destination=istanbul`}>{t.nav.allActivities} <Icon name="arrow-right" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cappadocia -->
+  <section class="section section--sand" aria-labelledby="cap-title">
+    <div class="container split split--reverse">
+      <div class="split__media reveal">
+        <Img image="cappadocia-balloons" alt={h.cappadociaTitle} sizes="(max-width: 900px) 90vw, 560px" widths={[500, 800, 1100]} />
+        <Img image="goreme" alt="" class="img-frame--small" sizes="240px" widths={[300, 500]} />
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">{h.cappadociaEyebrow}</span>
+        <h2 id="cap-title">{h.cappadociaTitle}</h2>
+        <p class="lead">{h.cappadociaText}</p>
+        <div class="mini-list">
+          {capTours.map((x) => (
+            <a class="mini" href={url(lang, `tours/${x.slug}`)}>
+              <Img image={x.image} alt="" sizes="92px" widths={[200]} />
+              <div><h3>{pick(x.title, lang)}</h3><p>{t.common.fullDay} · {t.tourType[x.type]}</p></div>
+              <Price lang={lang} amount={x.priceFrom} offer={x.offer} unit={x.priceUnit} />
+            </a>
+          ))}
+          {capBalloon && (
+            <a class="mini" href={url(lang, `activities/${capBalloon.slug}`)}>
+              <Img image={capBalloon.image} alt="" sizes="92px" widths={[200]} />
+              <div><h3>{pick(capBalloon.title, lang)}</h3><p>{hoursLabel(lang, capBalloon.hours)} · {t.activityCategory[capBalloon.category]}</p></div>
+              <Price lang={lang} amount={capBalloon.priceFrom} offer={capBalloon.offer} unit={capBalloon.priceUnit} />
+            </a>
+          )}
+        </div>
+        <a class="btn btn--primary" href={url(lang, 'destinations/cappadocia')}>{h.cappadociaCta} <Icon name="arrow-right" /></a>
       </div>
     </div>
   </section>

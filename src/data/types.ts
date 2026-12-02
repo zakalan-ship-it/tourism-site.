@@ -79,6 +79,8 @@ export interface Tour {
   gallery?: ImageKey[];
   offer?: Offer;
   featured?: boolean;
+  /** Who guides this tour, if not Mesut or Özlem in person (e.g. partner guides in Cappadocia). */
+  ledBy?: L;
   /** Languages the tour is offered in (default: all). E.g. ['zh'] for Chinese-only products. */
   langs?: Lang[];
 }
