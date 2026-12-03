@@ -12,8 +12,8 @@ const t = useTranslations(lang);
 const b = t.business;
 const image = 'business-fair';
 const icons = ['globe', 'car', 'hotel', 'briefcase'];
-/** USD per day: interpreter; Mercedes Vito with driver for fair transfers (larger vans quoted). */
-const prices = [250, 200];
+/** USD, same order as t.business.priceItems: interpreter per 8-h day, Vito with driver per 8-h day, extra hour interpreter, extra hour Vito. Larger vans quoted. */
+const prices = [250, 200, 20, 30];
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'Service',
