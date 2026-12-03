@@ -24,7 +24,7 @@ export interface Destination {
   featured?: boolean;
 }
 
-export type TourCategory = 'cultural' | 'historical' | 'nature' | 'combined';
+export type TourCategory = 'cultural' | 'historical' | 'nature' | 'food' | 'combined';
 export type TourType = 'group' | 'private' | 'day';
 /** Meal codes: B = breakfast, L = lunch, D = dinner */
 export type Meal = 'B' | 'L' | 'D';

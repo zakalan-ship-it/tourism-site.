@@ -88,6 +88,7 @@ const zh: UI = {
     cultural: '人文',
     historical: '历史',
     nature: '自然与海岸',
+    food: '美食品鉴',
     combined: '全景大环线',
   },
   activityCategory: {

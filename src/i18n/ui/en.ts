@@ -86,6 +86,7 @@ const en = {
     cultural: 'Cultural',
     historical: 'Historical',
     nature: 'Nature & coast',
+    food: 'Food & tasting',
     combined: 'Grand tours',
   },
   activityCategory: {
