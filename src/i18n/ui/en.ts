@@ -350,7 +350,7 @@ const en = {
     servicesTitle: 'What we arrange for you',
     services: [
       { title: 'Chinese & English interpreters', text: 'Mandarin ⇄ Turkish ⇄ English at your stand, in supplier and buyer meetings, at factory visits and business dinners. $250 per day.' },
-      { title: 'Airport & venue transfers', text: 'Met at arrivals, then a private car with driver between your hotel and the fair every day — $200 per day, no queues for taxis at closing time.' },
+      { title: 'Airport & venue transfers', text: 'Met at arrivals, then a Mercedes Vito with driver between your hotel and the fair every day — $200 per day for up to 6 guests, larger vans on request.' },
       { title: 'Hotels near the venue', text: 'Fair weeks fill Istanbul’s hotels fast. We book rooms close to your venue or in the city centre, in the category you choose.' },
       { title: 'Meetings, visits & evenings', text: 'Help with visits to factories and showrooms, restaurant bookings, and a city tour or Bosphorus cruise to relax after the fair.' },
     ],
@@ -369,10 +369,10 @@ const en = {
       { title: 'Arrive and focus on business', text: 'Your interpreter and driver are ready from day one. One contact on WhatsApp or WeChat for everything.' },
     ],
     pricingTitle: 'Pricing',
-    pricingText: 'Hotels, factory visits, dinners and other services are quoted for your dates. Book early for big fair weeks.',
+    pricingText: 'One price per day. Larger vans for bigger groups, hotels, factory visits, dinners and other services are quoted for your dates. Book early for big fair weeks.',
     priceItems: [
       { label: 'Chinese or English interpreter', unit: 'per day' },
-      { label: 'Private car with driver for daily transfers', unit: 'per day' },
+      { label: 'Mercedes Vito with driver for daily transfers (up to 6 guests)', unit: 'per day' },
     ],
     formTitle: 'Request a quote for your fair or convention',
     homeText: 'In Istanbul for a trade fair or convention? Chinese and English interpreters ($250 a day), daily transfers and hotels — arranged by one team.',
