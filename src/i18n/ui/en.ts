@@ -282,7 +282,7 @@ const en = {
   },
   tour: {
     stops: 'Stops on this tour',
-    stopsLead: 'Stay as long as you like at each one — your guide sets the order for the best light.',
+    stopsLead: 'Each stop in order, with what you will see or taste and the story behind it.',
     overview: 'Overview',
     itinerary: 'Day-by-day itinerary',
     dayN: 'Day {n}',

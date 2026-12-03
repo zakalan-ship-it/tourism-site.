@@ -284,7 +284,7 @@ const zh: UI = {
   },
   tour: {
     stops: '行程站点',
-    stopsLead: '每个地方想停多久就停多久——导游会根据光线安排最佳顺序。',
+    stopsLead: '按顺序介绍每一站：能看到、能品尝到什么，以及背后的故事。',
     overview: '行程概览',
     itinerary: '每日行程',
     dayN: '第{n}天',
