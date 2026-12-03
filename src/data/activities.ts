@@ -111,7 +111,7 @@ export const activities: Activity[] = [
       { en: 'Captain and crew', zh: '船长及船员' },
       { en: 'Your choice of route along the Bosphorus', zh: '博斯普鲁斯沿线航线可按您的意愿安排' },
     ],
-    meetingPoint: { en: 'A pier on the European shore of the Bosphorus — confirmed when you book', zh: '博斯普鲁斯欧洲岸的码头——预订时确认具体位置' },
+    meetingPoint: { en: 'Usually a pier on the European shore, such as Bebek. The exact pier depends on the date and is confirmed when you book.', zh: '通常在欧洲岸的码头上船，例如贝贝克（Bebek）。具体码头视日期而定，预订时确认。' },
     goodToKnow: [
       { en: 'Prices are in US dollars for the whole yacht: 1 hour $290, 2 hours $560, 3 hours $815, 4 hours $1,045.', zh: '价格以美元计，为整艘游艇包船价：1小时290美元，2小时560美元，3小时815美元，4小时1,045美元。' },
       { en: 'This yacht takes up to 12 guests. For a smaller or bigger group we can arrange a smaller or larger boat — just ask.', zh: '这艘游艇最多可载12位客人。人数更少或更多时，我们可以为您安排更小或更大的游艇——欢迎咨询。' },
