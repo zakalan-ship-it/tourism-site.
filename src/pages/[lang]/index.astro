@@ -277,6 +277,10 @@ const whyIcons = ['pin', 'globe', 'route', 'briefcase'];
       <div class="grid grid--3">
         {vehicles.map((v) => <VehicleCard vehicle={v} lang={lang} />)}
       </div>
+      <div class="notice biz-band reveal" style="margin-top:28px">
+        <Icon name="briefcase" />
+        <span><strong>{t.business.navLabel}.</strong> {t.business.homeText} <a href={url(lang, 'business')}>{t.common.learnMore} →</a></span>
+      </div>
     </div>
   </section>
 

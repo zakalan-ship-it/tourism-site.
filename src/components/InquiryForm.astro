@@ -23,6 +23,7 @@ const productLabel = (() => {
   const [kind, slug] = product.split(':');
   if (kind === 'tour') return pick(tours.find((x) => x.slug === slug)?.title, lang);
   if (kind === 'activity') return pick(activities.find((x) => x.slug === slug)?.title, lang);
+  if (kind === 'service' && slug === 'business') return t.business.title;
   return '';
 })();
 const summaryTitle = `WellXplore — ${f.title}${productLabel ? `: ${productLabel}` : ''}`;

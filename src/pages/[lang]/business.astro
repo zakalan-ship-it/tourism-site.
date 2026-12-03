@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import ChatButton from '../../components/ChatButton.astro';
+import InquiryForm from '../../components/InquiryForm.astro';
+import { langPaths, url, useTranslations, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const b = t.business;
+const image = 'business-fair';
+const icons = ['globe', 'car', 'hotel', 'briefcase'];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: b.title,
+  description: b.intro,
+  serviceType: 'Interpreting, transfers and hotel booking for trade fairs and conventions',
+  areaServed: { '@type': 'City', name: 'Istanbul' },
+  availableLanguage: ['zh', 'en', 'tr'],
+  provider: { '@type': 'TravelAgency', name: 'WellXplore' },
+};
+---
+<BaseLayout lang={lang} title={b.title} description={b.intro} image={image} jsonLd={ld}>
+  <PageHero lang={lang} title={b.title} eyebrow={b.eyebrow} lead={b.intro} image={image} crumbs={[{ label: b.navLabel }]} vivid>
+    <div class="hero__ctas on-dark" style="margin-top:26px">
+      <a class="btn btn--gold" href="#quote">{b.ctaQuote} <Icon name="arrow-right" /></a>
+      <ChatButton lang={lang} text={`${b.title}: `} />
+    </div>
+  </PageHero>
+
+  <section class="section" id="services" aria-labelledby="h-bserv">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">{b.eyebrow}</span><h2 id="h-bserv">{b.servicesTitle}</h2></div></div>
+      <div class="grid grid--4">
+        {b.services.map((s, i) => (
+          <div class="feature reveal">
+            <div class="feature__icon"><Icon name={icons[i]} /></div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink" aria-labelledby="h-venues">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Istanbul</span><h2 id="h-venues">{b.venuesTitle}</h2><p style="color:#c9d1d4">{b.venuesLead}</p></div></div>
+      <div class="grid grid--4">
+        {b.venues.map((v) => (
+          <div class="feature reveal">
+            <div class="feature__icon"><Icon name="pin" /></div>
+            <h3>{v.name}</h3>
+            <p>{v.area}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="h-how">
+    <div class="container">
+      <div class="section-head"><div><h2 id="h-how">{b.howTitle}</h2></div></div>
+      <div class="grid grid--3">
+        {b.how.map((s, i) => (
+          <div class="feature reveal">
+            <div class="feature__icon" aria-hidden="true" style="font:600 1.3rem var(--serif)">{i + 1}</div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="notice" style="margin-top:28px"><Icon name="tag" /><span><strong>{b.pricingTitle}:</strong> {b.pricingText}</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="quote" aria-label={b.formTitle}>
+    <div class="container" style="max-width:860px">
+      <InquiryForm lang={lang} product="service:business" title={b.formTitle} id="business-form" />
+      <p class="hint" style="text-align:center;margin-top:16px"><a href={url(lang, 'transfers')}>{t.nav.transfers}</a> · <a href={url(lang, 'contact')}>{t.nav.contact}</a></p>
+    </div>
+  </section>
+</BaseLayout>
