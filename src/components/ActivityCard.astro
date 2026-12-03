@@ -2,7 +2,7 @@
 import Img from './Img.astro';
 import Icon from './Icon.astro';
 import Price from './Price.astro';
-import { fmt, hoursLabel, pick, url, useTranslations, type Lang } from '../i18n';
+import { durationLabel, fmt, pick, url, useTranslations, type Lang } from '../i18n';
 import { getDestination } from '../data/destinations';
 import type { Activity } from '../data/types';
 
@@ -29,7 +29,7 @@ const attrs = filterable ? { 'data-item': '', 'data-category': a.category, 'data
   </div>
   <div class="card__body">
     <div class="card__meta">
-      <span><Icon name="clock" />{hoursLabel(lang, a.hours)}</span>
+      <span><Icon name="clock" />{durationLabel(lang, a)}</span>
       <span><Icon name="pin" />{place}</span>
     </div>
     <Heading><a href={href}>{pick(a.title, lang)}</a></Heading>

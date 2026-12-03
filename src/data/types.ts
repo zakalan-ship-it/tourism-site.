@@ -108,7 +108,11 @@ export interface Activity {
   /** Duration in hours (use 8+ for full day) */
   hours: number;
   priceFrom: number | null;
-  priceUnit?: 'person' | 'group';
+  priceUnit?: 'person' | 'group' | 'boat';
+  /** Alternative prices by duration, e.g. private yacht by the hour (USD, whole boat). */
+  priceOptions?: { hours: number; price: number }[];
+  /** Extra photos shown under the hero. */
+  gallery?: ImageKey[];
   includes: (string | L)[];
   meetingPoint: L;
   goodToKnow?: L[];

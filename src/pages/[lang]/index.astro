@@ -9,7 +9,7 @@ import DestinationCard from '../../components/DestinationCard.astro';
 import Price from '../../components/Price.astro';
 import VehicleCard from '../../components/VehicleCard.astro';
 import Newsletter from '../../components/Newsletter.astro';
-import { hoursLabel, langPaths, pick, url, useTranslations, type Lang } from '../../i18n';
+import { durationLabel, hoursLabel, langPaths, pick, url, useTranslations, type Lang } from '../../i18n';
 import { destinations } from '../../data/destinations';
 import { tours, toursFor } from '../../data/tours';
 import { activities } from '../../data/activities';
@@ -180,7 +180,7 @@ const whyIcons = ['pin', 'globe', 'route', 'briefcase'];
           {istanbulActs.map((a) => (
             <a class="mini" href={url(lang, `activities/${a.slug}`)}>
               <Img image={a.image} alt="" sizes="92px" widths={[200]} />
-              <div><h3>{pick(a.title, lang)}</h3><p>{hoursLabel(lang, a.hours)} · {t.activityCategory[a.category]}</p></div>
+              <div><h3>{pick(a.title, lang)}</h3><p>{durationLabel(lang, a)} · {t.activityCategory[a.category]}</p></div>
               <Price lang={lang} amount={a.priceFrom} offer={a.offer} unit={a.priceUnit} />
             </a>
           ))}

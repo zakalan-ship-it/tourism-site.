@@ -84,5 +84,12 @@ export function joinList(lang: Lang, items: string[]) {
 export function hoursLabel(lang: Lang, hours: number) {
   const t = useTranslations(lang);
   if (hours >= 8) return t.common.fullDay;
-  return fmt(t.common.hours, { n: hours.toLocaleString(languages[lang].htmlLang) });
+  return fmt(hours === 1 ? t.common.hour : t.common.hours, { n: hours.toLocaleString(languages[lang].htmlLang) });
+}
+
+/** Duration of an experience: a range ("1–4 hours") when it is sold by the hour, otherwise its fixed length. */
+export function durationLabel(lang: Lang, a: { hours: number; priceOptions?: { hours: number }[] }) {
+  const h = (a.priceOptions ?? []).map((o) => o.hours);
+  if (h.length > 1) return fmt(useTranslations(lang).common.hoursRange, { a: Math.min(...h), b: Math.max(...h) });
+  return hoursLabel(lang, a.hours);
 }

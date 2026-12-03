@@ -228,7 +228,7 @@ await test('experience category chips filter the list', async () => {
   await page.goto(`${BASE}/en/activities/`);
   await page.locator('.chip', { hasText: 'Bosphorus cruises' }).click();
   const cats = await visibleCards(page).evaluateAll((els) => els.map((e) => e.dataset.category));
-  assert(cats.length === 2 && cats.every((c) => c === 'bosphorus'), `got ${cats}`);
+  assert(cats.length === 3 && cats.every((c) => c === 'bosphorus'), `got ${cats}`);
   assert(page.url().includes('category=bosphorus'), 'URL updated');
   await page.goto(`${BASE}/en/activities/?category=balloon`);
   const bcats = await visibleCards(page).evaluateAll((els) => els.map((e) => e.dataset.category));

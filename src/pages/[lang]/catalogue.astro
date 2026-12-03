@@ -4,7 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import Img from '../../components/Img.astro';
 import Icon from '../../components/Icon.astro';
 import Price from '../../components/Price.astro';
-import { daysLabel, formatPrice, hoursLabel, langPaths, pick, url, useTranslations, type Lang } from '../../i18n';
+import { durationLabel, daysLabel, formatPrice, langPaths, pick, url, useTranslations, type Lang } from '../../i18n';
 import { toursFor } from '../../data/tours';
 import { activities } from '../../data/activities';
 import { routes, vehicles } from '../../data/transfers';
@@ -59,7 +59,7 @@ const cheapest = (prices: Partial<Record<string, number>>) => Math.min(...Object
               <Img image={a.image} alt="" sizes="180px" widths={[360]} />
               <div>
                 <h3>{pick(a.title, lang)}</h3>
-                <p>{t.activityCategory[a.category]} · {hoursLabel(lang, a.hours)} · {pick(getDestination(a.destination)?.name, lang)}</p>
+                <p>{t.activityCategory[a.category]} · {durationLabel(lang, a)} · {pick(getDestination(a.destination)?.name, lang)}</p>
                 <p>{pick(a.summary, lang)}</p>
               </div>
               <Price lang={lang} amount={a.priceFrom} offer={a.offer} unit={a.priceUnit} />

@@ -7,7 +7,7 @@ import Icon from '../../../components/Icon.astro';
 import Price from '../../../components/Price.astro';
 import ActivityCard from '../../../components/ActivityCard.astro';
 import InquiryForm from '../../../components/InquiryForm.astro';
-import { fmt, formatDate, hoursLabel, langs, pick, url, useTranslations, type Lang } from '../../../i18n';
+import { durationLabel, fmt, formatDate, formatPrice, hoursLabel, langs, pick, url, useTranslations, type Lang } from '../../../i18n';
 import { activities } from '../../../data/activities';
 import { getDestination } from '../../../data/destinations';
 import { phrase } from '../../../data/phrases';
@@ -22,6 +22,7 @@ const t = useTranslations(lang);
 const title = pick(a.title, lang);
 const dest = getDestination(a.destination);
 const place = pick(dest?.name, lang);
+const duration = durationLabel(lang, a);
 const related = activities.filter((x) => x.slug !== a.slug && (x.category === a.category || x.destination === a.destination)).slice(0, 3);
 const ld = {
   '@context': 'https://schema.org',
@@ -34,7 +35,7 @@ const ld = {
 <BaseLayout lang={lang} title={title} description={pick(a.summary, lang)} image={a.image} jsonLd={ld}>
   <PageHero lang={lang} title={title} eyebrow={t.activityCategory[a.category]} lead={pick(a.summary, lang)} image={a.image} crumbs={[{ label: t.nav.activities, href: url(lang, 'activities') }, { label: title }]} vivid>
     <div class="page-hero__meta">
-      <span class="badge"><Icon name="clock" />{hoursLabel(lang, a.hours)}</span>
+      <span class="badge"><Icon name="clock" />{duration}</span>
       <span class="badge"><Icon name="pin" />{place}</span>
       {a.offer && <span class="badge badge--offer"><Icon name="tag" />{fmt(t.common.save, { n: a.offer.discount })}</span>}
     </div>
@@ -46,10 +47,24 @@ const ld = {
         <h2 id="h-about">{t.activity.about}</h2>
         <p class="lead">{pick(a.description, lang)}</p>
         <dl class="facts facts--3">
-          <div><dt>{t.common.duration}</dt><dd>{hoursLabel(lang, a.hours)}</dd></div>
+          <div><dt>{t.common.duration}</dt><dd>{duration}</dd></div>
           <div><dt>{t.common.location}</dt><dd>{dest ? <a href={url(lang, `destinations/${dest.slug}`)}>{place}</a> : place}</dd></div>
           <div><dt>{t.common.category}</dt><dd>{t.activityCategory[a.category]}</dd></div>
         </dl>
+        {a.priceOptions && a.priceOptions.length > 0 && (
+          <div class="box price-options">
+            <h3>{t.activity.prices}</h3>
+            <p class="hint" style="margin:-4px 0 12px">{t.activity.pricesLead}</p>
+            <table class="table">
+              <tbody>{a.priceOptions.map((o) => <tr><td>{hoursLabel(lang, o.hours)}</td><td style="text-align:right;font-weight:600">{formatPrice(o.price, lang)}</td></tr>)}</tbody>
+            </table>
+          </div>
+        )}
+        {a.gallery && a.gallery.length > 0 && (
+          <div class="photo-grid">
+            {a.gallery.map((g) => <Img image={g} alt="" sizes="(max-width: 600px) 100vw, 380px" widths={[400, 760, 1100]} />)}
+          </div>
+        )}
         <div class="two-col">
           <div class="box">
             <h3>{t.activity.includes}</h3>
@@ -78,7 +93,7 @@ const ld = {
         {a.offer && <p class="hint" style="color:#b9c2c6;margin:8px 0 0">{fmt(t.common.validUntil, { date: formatDate(a.offer.validUntil, lang) })}</p>}
         <hr />
         <ul>
-          <li><Icon name="clock" />{hoursLabel(lang, a.hours)}</li>
+          {a.priceOptions ? a.priceOptions.map((o) => <li><Icon name="clock" />{hoursLabel(lang, o.hours)} · {formatPrice(o.price, lang)}</li>) : <li><Icon name="clock" />{hoursLabel(lang, a.hours)}</li>}
           <li><Icon name="pin" />{place}</li>
           <li><Icon name="shield" />{t.form.notice}</li>
         </ul>
