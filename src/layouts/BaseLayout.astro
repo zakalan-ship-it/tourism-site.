@@ -69,7 +69,7 @@ const clientI18n = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || process.env.PREVIEW === "1") && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     {availableLangs.map((l) => (
       <link rel="alternate" hreflang={languages[l].htmlLang} href={new URL(switchLangPath(path, l), Astro.site ?? site.url).href} />
