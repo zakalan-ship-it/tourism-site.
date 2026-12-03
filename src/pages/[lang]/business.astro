@@ -4,7 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import ChatButton from '../../components/ChatButton.astro';
 import InquiryForm from '../../components/InquiryForm.astro';
-import { langPaths, url, useTranslations, type Lang } from '../../i18n';
+import { formatPrice, langPaths, url, useTranslations, type Lang } from '../../i18n';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -12,6 +12,8 @@ const t = useTranslations(lang);
 const b = t.business;
 const image = 'business-fair';
 const icons = ['globe', 'car', 'hotel', 'briefcase'];
+/** USD: interpreter per day, private car with driver per day (fair transfers). */
+const prices = [250, 200];
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -21,6 +23,7 @@ const ld = {
   areaServed: { '@type': 'City', name: 'Istanbul' },
   availableLanguage: ['zh', 'en', 'tr'],
   provider: { '@type': 'TravelAgency', name: 'WellXplore' },
+  offers: { '@type': 'Offer', price: 250, priceCurrency: 'USD', description: 'Interpreter per day' },
 };
 ---
 <BaseLayout lang={lang} title={b.title} description={b.intro} image={image} jsonLd={ld}>
@@ -73,7 +76,13 @@ const ld = {
           </div>
         ))}
       </div>
-      <div class="notice" style="margin-top:28px"><Icon name="tag" /><span><strong>{b.pricingTitle}:</strong> {b.pricingText}</span></div>
+      <div class="box price-options" style="max-width:640px;margin:32px auto 0">
+        <h3>{b.pricingTitle}</h3>
+        <table class="table">
+          <tbody>{b.priceItems.map((it, i) => <tr><td>{it.label}</td><td style="text-align:right;white-space:nowrap"><strong>{formatPrice(prices[i], lang)}</strong> <span class="hint">{it.unit}</span></td></tr>)}</tbody>
+        </table>
+        <p class="hint" style="margin:12px 0 0">{b.pricingText}</p>
+      </div>
     </div>
   </section>
 

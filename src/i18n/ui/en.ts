@@ -349,8 +349,8 @@ const en = {
     ctaQuote: 'Request a quote',
     servicesTitle: 'What we arrange for you',
     services: [
-      { title: 'Chinese & English interpreters', text: 'Mandarin ⇄ Turkish ⇄ English at your stand, in supplier and buyer meetings, at factory visits and business dinners. Full or half days.' },
-      { title: 'Airport & venue transfers', text: 'Met at arrivals, then a private car between your hotel and the fair every day — no queues for taxis at closing time.' },
+      { title: 'Chinese & English interpreters', text: 'Mandarin ⇄ Turkish ⇄ English at your stand, in supplier and buyer meetings, at factory visits and business dinners. $250 per day.' },
+      { title: 'Airport & venue transfers', text: 'Met at arrivals, then a private car with driver between your hotel and the fair every day — $200 per day, no queues for taxis at closing time.' },
       { title: 'Hotels near the venue', text: 'Fair weeks fill Istanbul’s hotels fast. We book rooms close to your venue or in the city centre, in the category you choose.' },
       { title: 'Meetings, visits & evenings', text: 'Help with visits to factories and showrooms, restaurant bookings, and a city tour or Bosphorus cruise to relax after the fair.' },
     ],
@@ -365,13 +365,17 @@ const en = {
     howTitle: 'How it works',
     how: [
       { title: 'Tell us your plan', text: 'The fair or event, your dates, the languages you need and how many people are travelling.' },
-      { title: 'Get a tailored quote', text: 'We propose interpreters, transfers and hotels with a clear price — by full or half day.' },
+      { title: 'Get a tailored quote', text: 'We propose interpreters, transfers and hotels with one clear price for your whole stay.' },
       { title: 'Arrive and focus on business', text: 'Your interpreter and driver are ready from day one. One contact on WhatsApp or WeChat for everything.' },
     ],
     pricingTitle: 'Pricing',
-    pricingText: 'Every fair is different, so we quote per project: interpreter by full or half day and language, transfers per vehicle, hotels at the rate for your dates. Book early for big fair weeks.',
+    pricingText: 'Hotels, factory visits, dinners and other services are quoted for your dates. Book early for big fair weeks.',
+    priceItems: [
+      { label: 'Chinese or English interpreter', unit: 'per day' },
+      { label: 'Private car with driver for daily transfers', unit: 'per day' },
+    ],
     formTitle: 'Request a quote for your fair or convention',
-    homeText: 'In Istanbul for a trade fair or convention? Chinese and English interpreters, transfers and hotels — arranged by one team.',
+    homeText: 'In Istanbul for a trade fair or convention? Chinese and English interpreters ($250 a day), daily transfers and hotels — arranged by one team.',
   },
   transfers: {
     title: 'Airport & private transfers',
