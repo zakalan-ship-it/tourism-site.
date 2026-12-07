@@ -3,7 +3,7 @@
  */
 export const site = {
   name: 'WellXplore',
-  legalName: 'WellXplore Travel & Tourism',
+  legalName: 'WellXplore Tourism Agency',
   url: 'https://www.wellxplore.com',
 
   contact: {
@@ -14,14 +14,14 @@ export const site = {
     whatsapp: '905000000000',
     email: 'info@wellxplore.com',
     address: {
-      line1: 'Placeholder Street No: 1',
-      line2: 'Beyoğlu, 34000 Istanbul',
+      line1: 'Hürriyet Mah. Mahmutbey Cad. No: 17/506',
+      line2: '34188 Bahçelievler, Istanbul',
       country: 'Türkiye',
     },
     hours: 'Mon–Sat 09:00–19:00 (GMT+3)',
     /** Map links (no embeds are loaded). Google Maps is blocked in mainland China, so /zh/ uses Amap. */
-    mapUrl: 'https://maps.google.com/?q=Beyoglu+Istanbul',
-    mapUrlZh: 'https://uri.amap.com/search?keyword=Beyoglu%20Istanbul',
+    mapUrl: 'https://maps.google.com/?q=H%C3%BCrriyet+Mah.+Mahmutbey+Cad.+No%3A17+Bah%C3%A7elievler+Istanbul',
+    mapUrlZh: 'https://uri.amap.com/search?keyword=Mahmutbey%20Cad.%2017%20Bah%C3%A7elievler%20Istanbul',
     /**
      * WeChat ID shown on the Chinese pages (WhatsApp is blocked in mainland China).
      * Add a QR code image at src/assets/brand/wechat-qr.png and it appears automatically.
@@ -30,7 +30,7 @@ export const site = {
   },
 
   /** TÜRSAB travel-agency licence, e.g. 'A-0000'. Shown in the footer and on Our Story when filled in. */
-  licence: '',
+  licence: '18365',
 
   /** Profile URLs. International channels show on /en/, Chinese channels on /zh/. Empty = hidden. */
   social: {
