@@ -71,6 +71,8 @@ const clientI18n = {
     <meta name="description" content={description} />
     {(noindex || process.env.PREVIEW === "1") && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    {site.verification.google && <meta name="google-site-verification" content={site.verification.google} />}
+    {site.verification.bing && <meta name="msvalidate.01" content={site.verification.bing} />}
     {availableLangs.map((l) => (
       <link rel="alternate" hreflang={languages[l].htmlLang} href={new URL(switchLangPath(path, l), Astro.site ?? site.url).href} />
     ))}

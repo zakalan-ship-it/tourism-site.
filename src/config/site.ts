@@ -30,6 +30,11 @@ export const site = {
 
   /** TÜRSAB travel-agency licence, e.g. 'A-0000'. Shown in the footer and on Our Story when filled in. */
   licence: '18365',
+  /**
+   * Search engine verification codes: paste only the content="…" value of the meta tag
+   * that Google Search Console / Bing Webmaster Tools gives you (HTML tag method).
+   */
+  verification: { google: '', bing: '' },
 
   /** Profile URLs. International channels show on /en/, Chinese channels on /zh/. Empty = hidden. */
   social: {
