@@ -7,6 +7,7 @@ import logoLight from '../assets/brand/logo-header-light.png';
 import { languages, langs, pick, url, stripBase, langHref, useTranslations, type Lang } from '../i18n';
 import { destinations } from '../data/destinations';
 import { activityCategories } from '../data/activities';
+import { dayTourPages } from '../data/day-tours';
 
 interface Props {
   lang: Lang;
@@ -24,9 +25,10 @@ const items: Item[] = [
     key: 'tours',
     label: t.nav.tours,
     href: url(lang, 'tours'),
+    grid: true,
     children: [
-      { label: t.nav.multiDay, href: url(lang, 'tours') + '?type=group' },
-      { label: t.nav.dayTours, href: url(lang, 'tours') + '?duration=1' },
+      ...dayTourPages.map((p) => { const n = pick(p.name, lang); return { label: n.charAt(0).toUpperCase() + n.slice(1), href: url(lang, `tours/${p.dest}-day-tours`) }; }),
+      { label: t.nav.multiDay, href: url(lang, 'tours') + '?duration=2-5' },
       { label: t.nav.privateTours, href: url(lang, 'tours') + '?type=private' },
       { label: t.nav.offers, href: url(lang, 'offers') },
     ],

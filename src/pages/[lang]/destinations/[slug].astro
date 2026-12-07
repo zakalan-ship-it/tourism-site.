@@ -11,6 +11,7 @@ import { pageIdFor, pageRoutes, routes } from '../../../data/transfers';
 import { fmt, formatPrice, langs, minutesLabel, pick, url, useTranslations, type Lang } from '../../../i18n';
 import { destinations, regions } from '../../../data/destinations';
 import { getHub, type HubItem } from '../../../data/hubs';
+import { dayTourPageFor } from '../../../data/day-tours';
 import { offerPrice, tours, toursFor } from '../../../data/tours';
 import { activities } from '../../../data/activities';
 import type { Destination } from '../../../data/types';
@@ -127,7 +128,9 @@ const description = hub ? pick(hub.description, lang) : pick(d.intro, lang);
                       ? dActs.map((a, j) => <div class={j >= SHOW ? 'hub-more' : undefined}><ActivityCard activity={a} lang={lang} /></div>)
                       : (x.id === 'day' ? dayTours : longTours).map((y, j) => <div class={j >= SHOW ? 'hub-more' : undefined}><TourCard tour={y} lang={lang} /></div>)}
                   </div>
-                  {x.n > SHOW && <div class="hub-showall"><button class="btn btn--outline" type="button" data-show-all>{fmt(td.showAll, { n: x.n })} <Icon name="chevron-down" /></button></div>}
+                  {x.id === 'day' && dayTourPageFor(d.slug) ? (
+                    <div class="hub-showall"><a class="btn btn--outline" href={url(lang, `tours/${d.slug}-day-tours`)}>{fmt(t.dayTourPage.seeAllDay, { n: x.n })} <Icon name="arrow-right" /></a></div>
+                  ) : x.n > SHOW && <div class="hub-showall"><button class="btn btn--outline" type="button" data-show-all>{fmt(td.showAll, { n: x.n })} <Icon name="chevron-down" /></button></div>}
                 </>
               )}
             </div>

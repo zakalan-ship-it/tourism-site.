@@ -1,0 +1,98 @@
+---
+/** One page per city listing every day tour there: /<lang>/tours/istanbul-day-tours/ etc. */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import TourCard from '../../../components/TourCard.astro';
+import ActivityCard from '../../../components/ActivityCard.astro';
+import Icon from '../../../components/Icon.astro';
+import { fmt, formatPrice, langs, pick, url, useTranslations, type Lang } from '../../../i18n';
+import { dayTourPages, type DayTourPage } from '../../../data/day-tours';
+import { getDestination } from '../../../data/destinations';
+import { getHub } from '../../../data/hubs';
+import { offerPrice, toursFor } from '../../../data/tours';
+import { activities } from '../../../data/activities';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) => dayTourPages.map((page) => ({ params: { lang, dest: page.dest }, props: { page } })));
+}
+const { page } = Astro.props as { page: DayTourPage };
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const tp = t.dayTourPage;
+const dest = getDestination(page.dest)!;
+const destName = pick(dest.name, lang);
+const label = pick(page.name, lang);
+const heading = label.charAt(0).toUpperCase() + label.slice(1);
+
+// Tours based only here first, then day trips that combine this place with another.
+const list = toursFor(lang)
+  .filter((x) => x.days === 1 && x.destinations.includes(page.dest))
+  .map((x, i) => ({ x, i }))
+  .sort((a, b) => (a.x.destinations.length > 1 ? 1 : 0) - (b.x.destinations.length > 1 ? 1 : 0) || a.i - b.i)
+  .map(({ x }) => x);
+const prices = list.filter((x) => x.priceFrom !== null && (x.priceUnit ?? 'person') === 'person').map((x) => (x.offer ? offerPrice(x.priceFrom!, x.offer.discount) : x.priceFrom!));
+const minPrice = prices.length ? Math.min(...prices) : null;
+const types = (['private', 'group', 'day'] as const).filter((ty) => list.some((x) => x.type === ty));
+const acts = activities.filter((a) => a.destination === page.dest).slice(0, 6);
+const others = dayTourPages.filter((p) => p.dest !== page.dest);
+const description = fmt(pick(page.description, lang), { n: list.length, price: minPrice !== null ? formatPrice(minPrice, lang) : '' });
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: pick(page.title, lang),
+  itemListElement: list.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(url(lang, `tours/${x.slug}`), Astro.site).href, name: pick(x.title, lang) })),
+};
+---
+<BaseLayout lang={lang} title={pick(page.title, lang)} description={description} image={page.image} jsonLd={ld}>
+  <PageHero lang={lang} title={heading} eyebrow={fmt(tp.count, { n: list.length })} lead={pick(page.intro, lang)} image={page.image} crumbs={[{ label: t.nav.tours, href: url(lang, 'tours') }, { label: heading }]} vivid>
+    <div class="hero__ctas">
+      {minPrice !== null && <span class="badge hero-price">{fmt(t.destination.toursFrom, { price: formatPrice(minPrice, lang) })}</span>}
+      {getHub(page.dest) && <a class="btn btn--light" href={url(lang, `destinations/${page.dest}`)}>{fmt(tp.guideLink, { name: destName })} <Icon name="arrow-right" /></a>}
+    </div>
+  </PageHero>
+
+  <section class="section section--tight" aria-labelledby="h-list">
+    <div class="container" data-type-filter>
+      <h2 id="h-list" class="sr-only">{heading}</h2>
+      {types.length > 1 && (
+        <div class="chips" role="group" aria-label={t.filters.title}>
+          <button class="chip" type="button" data-type="" aria-pressed="true">{tp.filterAll} <span class="hub-tabs__n">{list.length}</span></button>
+          {types.map((ty) => <button class="chip" type="button" data-type={ty} aria-pressed="false">{t.tourType[ty]} <span class="hub-tabs__n">{list.filter((x) => x.type === ty).length}</span></button>)}
+        </div>
+      )}
+      <div class="grid grid--3">
+        {list.map((x) => <div data-tour-type={x.type}><TourCard tour={x} lang={lang} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  {acts.length > 0 && (
+    <section class="section section--sand" aria-labelledby="h-acts">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">{t.nav.activities}</span><h2 id="h-acts">{fmt(t.destination.activitiesHere, { name: destName })}</h2></div><a class="link-arrow" href={`${url(lang, 'activities')}?destination=${page.dest}`}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
+        <div class="grid grid--3">{acts.map((a) => <ActivityCard activity={a} lang={lang} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--tight" aria-labelledby="h-other">
+    <div class="container">
+      <h2 id="h-other" style="margin-bottom:20px">{tp.otherCities}</h2>
+      <div class="chips">{others.map((p) => <a class="chip" href={url(lang, `tours/${p.dest}-day-tours`)}><Icon name="pin" />{pick(p.name, lang)}</a>)}</div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-type-filter]').forEach((root) => {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('button[data-type]');
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        root.querySelectorAll<HTMLElement>('[data-tour-type]').forEach((el) => {
+          el.hidden = !!btn.dataset.type && el.dataset.tourType !== btn.dataset.type;
+        });
+      }),
+    );
+  });
+</script>

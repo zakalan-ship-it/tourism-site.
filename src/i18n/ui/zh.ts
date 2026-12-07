@@ -354,6 +354,14 @@ const zh: UI = {
     navFaq: '常见问题',
     toursForThis: '相关行程',
   },
+  dayTourPage: {
+    filterAll: '全部',
+    count: '{n}条一日游',
+    guideLink: '阅读{name}旅游攻略',
+    otherCities: '其他城市一日游',
+    byCity: '按城市选择一日游',
+    seeAllDay: '查看全部{n}条一日游',
+  },
   activity: {
     about: '体验介绍',
     includes: '费用包含',

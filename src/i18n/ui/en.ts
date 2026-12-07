@@ -352,6 +352,14 @@ const en = {
     navFaq: 'FAQ',
     toursForThis: 'Tours for this',
   },
+  dayTourPage: {
+    filterAll: 'All',
+    count: '{n} day tours',
+    guideLink: 'Read our {name} travel guide',
+    otherCities: 'Day tours in other cities',
+    byCity: 'Day tours by city',
+    seeAllDay: 'See all {n} day tours',
+  },
   activity: {
     about: 'About this experience',
     includes: 'What’s included',

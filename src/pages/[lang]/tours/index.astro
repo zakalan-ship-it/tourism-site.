@@ -6,6 +6,8 @@ import Icon from '../../../components/Icon.astro';
 import { formatPrice, fmt, langPaths, pick, url, useTranslations, type Lang } from '../../../i18n';
 import { toursFor } from '../../../data/tours';
 import { destinations } from '../../../data/destinations';
+import { dayTourPages } from '../../../data/day-tours';
+import Img from '../../../components/Img.astro';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -21,6 +23,24 @@ const ld = {
 ---
 <BaseLayout lang={lang} title={t.nav.allTours} description={`${t.home.toursText} ${t.meta.siteTagline}.`} image="pamukkale" jsonLd={ld}>
   <PageHero lang={lang} title={t.home.toursTitle} eyebrow={t.nav.tours} lead={t.home.toursText} image="istanbul-hagia-sophia" crumbs={[{ label: t.nav.tours }]} />
+
+  <section class="section section--tight" aria-labelledby="h-bycity" style="padding-bottom:0">
+    <div class="container">
+      <h2 id="h-bycity" style="margin-bottom:20px">{t.dayTourPage.byCity}</h2>
+      <div class="city-tiles">
+        {dayTourPages.map((p) => {
+          const n = pick(p.name, lang);
+          const count = list.filter((x) => x.days === 1 && x.destinations.includes(p.dest)).length;
+          return (
+            <a class="city-tile" href={url(lang, `tours/${p.dest}-day-tours`)}>
+              <Img image={p.image} alt="" sizes="(max-width: 680px) 50vw, 240px" widths={[300, 500]} />
+              <span><strong>{n.charAt(0).toUpperCase() + n.slice(1)}</strong><small>{fmt(t.dayTourPage.count, { n: count })}</small></span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
 
   <section class="section section--tight">
     <div class="container listing">
