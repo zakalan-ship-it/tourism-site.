@@ -6,6 +6,8 @@ import Icon from '../../../components/Icon.astro';
 import TourCard from '../../../components/TourCard.astro';
 import ActivityCard from '../../../components/ActivityCard.astro';
 import DestinationCard from '../../../components/DestinationCard.astro';
+import RouteLinks from '../../../components/RouteLinks.astro';
+import { routes } from '../../../data/transfers';
 import { fmt, formatPrice, langs, pick, url, useTranslations, type Lang } from '../../../i18n';
 import { destinations, regions } from '../../../data/destinations';
 import { offerPrice, toursFor } from '../../../data/tours';
@@ -28,6 +30,7 @@ const dTours = toursFor(lang)
 const perPerson = dTours.filter((x) => x.priceFrom !== null && (x.priceUnit ?? 'person') === 'person').map((x) => (x.offer ? offerPrice(x.priceFrom!, x.offer.discount) : x.priceFrom!));
 const minPrice = perPerson.length ? Math.min(...perPerson) : null;
 const dActs = activities.filter((a) => a.destination === d.slug);
+const dRoutes = routes.filter((r) => r.destination === d.slug);
 const others = destinations.filter((x) => x.slug !== d.slug && x.region === d.region).concat(destinations.filter((x) => x.region !== d.region)).slice(0, 4);
 const gallery = d.gallery?.length ? d.gallery.slice(0, 2) : [];
 const ld = { '@context': 'https://schema.org', '@type': 'TouristDestination', name, description: pick(d.intro, lang), touristType: pick(d.tagline, lang), containedInPlace: { '@type': 'Country', name: 'Türkiye' } };
@@ -57,7 +60,16 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristDestination', na
     <section class="section section--sand" aria-labelledby="h-dacts">
       <div class="container">
         <div class="section-head"><div><span class="eyebrow">{t.nav.activities}</span><h2 id="h-dacts">{fmt(t.destination.activitiesHere, { name })}</h2></div><a class="link-arrow" href={`${url(lang, 'activities')}?destination=${d.slug}`}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
-        <div class="grid grid--3">{dActs.slice(0, 9).map((a) => <ActivityCard activity={a} lang={lang} />)}</div>
+        <div class="grid grid--3">{dActs.map((a) => <ActivityCard activity={a} lang={lang} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {dRoutes.length > 0 && (
+    <section class="section section--tight" aria-labelledby="h-droutes">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">{t.nav.transfers}</span><h2 id="h-droutes">{fmt(t.destination.transfersHere, { name })}</h2></div><a class="link-arrow" href={url(lang, 'transfers')}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
+        <RouteLinks routes={dRoutes} lang={lang} />
       </div>
     </section>
   )}

@@ -139,6 +139,10 @@ export interface TransferRoute {
   from: L;
   to: L;
   kind: 'airport' | 'city' | 'intercity';
+  /** Destination slug: the route is listed on that destination's page. */
+  destination: string;
+  /** Extra sentence shown on the route's own page. */
+  note?: L;
   durationMin: number;
   /** One-way price per vehicle id. Missing = on request. */
   prices: Partial<Record<string, number>>;

@@ -1,3 +1,4 @@
+import { cappadociaActivities } from './activities-cappadocia';
 import type { Activity, ActivityCategory } from './types';
 
 /** Display order of categories and their icon names (see components/Icon.astro). */
@@ -385,6 +386,7 @@ export const activities: Activity[] = [
     meetingPoint: { en: 'Pickup from your hotel in central Cappadocia (late afternoon)', zh: '卡帕多奇亚市中心酒店接送（傍晚）' },
     goodToKnow: [{ en: 'Guests must be 18 or over to taste wine. Soft drinks for non-drinkers.', zh: '品酒须年满18岁。不饮酒者提供软饮。' }],
   },
+  ...cappadociaActivities,
   {
     slug: 'private-guide-istanbul',
     category: 'private',

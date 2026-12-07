@@ -1,0 +1,22 @@
+---
+/** Compact list of transfer routes linking to their own pages. */
+import Icon from './Icon.astro';
+import { formatPrice, pick, url, useTranslations, type Lang } from '../i18n';
+import type { TransferRoute } from '../data/types';
+
+interface Props { routes: TransferRoute[]; lang: Lang }
+const { routes, lang } = Astro.props;
+const t = useTranslations(lang);
+const lowest = (r: TransferRoute) => Math.min(...Object.values(r.prices).filter((p): p is number => !!p));
+---
+<ul class="route-links">
+  {routes.map((r) => (
+    <li>
+      <a href={url(lang, `transfers/${r.id}`)}>
+        <Icon name={r.kind === 'airport' ? 'plane' : 'car'} />
+        <span class="route-links__name"><strong>{pick(r.from, lang)}</strong> → {pick(r.to, lang)}</span>
+        <span class="route-links__price">{t.common.from} {formatPrice(lowest(r), lang)}</span>
+      </a>
+    </li>
+  ))}
+</ul>

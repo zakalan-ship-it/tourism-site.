@@ -50,80 +50,63 @@ export const vehicles: Vehicle[] = [
 const ist: L = { en: 'Istanbul Airport (IST)', zh: '伊斯坦布尔机场（IST）' };
 const saw: L = { en: 'Sabiha Gökçen Airport (SAW)', zh: '萨比哈·格克琴机场（SAW）' };
 
-/** PRICES ARE PLACEHOLDERS — one-way price per vehicle in site.currency (USD). */
+const sult: L = { en: 'Sultanahmet / Old City hotels', zh: '苏丹艾哈迈德 / 老城酒店' };
+const taksim: L = { en: 'Taksim / Beyoğlu hotels', zh: '塔克西姆 / 贝伊奥卢酒店' };
+const asr: L = { en: 'Kayseri Airport (ASR)', zh: '开塞利机场（ASR）' };
+const nav: L = { en: 'Nevşehir Cappadocia Airport (NAV)', zh: '内夫谢希尔卡帕多奇亚机场（NAV）' };
+const capHotels: L = { en: 'Cappadocia hotels', zh: '卡帕多奇亚酒店' };
+const capAny: L = { en: 'Cappadocia (any hotel)', zh: '卡帕多奇亚（任意酒店）' };
+const ayt: L = { en: 'Antalya Airport (AYT)', zh: '安塔利亚机场（AYT）' };
+const antalya: L = { en: 'Antalya city / Kaleiçi hotels', zh: '安塔利亚市区 / 卡莱伊奇酒店' };
+const adb: L = { en: 'İzmir Airport (ADB)', zh: '伊兹密尔机场（ADB）' };
+const kus: L = { en: 'Kuşadası / Selçuk (Ephesus) hotels', zh: '库沙达斯 / 塞尔丘克（以弗所）酒店' };
+const istAny: L = { en: 'Istanbul (any hotel)', zh: '伊斯坦布尔（任意酒店）' };
+const capNote: L = {
+  en: 'Most flights from Istanbul land at Kayseri (ASR) or Nevşehir (NAV); we meet every flight, including the early-morning arrivals, and take you straight to your hotel in Göreme, Uçhisar, Ürgüp, Avanos or Ortahisar.',
+  zh: '从伊斯坦布尔出发的航班大多降落在开塞利（ASR）或内夫谢希尔（NAV）；我们接送所有航班，包括清晨抵达的航班，直接送您到格雷梅、乌奇希萨、于尔居普、阿瓦诺斯或奥塔希萨尔的酒店。',
+};
+const capDepNote: L = {
+  en: 'We collect you from your hotel in Göreme, Uçhisar, Ürgüp or Avanos in good time for your flight — even after an early balloon flight.',
+  zh: '我们会按时从格雷梅、乌奇希萨、于尔居普或阿瓦诺斯的酒店接您前往机场——即使您当天清晨刚乘完热气球也来得及。',
+};
+
+/**
+ * PRICES ARE PLACEHOLDERS — one-way price per vehicle in site.currency (USD).
+ * Every route gets its own page at /transfers/<id>/ and is listed on its destination's page,
+ * so keep ids descriptive (they are the page address).
+ */
 export const routes: TransferRoute[] = [
-  {
-    id: 'ist-sultanahmet',
-    kind: 'airport',
-    from: ist,
-    to: { en: 'Sultanahmet / Old City', zh: '苏丹艾哈迈德 / 老城' },
-    durationMin: 50,
-    prices: { van: 70, vip: 100, minibus: 120 },
-  },
-  {
-    id: 'ist-taksim',
-    kind: 'airport',
-    from: ist,
-    to: { en: 'Taksim / Beyoğlu', zh: '塔克西姆 / 贝伊奥卢' },
-    durationMin: 45,
-    prices: { van: 65, vip: 95, minibus: 115 },
-  },
-  {
-    id: 'saw-sultanahmet',
-    kind: 'airport',
-    from: saw,
-    to: { en: 'Sultanahmet / Old City', zh: '苏丹艾哈迈德 / 老城' },
-    durationMin: 60,
-    prices: { van: 75, vip: 105, minibus: 130 },
-  },
-  {
-    id: 'cappadocia-airports',
-    kind: 'airport',
-    from: { en: 'Kayseri (ASR) or Nevşehir (NAV) Airport', zh: '开塞利（ASR）或内夫谢希尔（NAV）机场' },
-    to: { en: 'Göreme / Uçhisar / Ürgüp hotels', zh: '格雷梅 / 乌奇希萨 / 于尔居普酒店' },
-    durationMin: 60,
-    prices: { van: 75, vip: 105, minibus: 125 },
-  },
-  {
-    id: 'ayt-antalya',
-    kind: 'airport',
-    from: { en: 'Antalya Airport (AYT)', zh: '安塔利亚机场（AYT）' },
-    to: { en: 'Antalya city / Kaleiçi', zh: '安塔利亚市区 / 卡莱伊奇' },
-    durationMin: 25,
-    prices: { van: 45, vip: 65, minibus: 80 },
-  },
-  {
-    id: 'adb-kusadasi',
-    kind: 'airport',
-    from: { en: 'Izmir Airport (ADB)', zh: '伊兹密尔机场（ADB）' },
-    to: { en: 'Kuşadası / Selçuk (Ephesus)', zh: '库沙达瑟 / 塞尔丘克（以弗所）' },
-    durationMin: 60,
-    prices: { van: 80, vip: 110, minibus: 140 },
-  },
-  {
-    id: 'istanbul-bursa',
-    kind: 'intercity',
-    from: { en: 'Istanbul (any hotel)', zh: '伊斯坦布尔（任意酒店）' },
-    to: { en: 'Bursa city centre', zh: '布尔萨市中心' },
-    durationMin: 150,
-    prices: { van: 210, vip: 265, minibus: 320 },
-  },
-  {
-    id: 'istanbul-canakkale',
-    kind: 'intercity',
-    from: { en: 'Istanbul (any hotel)', zh: '伊斯坦布尔（任意酒店）' },
-    to: { en: 'Çanakkale / Gallipoli', zh: '恰纳卡莱 / 加里波利' },
-    durationMin: 270,
-    prices: { van: 340, vip: 420, minibus: 495 },
-  },
-  {
-    id: 'istanbul-port',
-    kind: 'city',
-    from: { en: 'Galataport cruise terminal', zh: '加拉塔港邮轮码头' },
-    to: { en: 'Any Istanbul hotel', zh: '伊斯坦布尔任意酒店' },
-    durationMin: 25,
-    prices: { van: 50, vip: 70, minibus: 90 },
-  },
+  // ---- Istanbul ----
+  { id: 'istanbul-airport-to-sultanahmet', kind: 'airport', destination: 'istanbul', from: ist, to: sult, durationMin: 50, prices: { van: 70, vip: 100, minibus: 120 } },
+  { id: 'sultanahmet-to-istanbul-airport', kind: 'airport', destination: 'istanbul', from: sult, to: ist, durationMin: 50, prices: { van: 70, vip: 100, minibus: 120 } },
+  { id: 'istanbul-airport-to-taksim', kind: 'airport', destination: 'istanbul', from: ist, to: taksim, durationMin: 45, prices: { van: 65, vip: 95, minibus: 115 } },
+  { id: 'taksim-to-istanbul-airport', kind: 'airport', destination: 'istanbul', from: taksim, to: ist, durationMin: 45, prices: { van: 65, vip: 95, minibus: 115 } },
+  { id: 'sabiha-gokcen-airport-to-sultanahmet', kind: 'airport', destination: 'istanbul', from: saw, to: sult, durationMin: 60, prices: { van: 75, vip: 105, minibus: 130 } },
+  { id: 'sultanahmet-to-sabiha-gokcen-airport', kind: 'airport', destination: 'istanbul', from: sult, to: saw, durationMin: 60, prices: { van: 75, vip: 105, minibus: 130 } },
+  { id: 'sabiha-gokcen-airport-to-taksim', kind: 'airport', destination: 'istanbul', from: saw, to: taksim, durationMin: 55, prices: { van: 75, vip: 105, minibus: 130 } },
+  { id: 'istanbul-airport-to-sabiha-gokcen-airport', kind: 'airport', destination: 'istanbul', from: ist, to: saw, durationMin: 80, prices: { van: 110, vip: 150, minibus: 180 }, note: { en: 'Changing airports? Allow at least 4 hours between flights; traffic across the Bosphorus can be heavy.', zh: '需要转换机场？两段航班之间请至少预留4小时，跨海峡交通可能拥堵。' } },
+  { id: 'galataport-cruise-terminal-to-istanbul-hotels', kind: 'city', destination: 'istanbul', from: { en: 'Galataport cruise terminal', zh: '加拉塔港邮轮码头' }, to: { en: 'Any Istanbul hotel', zh: '伊斯坦布尔任意酒店' }, durationMin: 25, prices: { van: 50, vip: 70, minibus: 90 } },
+  { id: 'galataport-cruise-terminal-to-istanbul-airport', kind: 'airport', destination: 'istanbul', from: { en: 'Galataport cruise terminal', zh: '加拉塔港邮轮码头' }, to: ist, durationMin: 50, prices: { van: 70, vip: 100, minibus: 120 } },
+  { id: 'istanbul-to-bursa', kind: 'intercity', destination: 'bursa', from: istAny, to: { en: 'Bursa city centre', zh: '布尔萨市中心' }, durationMin: 150, prices: { van: 210, vip: 265, minibus: 320 } },
+  { id: 'istanbul-to-canakkale-gallipoli', kind: 'intercity', destination: 'gallipoli', from: istAny, to: { en: 'Çanakkale / Gallipoli', zh: '恰纳卡莱 / 加里波利' }, durationMin: 270, prices: { van: 340, vip: 420, minibus: 495 } },
+
+  // ---- Cappadocia ----
+  { id: 'kayseri-airport-to-cappadocia', kind: 'airport', destination: 'cappadocia', from: asr, to: capHotels, durationMin: 60, prices: { van: 75, vip: 105, minibus: 125 }, note: capNote },
+  { id: 'cappadocia-to-kayseri-airport', kind: 'airport', destination: 'cappadocia', from: capHotels, to: asr, durationMin: 60, prices: { van: 75, vip: 105, minibus: 125 }, note: capDepNote },
+  { id: 'nevsehir-airport-to-cappadocia', kind: 'airport', destination: 'cappadocia', from: nav, to: capHotels, durationMin: 40, prices: { van: 65, vip: 95, minibus: 115 }, note: capNote },
+  { id: 'cappadocia-to-nevsehir-airport', kind: 'airport', destination: 'cappadocia', from: capHotels, to: nav, durationMin: 40, prices: { van: 65, vip: 95, minibus: 115 }, note: capDepNote },
+  { id: 'kayseri-airport-to-nevsehir-airport', kind: 'airport', destination: 'cappadocia', from: asr, to: nav, durationMin: 90, prices: { van: 110, vip: 145, minibus: 170 } },
+  { id: 'cappadocia-to-erciyes-ski-resort', kind: 'intercity', destination: 'cappadocia', from: capAny, to: { en: 'Mt Erciyes ski resort', zh: '埃尔吉耶斯山滑雪场' }, durationMin: 90, prices: { van: 95, vip: 125, minibus: 150 }, note: { en: 'Return the same day for twice the one-way price, with the driver waiting while you ski.', zh: '当天往返按单程两倍计价，司机在您滑雪时等候。' } },
+  { id: 'cappadocia-to-konya', kind: 'intercity', destination: 'cappadocia', from: capAny, to: { en: 'Konya city centre', zh: '科尼亚市中心' }, durationMin: 180, prices: { van: 260, vip: 320, minibus: 380 }, note: { en: 'Stop on the way at the Sultanhanı caravanserai at no extra cost.', zh: '途中可免费停留参观苏丹哈尼商队驿站。' } },
+  { id: 'cappadocia-to-ankara', kind: 'intercity', destination: 'cappadocia', from: capAny, to: { en: 'Ankara city centre or Ankara Airport (ESB)', zh: '安卡拉市中心或安卡拉机场（ESB）' }, durationMin: 210, prices: { van: 290, vip: 350, minibus: 420 } },
+  { id: 'cappadocia-to-antalya', kind: 'intercity', destination: 'cappadocia', from: capAny, to: { en: 'Antalya hotels', zh: '安塔利亚酒店' }, durationMin: 420, prices: { van: 520, vip: 620, minibus: 720 }, note: { en: 'A full-day drive through the Taurus Mountains, with stops for lunch and photos.', zh: '穿越托罗斯山脉的一整天车程，途中停车午餐和拍照。' } },
+  { id: 'cappadocia-to-pamukkale', kind: 'intercity', destination: 'cappadocia', from: capAny, to: { en: 'Pamukkale hotels', zh: '棉花堡酒店' }, durationMin: 480, prices: { van: 560, vip: 660, minibus: 780 }, note: { en: 'Break the drive in Konya to visit the Mevlana Museum.', zh: '可在科尼亚中途停留，参观梅夫拉纳博物馆。' } },
+
+  // ---- Antalya & Aegean ----
+  { id: 'antalya-airport-to-antalya-city', kind: 'airport', destination: 'antalya', from: ayt, to: antalya, durationMin: 25, prices: { van: 45, vip: 65, minibus: 80 } },
+  { id: 'antalya-city-to-antalya-airport', kind: 'airport', destination: 'antalya', from: antalya, to: ayt, durationMin: 25, prices: { van: 45, vip: 65, minibus: 80 } },
+  { id: 'izmir-airport-to-kusadasi-selcuk', kind: 'airport', destination: 'ephesus', from: adb, to: kus, durationMin: 60, prices: { van: 80, vip: 110, minibus: 140 } },
+  { id: 'kusadasi-selcuk-to-izmir-airport', kind: 'airport', destination: 'ephesus', from: kus, to: adb, durationMin: 60, prices: { van: 80, vip: 110, minibus: 140 } },
 ];
 
 /** Suggestions offered in the pickup / destination fields. */

@@ -813,3 +813,11 @@ h1, h2, .hero__title { text-wrap: balance; }
 .photo-grid .img-frame { aspect-ratio: 3 / 2; border-radius: var(--radius); overflow: hidden; }
 .photo-grid .img-frame img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 600px) { .photo-grid { grid-template-columns: 1fr; } }
+
+/* Transfer route links (destination pages, transfer pages) */
+.route-links { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+.route-links a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: inherit; text-decoration: none; height: 100%; }
+.route-links a:hover { border-color: var(--teal); }
+.route-links svg { width: 20px; height: 20px; color: var(--teal); flex: none; }
+.route-links__name { flex: 1; line-height: 1.4; }
+.route-links__price { white-space: nowrap; font-weight: 600; font-size: .9rem; }

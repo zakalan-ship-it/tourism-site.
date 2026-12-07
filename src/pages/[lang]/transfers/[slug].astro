@@ -1,0 +1,109 @@
+---
+/** One page per transfer route, so every route ("Kayseri Airport to Cappadocia" etc.) can be found on its own. */
+import ChatButton from '../../../components/ChatButton.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Icon from '../../../components/Icon.astro';
+import VehicleCard from '../../../components/VehicleCard.astro';
+import RouteLinks from '../../../components/RouteLinks.astro';
+import { fmt, formatPrice, langs, pick, url, useTranslations, type Lang } from '../../../i18n';
+import { routes, vehicles } from '../../../data/transfers';
+import { getDestination } from '../../../data/destinations';
+import { site } from '../../../config/site';
+import type { TransferRoute } from '../../../data/types';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) => routes.map((route) => ({ params: { lang, slug: route.id }, props: { route } })));
+}
+const { route: r } = Astro.props as { route: TransferRoute };
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const tr = t.transfers;
+const from = pick(r.from, lang);
+const to = pick(r.to, lang);
+const mins = (m: number) => (lang === 'zh' ? (m >= 60 ? `${Math.floor(m / 60)}小时${m % 60 ? `${m % 60}分钟` : ''}` : `${m}分钟`) : m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`);
+const time = mins(r.durationMin);
+const title = fmt(tr.detailTitle, { from, to });
+const lead = fmt(tr.detailLead, { from, to, time });
+const dest = getDestination(r.destination);
+const image = dest?.image ?? 'istanbul-skyline';
+const offered = vehicles.filter((v) => r.prices[v.id]);
+const minPrice = Math.min(...offered.map((v) => r.prices[v.id]!));
+// Same destination first (reverse direction leads), then the rest of the network.
+const reverse = routes.find((x) => x.id !== r.id && pick(x.from, 'en') === pick(r.to, 'en') && pick(x.to, 'en') === pick(r.from, 'en'));
+const more = [reverse, ...routes.filter((x) => x.id !== r.id && x !== reverse && x.destination === r.destination)].filter((x): x is TransferRoute => !!x).slice(0, 6);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Private transfer',
+  name: title,
+  description: lead,
+  provider: { '@type': 'TravelAgency', name: 'WellXplore' },
+  areaServed: pick(dest?.name, lang) || 'Türkiye',
+  offers: { '@type': 'AggregateOffer', lowPrice: minPrice, highPrice: Math.max(...offered.map((v) => r.prices[v.id]!)), priceCurrency: site.currency },
+};
+const book = `${url(lang, 'transfers/book')}?route=${r.id}`;
+---
+<BaseLayout lang={lang} title={title} description={lead} image={image} jsonLd={ld}>
+  <PageHero lang={lang} title={title} eyebrow={t.nav.transfers} lead={lead} image={image} crumbs={[{ label: t.nav.transfers, href: url(lang, 'transfers') }, { label: `${from} → ${to}` }]}>
+    <div class="hero__ctas on-dark" style="margin-top:26px">
+      <a class="btn btn--gold" href={book}>{tr.bookThis} <Icon name="arrow-right" /></a>
+      <span class="badge hero-price">{t.common.from} {formatPrice(minPrice, lang)}</span>
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="h-price">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">≈ {time}</span><h2 id="h-price">{tr.pricesByVehicle}</h2><p>{tr.routesNote}</p>{r.note && <p>{pick(r.note, lang)}</p>}</div></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th scope="col">{tr.vehicle}</th><th scope="col">{tr.passengers}</th><th scope="col">{tr.luggage}</th><th scope="col">{tr.oneWay}</th><th scope="col">{tr.roundTrip}</th><th scope="col"><span class="sr-only">{tr.bookThis}</span></th></tr></thead>
+          <tbody>
+            {offered.map((v) => (
+              <tr>
+                <td><strong>{pick(v.name, lang)}</strong><br /><span class="hint">{v.models}</span></td>
+                <td>{v.passengers}</td>
+                <td>{v.luggage}</td>
+                <td style="white-space:nowrap;font-weight:600">{formatPrice(r.prices[v.id]!, lang)}</td>
+                <td style="white-space:nowrap">{formatPrice(r.prices[v.id]! * 2, lang)}</td>
+                <td><a class="btn btn--primary btn--sm" href={book}>{tr.bookThis}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand section--tight">
+    <div class="container two-col" style="align-items:center">
+      <div>
+        <h2 style="margin-bottom:18px">{tr.included}</h2>
+        <ul class="checklist">{tr.includedList.map((i) => <li><Icon name="check-circle" />{i}</li>)}</ul>
+      </div>
+      <div class="form-card" style="text-align:center">
+        <Icon name="car" class="ornament" />
+        <h2 style="font-size:2rem">{tr.bookTitle}</h2>
+        <p>{tr.bookIntro}</p>
+        <a class="btn btn--primary" href={book}>{t.nav.bookTransfer} <Icon name="arrow-right" /></a>
+        <div style="margin-top:12px"><ChatButton lang={lang} text={title} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink" aria-labelledby="h-fleet">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">{tr.fleet}</span><h2 id="h-fleet">{tr.fleet}</h2></div></div>
+      <div class="grid grid--3">{offered.map((v) => <VehicleCard vehicle={v} lang={lang} detailed />)}</div>
+    </div>
+  </section>
+
+  {more.length > 0 && (
+    <section class="section" aria-labelledby="h-more">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">{t.nav.transfers}</span><h2 id="h-more">{tr.otherRoutes}</h2></div><a class="link-arrow" href={`${url(lang, 'transfers')}#routes`}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
+        <RouteLinks routes={more} lang={lang} />
+      </div>
+    </section>
+  )}
+</BaseLayout>
