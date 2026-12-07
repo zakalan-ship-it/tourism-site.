@@ -61,6 +61,16 @@ const antalya: L = { en: 'Antalya city / Kaleiçi hotels', zh: '安塔利亚市�
 const adb: L = { en: 'İzmir Airport (ADB)', zh: '伊兹密尔机场（ADB）' };
 const kus: L = { en: 'Kuşadası / Selçuk (Ephesus) hotels', zh: '库沙达斯 / 塞尔丘克（以弗所）酒店' };
 const istAny: L = { en: 'Istanbul (any hotel)', zh: '伊斯坦布尔（任意酒店）' };
+const kadikoy: L = { en: 'Kadıköy / Üsküdar (Asian side) hotels', zh: '卡德柯伊 / 于斯屈达尔（亚洲区）酒店' };
+const levent: L = { en: 'Şişli / Levent / Maslak hotels', zh: '希什利 / 莱文特 / 马斯拉克酒店' };
+const besiktas: L = { en: 'Beşiktaş / Ortaköy / Bosphorus hotels', zh: '贝西克塔什 / 奥塔科伊 / 博斯普鲁斯沿岸酒店' };
+const galataport: L = { en: 'Galataport cruise terminal', zh: '加拉塔港邮轮码头' };
+const sapanca: L = { en: 'Sapanca / Kartepe hotels', zh: '萨潘贾 / 卡尔泰佩酒店' };
+const bursaC: L = { en: 'Bursa city centre', zh: '布尔萨市中心' };
+const meet: L = {
+  en: 'Your driver tracks your flight and waits in the arrivals hall with a name sign, with 60 minutes of free waiting after landing.',
+  zh: '司机会跟踪您的航班，在到达大厅举牌等候，落地后免费等候60分钟。',
+};
 const capNote: L = {
   en: 'Most flights from Istanbul land at Kayseri (ASR) or Nevşehir (NAV); we meet every flight, including the early-morning arrivals, and take you straight to your hotel in Göreme, Uçhisar, Ürgüp, Avanos or Ortahisar.',
   zh: '从伊斯坦布尔出发的航班大多降落在开塞利（ASR）或内夫谢希尔（NAV）；我们接送所有航班，包括清晨抵达的航班，直接送您到格雷梅、乌奇希萨、于尔居普、阿瓦诺斯或奥塔希萨尔的酒店。',
@@ -77,16 +87,36 @@ const capDepNote: L = {
  */
 export const routes: TransferRoute[] = [
   // ---- Istanbul ----
-  { id: 'istanbul-airport-to-sultanahmet', kind: 'airport', destination: 'istanbul', from: ist, to: sult, durationMin: 50, prices: { van: 70, vip: 100, minibus: 120 } },
+  { id: 'istanbul-airport-to-sultanahmet', kind: 'airport', destination: 'istanbul', from: ist, to: sult, durationMin: 50, prices: { van: 70, vip: 100, minibus: 120 }, note: meet },
   { id: 'sultanahmet-to-istanbul-airport', kind: 'airport', destination: 'istanbul', from: sult, to: ist, durationMin: 50, prices: { van: 70, vip: 100, minibus: 120 } },
-  { id: 'istanbul-airport-to-taksim', kind: 'airport', destination: 'istanbul', from: ist, to: taksim, durationMin: 45, prices: { van: 65, vip: 95, minibus: 115 } },
+  { id: 'istanbul-airport-to-taksim', kind: 'airport', destination: 'istanbul', from: ist, to: taksim, durationMin: 45, prices: { van: 65, vip: 95, minibus: 115 }, note: meet },
   { id: 'taksim-to-istanbul-airport', kind: 'airport', destination: 'istanbul', from: taksim, to: ist, durationMin: 45, prices: { van: 65, vip: 95, minibus: 115 } },
-  { id: 'sabiha-gokcen-airport-to-sultanahmet', kind: 'airport', destination: 'istanbul', from: saw, to: sult, durationMin: 60, prices: { van: 75, vip: 105, minibus: 130 } },
+  { id: 'sabiha-gokcen-airport-to-sultanahmet', kind: 'airport', destination: 'istanbul', from: saw, to: sult, durationMin: 60, prices: { van: 75, vip: 105, minibus: 130 }, note: meet },
   { id: 'sultanahmet-to-sabiha-gokcen-airport', kind: 'airport', destination: 'istanbul', from: sult, to: saw, durationMin: 60, prices: { van: 75, vip: 105, minibus: 130 } },
-  { id: 'sabiha-gokcen-airport-to-taksim', kind: 'airport', destination: 'istanbul', from: saw, to: taksim, durationMin: 55, prices: { van: 75, vip: 105, minibus: 130 } },
+  { id: 'sabiha-gokcen-airport-to-taksim', kind: 'airport', destination: 'istanbul', from: saw, to: taksim, durationMin: 55, prices: { van: 75, vip: 105, minibus: 130 }, note: meet },
   { id: 'istanbul-airport-to-sabiha-gokcen-airport', kind: 'airport', destination: 'istanbul', from: ist, to: saw, durationMin: 80, prices: { van: 110, vip: 150, minibus: 180 }, note: { en: 'Changing airports? Allow at least 4 hours between flights; traffic across the Bosphorus can be heavy.', zh: '需要转换机场？两段航班之间请至少预留4小时，跨海峡交通可能拥堵。' } },
   { id: 'galataport-cruise-terminal-to-istanbul-hotels', kind: 'city', destination: 'istanbul', from: { en: 'Galataport cruise terminal', zh: '加拉塔港邮轮码头' }, to: { en: 'Any Istanbul hotel', zh: '伊斯坦布尔任意酒店' }, durationMin: 25, prices: { van: 50, vip: 70, minibus: 90 } },
   { id: 'galataport-cruise-terminal-to-istanbul-airport', kind: 'airport', destination: 'istanbul', from: { en: 'Galataport cruise terminal', zh: '加拉塔港邮轮码头' }, to: ist, durationMin: 50, prices: { van: 70, vip: 100, minibus: 120 } },
+  { id: 'taksim-to-sabiha-gokcen-airport', kind: 'airport', destination: 'istanbul', from: taksim, to: saw, durationMin: 55, prices: { van: 75, vip: 105, minibus: 130 } },
+  { id: 'sabiha-gokcen-airport-to-istanbul-airport', kind: 'airport', destination: 'istanbul', from: saw, to: ist, durationMin: 80, prices: { van: 110, vip: 150, minibus: 180 }, note: { en: 'Changing airports? Allow at least 4 hours between flights; traffic across the Bosphorus can be heavy.', zh: '需要转换机场？两段航班之间请至少预留4小时，跨海峡交通可能拥堵。' } },
+  { id: 'istanbul-airport-to-kadikoy', kind: 'airport', destination: 'istanbul', from: ist, to: kadikoy, durationMin: 70, prices: { van: 85, vip: 115, minibus: 140 }, note: meet },
+  { id: 'kadikoy-to-istanbul-airport', kind: 'airport', destination: 'istanbul', from: kadikoy, to: ist, durationMin: 70, prices: { van: 85, vip: 115, minibus: 140 } },
+  { id: 'sabiha-gokcen-airport-to-kadikoy', kind: 'airport', destination: 'istanbul', from: saw, to: kadikoy, durationMin: 40, prices: { van: 55, vip: 80, minibus: 100 }, note: meet },
+  { id: 'kadikoy-to-sabiha-gokcen-airport', kind: 'airport', destination: 'istanbul', from: kadikoy, to: saw, durationMin: 40, prices: { van: 55, vip: 80, minibus: 100 } },
+  { id: 'istanbul-airport-to-sisli-levent', kind: 'airport', destination: 'istanbul', from: ist, to: levent, durationMin: 40, prices: { van: 60, vip: 90, minibus: 110 }, note: meet },
+  { id: 'sisli-levent-to-istanbul-airport', kind: 'airport', destination: 'istanbul', from: levent, to: ist, durationMin: 40, prices: { van: 60, vip: 90, minibus: 110 } },
+  { id: 'sabiha-gokcen-airport-to-sisli-levent', kind: 'airport', destination: 'istanbul', from: saw, to: levent, durationMin: 60, prices: { van: 75, vip: 105, minibus: 130 }, note: meet },
+  { id: 'sisli-levent-to-sabiha-gokcen-airport', kind: 'airport', destination: 'istanbul', from: levent, to: saw, durationMin: 60, prices: { van: 75, vip: 105, minibus: 130 } },
+  { id: 'istanbul-airport-to-besiktas-ortakoy', kind: 'airport', destination: 'istanbul', from: ist, to: besiktas, durationMin: 50, prices: { van: 65, vip: 95, minibus: 115 }, note: meet },
+  { id: 'besiktas-ortakoy-to-istanbul-airport', kind: 'airport', destination: 'istanbul', from: besiktas, to: ist, durationMin: 50, prices: { van: 65, vip: 95, minibus: 115 } },
+  { id: 'sabiha-gokcen-airport-to-besiktas-ortakoy', kind: 'airport', destination: 'istanbul', from: saw, to: besiktas, durationMin: 55, prices: { van: 75, vip: 105, minibus: 130 }, note: meet },
+  { id: 'istanbul-airport-to-galataport-cruise-terminal', kind: 'airport', destination: 'istanbul', from: ist, to: galataport, durationMin: 50, prices: { van: 70, vip: 100, minibus: 120 }, note: { en: 'Flying in to join your cruise? We wait for delayed flights and take you straight to the ship.', zh: '飞来登船？航班延误我们也会等候，直接送您上船。' } },
+  { id: 'sabiha-gokcen-airport-to-galataport-cruise-terminal', kind: 'airport', destination: 'istanbul', from: saw, to: galataport, durationMin: 60, prices: { van: 75, vip: 105, minibus: 130 } },
+  { id: 'galataport-cruise-terminal-to-sabiha-gokcen-airport', kind: 'airport', destination: 'istanbul', from: galataport, to: saw, durationMin: 60, prices: { van: 75, vip: 105, minibus: 130 } },
+  { id: 'istanbul-airport-to-sapanca', kind: 'intercity', destination: 'istanbul', from: ist, to: sapanca, durationMin: 140, prices: { van: 190, vip: 240, minibus: 290 }, note: { en: 'Lake Sapanca and the Kartepe mountains, a favourite green escape about two hours east of Istanbul.', zh: '萨潘贾湖和卡尔泰佩山——伊斯坦布尔以东约两小时车程的热门绿色度假地。' } },
+  { id: 'sabiha-gokcen-airport-to-sapanca', kind: 'intercity', destination: 'istanbul', from: saw, to: sapanca, durationMin: 90, prices: { van: 140, vip: 180, minibus: 220 } },
+  { id: 'istanbul-airport-to-bursa', kind: 'intercity', destination: 'bursa', from: ist, to: bursaC, durationMin: 170, prices: { van: 230, vip: 290, minibus: 350 } },
+  { id: 'sabiha-gokcen-airport-to-bursa', kind: 'intercity', destination: 'bursa', from: saw, to: bursaC, durationMin: 130, prices: { van: 190, vip: 240, minibus: 290 } },
   { id: 'istanbul-to-bursa', kind: 'intercity', destination: 'bursa', from: istAny, to: { en: 'Bursa city centre', zh: '布尔萨市中心' }, durationMin: 150, prices: { van: 210, vip: 265, minibus: 320 } },
   { id: 'istanbul-to-canakkale-gallipoli', kind: 'intercity', destination: 'gallipoli', from: istAny, to: { en: 'Çanakkale / Gallipoli', zh: '恰纳卡莱 / 加里波利' }, durationMin: 270, prices: { van: 340, vip: 420, minibus: 495 } },
 
