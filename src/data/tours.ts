@@ -1,4 +1,6 @@
 import type { Tour } from './types';
+import { cappadociaTours } from './tours-cappadocia';
+import { istanbulTours } from './tours-istanbul';
 import type { Lang } from '../i18n/languages';
 
 /**
@@ -271,6 +273,7 @@ export const tours: Tour[] = [
       { en: 'Venues can change: if a shop is closed on the day, your guide goes to an equally good one nearby.', zh: '店铺可能有变动：如当天某家店休息，导游会安排附近同样优质的店。' },
     ],
   },
+  ...istanbulTours,
   // ---- Cappadocia day tours (run with licensed partner guides based in Cappadocia) ----
   {
     slug: 'cappadocia-red-tour',
@@ -397,6 +400,7 @@ export const tours: Tour[] = [
     excluded: ['entranceTickets', 'mealsExcluded', 'capBalloonExtra', 'guideTips'],
     important: ['capNoShopping', 'bigGroups'],
   },
+  ...cappadociaTours,
   {
     slug: 'istanbul-2-day-private-guide',
     featured: true,

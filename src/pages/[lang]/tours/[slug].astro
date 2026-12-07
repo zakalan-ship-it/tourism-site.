@@ -12,6 +12,7 @@ import { toursFor, offerPrice } from '../../../data/tours';
 import { getDestination } from '../../../data/destinations';
 import { phrase } from '../../../data/phrases';
 import type { Tour } from '../../../data/types';
+import { site } from '../../../config/site';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) => toursFor(lang).map((tour) => ({ params: { lang, slug: tour.slug }, props: { tour } })));
@@ -57,7 +58,7 @@ const ld = {
   touristType: t.tourType[tour.type],
   itinerary: { '@type': 'ItemList', itemListElement: places.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Place', name: pick(p!.name, lang) } })) },
   provider: { '@type': 'TravelAgency', name: 'WellXplore' },
-  ...(finalPrice !== null ? { offers: { '@type': 'Offer', price: finalPrice, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: new URL(url(lang, `tours/${tour.slug}`), Astro.site).href } } : {}),
+  ...(finalPrice !== null ? { offers: { '@type': 'Offer', price: finalPrice, priceCurrency: site.currency, availability: 'https://schema.org/InStock', url: new URL(url(lang, `tours/${tour.slug}`), Astro.site).href } } : {}),
 };
 const waText = `${t.tour.inquireTitle}: ${title}`;
 ---
