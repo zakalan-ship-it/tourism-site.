@@ -35,6 +35,11 @@ export const site = {
    * that Google Search Console / Bing Webmaster Tools gives you (HTML tag method).
    */
   verification: { google: '', bing: '' },
+  /**
+   * Google Analytics 4 measurement ID, e.g. 'G-ABC123XYZ'. Empty = no analytics at all.
+   * GA4 starts with consent denied and only records after the visitor accepts analytics cookies.
+   */
+  analytics: { ga4: '' },
 
   /** Profile URLs. International channels show on /en/, Chinese channels on /zh/. Empty = hidden. */
   social: {

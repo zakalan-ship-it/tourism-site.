@@ -5,6 +5,8 @@
  * - Otherwise the visitor gets a ready-made WhatsApp / e-mail message. Nothing is ever
  *   presented as a confirmed booking or payment.
  */
+import { landingInfo, track } from './analytics';
+
 type Dict = Record<string, string>;
 interface I18n {
   lang: string;
@@ -121,7 +123,7 @@ function summarise(form: HTMLFormElement) {
 }
 
 function payload(form: HTMLFormElement) {
-  const data: Record<string, unknown> = { formType: form.dataset.form, page: location.href, language: document.documentElement.lang };
+  const data: Record<string, unknown> = { formType: form.dataset.form, page: location.href, language: document.documentElement.lang, ...landingInfo() };
   new FormData(form).forEach((v, k) => { data[k] = v; });
   return data;
 }
@@ -173,7 +175,8 @@ async function submitForm(form: HTMLFormElement, data: I18n) {
   const f = data.form;
   const summary = summarise(form);
   const endpoint = form.dataset.endpoint || data.config.endpoint;
-  if (!endpoint) { readyState(form, data, summary); return; }
+  // No form backend yet: the visitor sends the summary by WhatsApp or e-mail, so count the completed form here.
+  if (!endpoint) { track('inquiry_ready', { form_type: form.dataset.form }); readyState(form, data, summary); return; }
 
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const label = button?.textContent;
@@ -185,6 +188,7 @@ async function submitForm(form: HTMLFormElement, data: I18n) {
       body: JSON.stringify({ ...payload(form), summary }),
     });
     if (!res.ok) throw new Error(String(res.status));
+    track(form.dataset.form === 'transfer' ? 'transfer_book' : 'inquiry_submit', { form_type: form.dataset.form });
     form.reset();
     setStatus(form, `<div class="form-status form-status--ok"><h3>${esc(f.successTitle)}</h3><p>${esc(f.successText)}</p></div>`);
   } catch {

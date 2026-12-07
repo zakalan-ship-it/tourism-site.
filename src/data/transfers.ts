@@ -180,6 +180,23 @@ export const routes: TransferRoute[] = [
   { id: 'kusadasi-selcuk-to-izmir-airport', kind: 'airport', destination: 'ephesus', from: kus, to: adb, durationMin: 60, prices: { van: 80, vip: 110, minibus: 140 } },
 ];
 
+/** The same route in the other direction, if we list it (matched on the English place names). */
+export const reverseOf = (r: TransferRoute) => routes.find((x) => x !== r && x.from.en === r.to.en && x.to.en === r.from.en);
+/**
+ * One page per route: the direction listed first owns the page and covers both directions;
+ * the other direction's URL redirects to it (see astro.config.mjs). Booking still offers both directions.
+ */
+export const pageRoutes = routes.filter((r) => {
+  const rev = reverseOf(r);
+  return !rev || routes.indexOf(r) < routes.indexOf(rev);
+});
+/** Id of the page that shows this route (its own, or the other direction's). */
+export const pageIdFor = (r: TransferRoute) => (pageRoutes.includes(r) ? r.id : reverseOf(r)!.id);
+/** Old one-direction ids → the page that now covers them. */
+export const transferRedirects: Record<string, string> = Object.fromEntries(
+  routes.filter((r) => !pageRoutes.includes(r)).map((r) => [r.id, reverseOf(r)!.id]),
+);
+
 /** Suggestions offered in the pickup / destination fields. */
 export const locationSuggestions: L[] = [
   ist,

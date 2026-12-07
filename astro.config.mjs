@@ -1,6 +1,14 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { writeFileSync } from 'node:fs';
+import { transferRedirects } from './src/data/transfers.ts';
+
+const langs = ['en', 'zh'];
+// Each transfer route has one page for both directions; the reverse direction's old URL redirects to it.
+const redirects = Object.fromEntries(
+  langs.flatMap((l) => Object.entries(transferRedirects).map(([from, to]) => [`/${l}/transfers/${from}/`, `/${l}/transfers/${to}/`])),
+);
 
 // Change the default `site` to the real domain before going live (canonical URLs, hreflang, sitemap).
 // SITE_URL / BASE_PATH let the same code run on a sub-path, e.g. GitHub Pages:
@@ -10,8 +18,22 @@ export default defineConfig({
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
   build: { format: 'directory' },
+  redirects,
   integrations: [
+    // Real 301s for hosts that read a _redirects file (Netlify, Cloudflare Pages); others use the meta-refresh pages.
+    {
+      name: 'redirects-file',
+      hooks: {
+        'astro:build:done': ({ dir }) => {
+          const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
+          const lines = Object.entries(redirects).map(([from, to]) => `${base}${from} ${base}${to} 301`);
+          writeFileSync(new URL('_redirects', dir), lines.join('\n') + '\n');
+        },
+      },
+    },
     sitemap({
+      // The root page only picks a language (noindex), so it stays out of the sitemap.
+      filter: (page) => new URL(page).pathname !== (process.env.BASE_PATH || '/').replace(/\/?$/, '/'),
       i18n: { defaultLocale: 'en', locales: { en: 'en', zh: 'zh-CN' } },
     }),
   ],

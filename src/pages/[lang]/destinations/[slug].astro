@@ -7,7 +7,7 @@ import TourCard from '../../../components/TourCard.astro';
 import ActivityCard from '../../../components/ActivityCard.astro';
 import DestinationCard from '../../../components/DestinationCard.astro';
 import RouteLinks from '../../../components/RouteLinks.astro';
-import { routes } from '../../../data/transfers';
+import { pageRoutes } from '../../../data/transfers';
 import { fmt, formatPrice, langs, pick, url, useTranslations, type Lang } from '../../../i18n';
 import { destinations, regions } from '../../../data/destinations';
 import { offerPrice, toursFor } from '../../../data/tours';
@@ -30,7 +30,7 @@ const dTours = toursFor(lang)
 const perPerson = dTours.filter((x) => x.priceFrom !== null && (x.priceUnit ?? 'person') === 'person').map((x) => (x.offer ? offerPrice(x.priceFrom!, x.offer.discount) : x.priceFrom!));
 const minPrice = perPerson.length ? Math.min(...perPerson) : null;
 const dActs = activities.filter((a) => a.destination === d.slug);
-const dRoutes = routes.filter((r) => r.destination === d.slug);
+const dRoutes = pageRoutes.filter((r) => r.destination === d.slug);
 const others = destinations.filter((x) => x.slug !== d.slug && x.region === d.region).concat(destinations.filter((x) => x.region !== d.region)).slice(0, 4);
 const gallery = d.gallery?.length ? d.gallery.slice(0, 2) : [];
 const ld = { '@context': 'https://schema.org', '@type': 'TouristDestination', name, description: pick(d.intro, lang), touristType: pick(d.tagline, lang), containedInPlace: { '@type': 'Country', name: 'Türkiye' } };

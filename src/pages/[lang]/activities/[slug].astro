@@ -12,6 +12,8 @@ import { activities } from '../../../data/activities';
 import { getDestination } from '../../../data/destinations';
 import { phrase } from '../../../data/phrases';
 import type { Activity } from '../../../data/types';
+import { offerPrice } from '../../../data/tours';
+import { site } from '../../../config/site';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) => activities.map((activity) => ({ params: { lang, slug: activity.slug }, props: { activity } })));
@@ -24,12 +26,16 @@ const dest = getDestination(a.destination);
 const place = pick(dest?.name, lang);
 const duration = durationLabel(lang, a);
 const related = activities.filter((x) => x.slug !== a.slug && (x.category === a.category || x.destination === a.destination)).slice(0, 3);
+const finalPrice = a.priceFrom !== null ? (a.offer ? offerPrice(a.priceFrom, a.offer.discount) : a.priceFrom) : null;
+// A bookable experience, so TouristTrip with its starting price (the place itself is the destination page).
 const ld = {
   '@context': 'https://schema.org',
-  '@type': 'TouristAttraction',
+  '@type': 'TouristTrip',
   name: title,
   description: pick(a.summary, lang),
-  address: { '@type': 'PostalAddress', addressLocality: place, addressCountry: 'TR' },
+  provider: { '@type': 'TravelAgency', name: site.name, url: site.url },
+  itinerary: { '@type': 'Place', name: place, address: { '@type': 'PostalAddress', addressLocality: place, addressCountry: 'TR' } },
+  ...(finalPrice !== null ? { offers: { '@type': 'Offer', price: finalPrice, priceCurrency: site.currency, availability: 'https://schema.org/InStock', url: new URL(url(lang, `activities/${a.slug}`), Astro.site).href } } : {}),
 };
 ---
 <BaseLayout lang={lang} title={title} description={pick(a.summary, lang)} image={a.image} jsonLd={ld}>

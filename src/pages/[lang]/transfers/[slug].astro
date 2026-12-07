@@ -1,5 +1,8 @@
 ---
-/** One page per transfer route, so every route ("Kayseri Airport to Cappadocia" etc.) can be found on its own. */
+/**
+ * One page per transfer route ("Kayseri Airport to Cappadocia" etc.), covering both directions.
+ * The reverse direction's old URL redirects here (astro.config.mjs).
+ */
 import ChatButton from '../../../components/ChatButton.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
@@ -7,13 +10,13 @@ import Icon from '../../../components/Icon.astro';
 import VehicleCard from '../../../components/VehicleCard.astro';
 import RouteLinks from '../../../components/RouteLinks.astro';
 import { fmt, formatPrice, langs, pick, url, useTranslations, type Lang } from '../../../i18n';
-import { routes, vehicles } from '../../../data/transfers';
+import { pageRoutes, reverseOf, vehicles } from '../../../data/transfers';
 import { getDestination } from '../../../data/destinations';
 import { site } from '../../../config/site';
 import type { TransferRoute } from '../../../data/types';
 
 export function getStaticPaths() {
-  return langs.flatMap((lang) => routes.map((route) => ({ params: { lang, slug: route.id }, props: { route } })));
+  return langs.flatMap((lang) => pageRoutes.map((route) => ({ params: { lang, slug: route.id }, props: { route } })));
 }
 const { route: r } = Astro.props as { route: TransferRoute };
 const lang = Astro.params.lang as Lang;
@@ -23,15 +26,15 @@ const from = pick(r.from, lang);
 const to = pick(r.to, lang);
 const mins = (m: number) => (lang === 'zh' ? (m >= 60 ? `${Math.floor(m / 60)}小时${m % 60 ? `${m % 60}分钟` : ''}` : `${m}分钟`) : m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`);
 const time = mins(r.durationMin);
-const title = fmt(tr.detailTitle, { from, to });
-const lead = fmt(tr.detailLead, { from, to, time });
+const rev = reverseOf(r);
+const title = fmt(rev ? tr.detailTitleBoth : tr.detailTitle, { from, to });
+const lead = fmt(rev ? tr.detailLeadBoth : tr.detailLead, { from, to, time });
 const dest = getDestination(r.destination);
 const image = dest?.image ?? 'istanbul-skyline';
 const offered = vehicles.filter((v) => r.prices[v.id]);
 const minPrice = Math.min(...offered.map((v) => r.prices[v.id]!));
-// Same destination first (reverse direction leads), then the rest of the network.
-const reverse = routes.find((x) => x.id !== r.id && pick(x.from, 'en') === pick(r.to, 'en') && pick(x.to, 'en') === pick(r.from, 'en'));
-const more = [reverse, ...routes.filter((x) => x.id !== r.id && x !== reverse && x.destination === r.destination)].filter((x): x is TransferRoute => !!x).slice(0, 6);
+// Other routes in the same destination.
+const more = pageRoutes.filter((x) => x.id !== r.id && x.destination === r.destination).slice(0, 6);
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -43,18 +46,21 @@ const ld = {
   offers: { '@type': 'AggregateOffer', lowPrice: minPrice, highPrice: Math.max(...offered.map((v) => r.prices[v.id]!)), priceCurrency: site.currency },
 };
 const book = `${url(lang, 'transfers/book')}?route=${r.id}`;
+const bookBack = rev ? `${url(lang, 'transfers/book')}?route=${rev.id}` : '';
+const notes = [r.note && pick(r.note, lang), rev?.note && rev.note !== r.note && pick(rev.note, lang)].filter(Boolean) as string[];
 ---
 <BaseLayout lang={lang} title={title} description={lead} image={image} jsonLd={ld}>
-  <PageHero lang={lang} title={title} eyebrow={t.nav.transfers} lead={lead} image={image} crumbs={[{ label: t.nav.transfers, href: url(lang, 'transfers') }, { label: `${from} → ${to}` }]}>
+  <PageHero lang={lang} title={title} eyebrow={t.nav.transfers} lead={lead} image={image} crumbs={[{ label: t.nav.transfers, href: url(lang, 'transfers') }, { label: rev ? `${from} ⇄ ${to}` : `${from} → ${to}` }]}>
     <div class="hero__ctas on-dark" style="margin-top:26px">
-      <a class="btn btn--gold" href={book}>{tr.bookThis} <Icon name="arrow-right" /></a>
+      <a class="btn btn--gold" href={book}>{rev ? `${from} → ${to}` : tr.bookThis} <Icon name="arrow-right" /></a>
+      {rev && <a class="btn btn--outline" href={bookBack}>{to} → {from}</a>}
       <span class="badge hero-price">{t.common.from} {formatPrice(minPrice, lang)}</span>
     </div>
   </PageHero>
 
   <section class="section" aria-labelledby="h-price">
     <div class="container">
-      <div class="section-head"><div><span class="eyebrow">≈ {time}</span><h2 id="h-price">{tr.pricesByVehicle}</h2><p>{tr.routesNote}</p>{r.note && <p>{pick(r.note, lang)}</p>}</div></div>
+      <div class="section-head"><div><span class="eyebrow">≈ {time}</span><h2 id="h-price">{tr.pricesByVehicle}</h2><p>{tr.routesNote}</p>{rev && <p>{tr.bothWays}</p>}{notes.map((n) => <p>{n}</p>)}</div></div>
       <div class="table-wrap">
         <table class="table">
           <thead><tr><th scope="col">{tr.vehicle}</th><th scope="col">{tr.passengers}</th><th scope="col">{tr.luggage}</th><th scope="col">{tr.oneWay}</th><th scope="col">{tr.roundTrip}</th><th scope="col"><span class="sr-only">{tr.bookThis}</span></th></tr></thead>

@@ -1,6 +1,7 @@
 import { initForms } from './forms';
 import { initFilters } from './filters';
 import { initTransferForm } from './transfer';
+import { applyConsent, rememberLanding, trackContactClicks } from './analytics';
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
@@ -182,7 +183,7 @@ function initCookies() {
   const prefs = $('[data-cookie-prefs]', box);
   const save = $('[data-cookie-save]', box);
   const cats = $$<HTMLInputElement>('[data-cookie-cat]', box);
-  const store = (value: Record<string, boolean>) => { storage('wx-consent', JSON.stringify({ ...value, date: new Date().toISOString() })); box.hidden = true; };
+  const store = (value: Record<string, boolean>) => { storage('wx-consent', JSON.stringify({ ...value, date: new Date().toISOString() })); applyConsent(value); box.hidden = true; };
   const saved = storage('wx-consent');
   if (!saved) box.hidden = false;
   else {
@@ -228,6 +229,8 @@ function init() {
   initSectionNav();
   initDateCheck();
   initCookies();
+  rememberLanding();
+  trackContactClicks();
   initPrint();
   initWeChat();
   initForms();

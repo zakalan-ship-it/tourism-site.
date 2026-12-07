@@ -33,6 +33,8 @@ const t = useTranslations(lang);
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site ?? site.url).href;
 const fullTitle = title.includes('WellXplore') ? title : `${title} | WellXplore`;
+// Search results cut titles at about 60–65 characters: long page names drop the brand suffix there.
+const seoTitle = fullTitle.length > 65 && !title.includes('WellXplore') ? title : fullTitle;
 
 const ogMeta = getImage(image ?? 'istanbul-skyline');
 const ogImage = ogMeta ? new URL((await getAstroImage({ src: ogMeta, width: 1200, format: 'jpg' })).src, Astro.site ?? site.url).href : undefined;
@@ -67,12 +69,32 @@ const clientI18n = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
+    <title>{seoTitle}</title>
     <meta name="description" content={description} />
     {(noindex || process.env.PREVIEW === "1") && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     {site.verification.google && <meta name="google-site-verification" content={site.verification.google} />}
     {site.verification.bing && <meta name="msvalidate.01" content={site.verification.bing} />}
+    {site.analytics.ga4 && !noindex && process.env.PREVIEW !== '1' && (
+      <>
+        {/* Consent mode: everything denied until the visitor accepts analytics cookies (see scripts/analytics.ts). */}
+        <script is:inline define:vars={{ ga4: site.analytics.ga4 }}>
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { dataLayer.push(arguments); };
+          var c = {};
+          try { c = JSON.parse(localStorage.getItem('wx-consent') || '{}'); } catch (e) {}
+          gtag('consent', 'default', {
+            analytics_storage: c.analytics ? 'granted' : 'denied',
+            ad_storage: c.marketing ? 'granted' : 'denied',
+            ad_user_data: c.marketing ? 'granted' : 'denied',
+            ad_personalization: c.marketing ? 'granted' : 'denied',
+          });
+          gtag('js', new Date());
+          gtag('config', ga4);
+        </script>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.analytics.ga4}`}></script>
+      </>
+    )}
     {availableLangs.map((l) => (
       <link rel="alternate" hreflang={languages[l].htmlLang} href={new URL(switchLangPath(path, l), Astro.site ?? site.url).href} />
     ))}

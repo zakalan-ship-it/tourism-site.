@@ -4,7 +4,7 @@ import PageHero from '../../../components/PageHero.astro';
 import Icon from '../../../components/Icon.astro';
 import VehicleCard from '../../../components/VehicleCard.astro';
 import { fmt, formatPrice, langPaths, pick, url, useTranslations, type Lang } from '../../../i18n';
-import { routes, vehicles } from '../../../data/transfers';
+import { pageRoutes as routes, reverseOf, vehicles } from '../../../data/transfers';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -67,7 +67,7 @@ const mins = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m 
           <tbody>
             {routes.map((r) => (
               <tr>
-                <td><a href={url(lang, `transfers/${r.id}`)}><strong>{pick(r.from, lang)}</strong><br />→ {pick(r.to, lang)}</a></td>
+                <td><a href={url(lang, `transfers/${r.id}`)}><strong>{pick(r.from, lang)}</strong><br />{reverseOf(r) ? '⇄' : '→'} {pick(r.to, lang)}</a></td>
                 <td style="white-space:nowrap">≈ {mins(r.durationMin)}</td>
                 {tableVehicles.map((v) => <td style="white-space:nowrap;font-weight:600">{r.prices[v.id] ? formatPrice(r.prices[v.id]!, lang) : '—'}</td>)}
                 <td><a class="btn btn--primary btn--sm" href={`${url(lang, 'transfers/book')}?route=${r.id}`}>{tr.bookThis}</a></td>
