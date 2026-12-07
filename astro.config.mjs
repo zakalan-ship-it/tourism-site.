@@ -5,9 +5,11 @@ import { writeFileSync } from 'node:fs';
 import { transferRedirects } from './src/data/transfers.ts';
 
 const langs = ['en', 'zh'];
+const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
 // Each transfer route has one page for both directions; the reverse direction's old URL redirects to it.
+// Sources are relative to `base`; destinations are full paths, so they carry it.
 const redirects = Object.fromEntries(
-  langs.flatMap((l) => Object.entries(transferRedirects).map(([from, to]) => [`/${l}/transfers/${from}/`, `/${l}/transfers/${to}/`])),
+  langs.flatMap((l) => Object.entries(transferRedirects).map(([from, to]) => [`/${l}/transfers/${from}/`, `${base}/${l}/transfers/${to}/`])),
 );
 
 // Change the default `site` to the real domain before going live (canonical URLs, hreflang, sitemap).
@@ -25,8 +27,7 @@ export default defineConfig({
       name: 'redirects-file',
       hooks: {
         'astro:build:done': ({ dir }) => {
-          const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
-          const lines = Object.entries(redirects).map(([from, to]) => `${base}${from} ${base}${to} 301`);
+          const lines = Object.entries(redirects).map(([from, to]) => `${base}${from} ${to} 301`);
           writeFileSync(new URL('_redirects', dir), lines.join('\n') + '\n');
         },
       },
