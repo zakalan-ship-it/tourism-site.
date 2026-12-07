@@ -7,11 +7,10 @@ export const site = {
   url: 'https://www.wellxplore.com',
 
   contact: {
-    // PLACEHOLDERS — replace with the real details before launch.
-    phoneDisplay: '+90 212 000 00 00',
-    phoneHref: '+902120000000',
+    phoneDisplay: '+90 530 143 00 23',
+    phoneHref: '+905301430023',
     /** WhatsApp number in international format, digits only (no +, spaces or dashes). */
-    whatsapp: '905000000000',
+    whatsapp: '905301430023',
     email: 'info@wellxplore.com',
     address: {
       line1: 'Hürriyet Mah. Mahmutbey Cad. No: 17/506',
