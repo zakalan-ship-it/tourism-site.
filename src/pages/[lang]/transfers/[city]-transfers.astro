@@ -1,0 +1,69 @@
+---
+/** One page per city listing its transfer routes and prices: /<lang>/transfers/istanbul-airport-transfers/ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import RouteTable from '../../../components/RouteTable.astro';
+import Icon from '../../../components/Icon.astro';
+import { fmt, formatPrice, langs, pick, url, useTranslations, type Lang } from '../../../i18n';
+import { transferPages, type CityPage } from '../../../data/city-pages';
+import { dayTourPageFor } from '../../../data/day-tours';
+import { getDestination } from '../../../data/destinations';
+import { getHub } from '../../../data/hubs';
+import { pageRoutes } from '../../../data/transfers';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) => transferPages.map((page) => ({ params: { lang, city: page.path }, props: { page } })));
+}
+const { page } = Astro.props as { page: CityPage };
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const tr = t.transfers;
+const cp = t.cityPage;
+const city = pick(getDestination(page.dest)!.name, lang);
+const label = pick(page.name, lang);
+const heading = label.charAt(0).toUpperCase() + label.slice(1);
+// Airport routes first, then the rest.
+const list = pageRoutes.filter((r) => r.destination === page.dest).sort((a, b) => (a.kind === 'airport' ? 0 : 1) - (b.kind === 'airport' ? 0 : 1));
+const minPrice = Math.min(...list.flatMap((r) => Object.values(r.prices).filter((p): p is number => !!p)));
+const others = transferPages.filter((p) => p.dest !== page.dest);
+const day = dayTourPageFor(page.dest);
+const description = fmt(pick(page.description, lang), { n: list.length, price: formatPrice(minPrice, lang) });
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: pick(page.title, lang),
+  itemListElement: list.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(url(lang, `transfers/${r.id}`), Astro.site).href, name: `${pick(r.from, lang)} – ${pick(r.to, lang)}` })),
+};
+---
+<BaseLayout lang={lang} title={pick(page.title, lang)} description={description} image={page.image} jsonLd={ld}>
+  <PageHero lang={lang} title={heading} eyebrow={fmt(cp.routes, { n: list.length })} lead={pick(page.intro, lang)} image={page.image} crumbs={[{ label: t.nav.transfers, href: url(lang, 'transfers') }, { label: heading }]} vivid>
+    <div class="hero__ctas">
+      <a class="btn btn--gold" href={url(lang, 'transfers/book')}>{t.nav.bookTransfer} <Icon name="arrow-right" /></a>
+      <span class="badge hero-price">{t.common.from} {formatPrice(minPrice, lang)} {t.common.perVehicle}</span>
+    </div>
+  </PageHero>
+
+  <section class="section section--tight" aria-labelledby="h-routes">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">{t.nav.transfers}</span><h2 id="h-routes">{fmt(t.destination.transfersHere, { name: city })}</h2><p>{cp.perCar}</p></div></div>
+      <RouteTable routes={list} lang={lang} caption={heading} />
+    </div>
+  </section>
+
+  <section class="section section--sand section--tight">
+    <div class="container two-col" style="align-items:center">
+      <div>
+        <h2 style="margin-bottom:18px">{tr.included}</h2>
+        <ul class="checklist">{tr.includedList.map((i) => <li><Icon name="check-circle" />{i}</li>)}</ul>
+      </div>
+      <div>
+        <h2 style="margin-bottom:18px">{cp.otherTransfers}</h2>
+        <div class="chips">
+          {others.map((p) => <a class="chip" href={url(lang, `transfers/${p.path}-transfers`)}><Icon name="car" />{pick(p.name, lang)}</a>)}
+          {day && <a class="chip" href={url(lang, `tours/${day.dest}-day-tours`)}><Icon name="compass" />{pick(day.name, lang)}</a>}
+          {getHub(page.dest) && <a class="chip" href={url(lang, `destinations/${page.dest}`)}><Icon name="compass" />{fmt(t.dayTourPage.guideLink, { name: city })}</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

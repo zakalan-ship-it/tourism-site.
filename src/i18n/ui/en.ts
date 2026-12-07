@@ -16,6 +16,7 @@ const en = {
     allDestinations: 'All destinations',
     activities: 'Experiences',
     allActivities: 'All experiences',
+    allTransfers: 'All transfers',
     transfers: 'Transfers',
     airportTransfers: 'Airport transfers',
     privateTransfers: 'Private & intercity transfers',
@@ -359,6 +360,15 @@ const en = {
     otherCities: 'Day tours in other cities',
     byCity: 'Day tours by city',
     seeAllDay: 'See all {n} day tours',
+  },
+  cityPage: {
+    catIn: '{city} {cat}',
+    cat: { cultural: 'cultural tours', historical: 'historical tours', bosphorus: 'Bosphorus cruises', food: 'food experiences', balloon: 'hot air balloon flights', private: 'private guides', shopping: 'shopping', adventure: 'adventure activities', family: 'family activities' },
+    otherExperiences: 'Experiences in other cities',
+    otherTransfers: 'Transfers in other cities',
+    count: '{n} experiences',
+    routes: '{n} routes',
+    perCar: 'Prices per car, one way, for up to the number of passengers shown.',
   },
   activity: {
     about: 'About this experience',

@@ -1,0 +1,89 @@
+---
+/** One page per city listing its experiences, filterable by category: /<lang>/activities/istanbul-experiences/ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ActivityCard from '../../../components/ActivityCard.astro';
+import Icon from '../../../components/Icon.astro';
+import { fmt, formatPrice, langs, pick, url, useTranslations, type Lang } from '../../../i18n';
+import { experiencePages, type CityPage } from '../../../data/city-pages';
+import { dayTourPageFor } from '../../../data/day-tours';
+import { getDestination } from '../../../data/destinations';
+import { getHub } from '../../../data/hubs';
+import { offerPrice } from '../../../data/tours';
+import { activities, activityCategories } from '../../../data/activities';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) => experiencePages.map((page) => ({ params: { lang, dest: page.path }, props: { page } })));
+}
+const { page } = Astro.props as { page: CityPage };
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const cp = t.cityPage;
+const city = pick(getDestination(page.dest)!.name, lang);
+const label = pick(page.name, lang);
+const heading = label.charAt(0).toUpperCase() + label.slice(1);
+const list = activities.filter((a) => a.destination === page.dest);
+const prices = list.filter((a) => a.priceFrom !== null && (a.priceUnit ?? 'person') === 'person').map((a) => (a.offer ? offerPrice(a.priceFrom!, a.offer.discount) : a.priceFrom!));
+const minPrice = prices.length ? Math.min(...prices) : null;
+const cats = activityCategories.filter((c) => list.some((a) => a.category === c.id));
+const catLabel = (id: keyof typeof cp.cat) => fmt(cp.catIn, { city, cat: cp.cat[id] });
+const others = experiencePages.filter((p) => p.dest !== page.dest);
+const day = dayTourPageFor(page.dest);
+const description = fmt(pick(page.description, lang), { n: list.length, price: minPrice !== null ? formatPrice(minPrice, lang) : '' });
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: pick(page.title, lang),
+  itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(url(lang, `activities/${a.slug}`), Astro.site).href, name: pick(a.title, lang) })),
+};
+---
+<BaseLayout lang={lang} title={pick(page.title, lang)} description={description} image={page.image} jsonLd={ld}>
+  <PageHero lang={lang} title={heading} eyebrow={fmt(cp.count, { n: list.length })} lead={pick(page.intro, lang)} image={page.image} crumbs={[{ label: t.nav.activities, href: url(lang, 'activities') }, { label: heading }]} vivid>
+    <div class="hero__ctas">
+      {minPrice !== null && <span class="badge hero-price">{t.common.from} {formatPrice(minPrice, lang)}</span>}
+      {day && <a class="btn btn--light" href={url(lang, `tours/${day.dest}-day-tours`)}>{pick(day.name, lang).replace(/^./, (c) => c.toUpperCase())} <Icon name="arrow-right" /></a>}
+    </div>
+  </PageHero>
+
+  <section class="section section--tight" aria-labelledby="h-list">
+    <div class="container" data-cat-filter>
+      <h2 id="h-list" class="sr-only">{heading}</h2>
+      {cats.length > 1 && (
+        <div class="chips" role="group" aria-label={heading}>
+          <button class="chip" type="button" data-cat="" aria-pressed="true">{heading} <span class="hub-tabs__n">{list.length}</span></button>
+          {cats.map((c) => <button class="chip" type="button" data-cat={c.id} aria-pressed="false"><Icon name={c.icon} />{catLabel(c.id)} <span class="hub-tabs__n">{list.filter((a) => a.category === c.id).length}</span></button>)}
+        </div>
+      )}
+      <div class="grid grid--3">
+        {list.map((a) => <div data-item-cat={a.category}><ActivityCard activity={a} lang={lang} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight section--sand" aria-labelledby="h-other">
+    <div class="container">
+      <h2 id="h-other" style="margin-bottom:20px">{cp.otherExperiences}</h2>
+      <div class="chips">
+        {others.map((p) => <a class="chip" href={url(lang, `activities/${p.path}-experiences`)}><Icon name="pin" />{pick(p.name, lang)}</a>)}
+        {getHub(page.dest) && <a class="chip" href={url(lang, `destinations/${page.dest}`)}><Icon name="compass" />{fmt(t.dayTourPage.guideLink, { name: city })}</a>}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cat-filter]').forEach((root) => {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('button[data-cat]'));
+    const select = (btn: HTMLButtonElement) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      root.querySelectorAll<HTMLElement>('[data-item-cat]').forEach((el) => {
+        el.hidden = !!btn.dataset.cat && el.dataset.itemCat !== btn.dataset.cat;
+      });
+    };
+    buttons.forEach((btn) => btn.addEventListener('click', () => select(btn)));
+    // ?category=balloon opens that filter (used by the menu).
+    const want = new URLSearchParams(location.search).get('category');
+    const start = buttons.find((b) => b.dataset.cat === want);
+    if (want && start) select(start);
+  });
+</script>

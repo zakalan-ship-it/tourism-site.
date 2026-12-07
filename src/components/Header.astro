@@ -4,10 +4,11 @@ import Icon from './Icon.astro';
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-header.png';
 import logoLight from '../assets/brand/logo-header-light.png';
-import { languages, langs, pick, url, stripBase, langHref, useTranslations, type Lang } from '../i18n';
+import { fmt, languages, langs, pick, url, stripBase, langHref, useTranslations, type Lang } from '../i18n';
 import { destinations } from '../data/destinations';
-import { activityCategories } from '../data/activities';
 import { dayTourPages } from '../data/day-tours';
+import { experiencePages, transferPages } from '../data/city-pages';
+import { getDestination } from '../data/destinations';
 
 interface Props {
   lang: Lang;
@@ -19,6 +20,9 @@ const t = useTranslations(lang);
 const path = Astro.url.pathname;
 const section = stripBase(path).split('/')[2] ?? '';
 
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+// Best-selling city + category pairs shown in the Experiences menu.
+const popularCombos: [string, 'balloon' | 'bosphorus'][] = [['cappadocia', 'balloon'], ['istanbul', 'bosphorus']];
 type Item = { label: string; href: string; key: string; children?: { label: string; href: string }[]; all?: { label: string; href: string }; grid?: boolean };
 const items: Item[] = [
   {
@@ -27,7 +31,7 @@ const items: Item[] = [
     href: url(lang, 'tours'),
     grid: true,
     children: [
-      ...dayTourPages.map((p) => { const n = pick(p.name, lang); return { label: n.charAt(0).toUpperCase() + n.slice(1), href: url(lang, `tours/${p.dest}-day-tours`) }; }),
+      ...dayTourPages.map((p) => ({ label: cap(pick(p.name, lang)), href: url(lang, `tours/${p.dest}-day-tours`) })),
       { label: t.nav.multiDay, href: url(lang, 'tours') + '?duration=2-5' },
       { label: t.nav.privateTours, href: url(lang, 'tours') + '?type=private' },
       { label: t.nav.offers, href: url(lang, 'offers') },
@@ -47,19 +51,23 @@ const items: Item[] = [
     label: t.nav.activities,
     href: url(lang, 'activities'),
     grid: true,
-    children: activityCategories.map((c) => ({ label: t.activityCategory[c.id], href: url(lang, 'activities') + `?category=${c.id}` })),
+    children: [
+      ...experiencePages.map((p) => ({ label: cap(pick(p.name, lang)), href: url(lang, `activities/${p.path}-experiences`) })),
+      ...popularCombos.map(([dest, cat]) => ({ label: cap(fmt(t.cityPage.catIn, { city: pick(getDestination(dest)!.name, lang), cat: t.cityPage.cat[cat] })), href: url(lang, `activities/${dest}-experiences`) + `?category=${cat}` })),
+    ],
     all: { label: t.nav.allActivities, href: url(lang, 'activities') },
   },
   {
     key: 'transfers',
     label: t.nav.transfers,
     href: url(lang, 'transfers'),
+    grid: true,
     children: [
-      { label: t.nav.airportTransfers, href: url(lang, 'transfers') + '#services' },
-      { label: t.nav.privateTransfers, href: url(lang, 'transfers') + '#routes' },
+      ...transferPages.map((p) => ({ label: cap(pick(p.name, lang)), href: url(lang, `transfers/${p.path}-transfers`) })),
       { label: t.nav.bookTransfer, href: url(lang, 'transfers/book') },
       { label: t.business.navLabel, href: url(lang, 'business') },
     ],
+    all: { label: t.nav.allTransfers, href: url(lang, 'transfers') },
   },
   { key: 'offers', label: t.nav.offers, href: url(lang, 'offers') },
   {

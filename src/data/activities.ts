@@ -25,7 +25,7 @@ export const activities: Activity[] = [
     hours: 3.5,
     priceFrom: 60,
     image: 'istanbul-hagia-sophia',
-    title: { en: 'Hagia Sophia & Blue Mosque Walking Tour', zh: '圣索菲亚与蓝色清真寺徒步游' },
+    title: { en: 'Istanbul Old City Walk: Hagia Sophia & Blue Mosque', zh: '伊斯坦布尔老城徒步：圣索菲亚与蓝色清真寺' },
     summary: {
       en: 'The two great domes of Sultanahmet with a guide who brings 1,500 years to life.',
       zh: '在导游讲解下，探访苏丹艾哈迈德区两座宏伟穹顶，感受1500年历史。',
@@ -47,7 +47,7 @@ export const activities: Activity[] = [
     hours: 4,
     priceFrom: 80,
     image: 'topkapi',
-    title: { en: 'Topkapı Palace & Basilica Cistern', zh: '托普卡帕宫与地下水宫' },
+    title: { en: 'Istanbul Topkapı Palace & Basilica Cistern Tour', zh: '伊斯坦布尔托普卡帕宫与地下水宫游' },
     summary: {
       en: 'The sultans’ palace, the Harem and the underground forest of columns.',
       zh: '苏丹的宫殿、后宫以及地下石柱森林。',
@@ -71,7 +71,7 @@ export const activities: Activity[] = [
     priceFrom: 50,
     image: 'istanbul-skyline',
     offer: { discount: 20, validUntil: '2027-03-31' },
-    title: { en: 'Bosphorus Sunset Cruise', zh: '博斯普鲁斯日落游船' },
+    title: { en: 'Istanbul Bosphorus Sunset Cruise', zh: '伊斯坦布尔博斯普鲁斯日落游船' },
     summary: {
       en: 'Golden hour between Europe and Asia on a small yacht.',
       zh: '乘小型游艇，在欧亚之间享受黄金时刻。',
@@ -99,7 +99,7 @@ export const activities: Activity[] = [
     ],
     image: 'yacht-bosphorus',
     gallery: ['yacht-lounge', 'yacht-salon', 'yacht-stern', 'yacht-deck'],
-    title: { en: 'Private Yacht on the Bosphorus', zh: '博斯普鲁斯私人游艇包船' },
+    title: { en: 'Istanbul Private Yacht on the Bosphorus', zh: '伊斯坦布尔博斯普鲁斯私人游艇包船' },
     summary: {
       en: 'The whole yacht just for you — 1 to 4 hours between Europe and Asia, by day, at sunset or under the lights of the bridges.',
       zh: '整艘游艇仅供您和亲友使用——1至4小时畅游欧亚之间，白天、日落或在桥梁灯光下皆可。',
@@ -131,7 +131,7 @@ export const activities: Activity[] = [
     hours: 3.5,
     priceFrom: 95,
     image: 'bosphorus-ferry',
-    title: { en: 'Bosphorus Dinner Cruise with Show', zh: '博斯普鲁斯晚餐游船及表演' },
+    title: { en: 'Istanbul Bosphorus Dinner Cruise with Show', zh: '伊斯坦布尔博斯普鲁斯晚餐游船及表演' },
     summary: {
       en: 'A three-course dinner, live music and folk dance on the illuminated Bosphorus.',
       zh: '在灯火璀璨的博斯普鲁斯海峡上享用三道式晚餐，欣赏现场音乐和民族舞蹈。',
@@ -151,7 +151,7 @@ export const activities: Activity[] = [
     hours: 4,
     priceFrom: 100,
     image: 'breakfast',
-    title: { en: 'Two Continents Food Tour', zh: '两大洲美食之旅' },
+    title: { en: 'Istanbul Food Tour: Two Continents', zh: '伊斯坦布尔两大洲美食之旅' },
     summary: {
       en: 'Taste 12+ specialities from Karaköy to Kadıköy, with a ferry in between.',
       zh: '从卡拉柯伊到卡德柯伊，品尝12种以上特色美食，途中乘坐渡轮。',
@@ -214,7 +214,7 @@ export const activities: Activity[] = [
     hours: 3,
     priceFrom: 70,
     image: 'turkish-night',
-    title: { en: 'Turkish Night Show in a Cave Restaurant', zh: '洞穴餐厅土耳其之夜表演' },
+    title: { en: 'Cappadocia Turkish Night Show in a Cave Restaurant', zh: '卡帕多奇亚洞穴餐厅土耳其之夜表演' },
     summary: { en: 'Dinner with folk dances, music and a whirling dervish performance in a cave venue.', zh: '在洞穴餐厅享用晚餐，欣赏民族舞蹈、音乐和旋转舞表演。' },
     description: {
       en: 'An evening of Anatolian folk dances, belly dancing and live music in a traditional cave restaurant, with a set dinner and unlimited local drinks.',
@@ -342,7 +342,7 @@ export const activities: Activity[] = [
     hours: 2,
     priceFrom: 35,
     image: 'cappadocia-balloons',
-    title: { en: 'Balloon Watching at Sunrise', zh: '日出观赏热气球' },
+    title: { en: 'Cappadocia Balloon Watching at Sunrise', zh: '卡帕多奇亚日出观赏热气球' },
     summary: { en: 'Not flying? Watch a hundred balloons rise over the valleys from the best viewpoint, with tea and simit.', zh: '不想乘坐？在最佳观景点看上百只热气球升空，配土耳其茶和芝麻圈。' },
     description: {
       en: 'Hotel pickup before dawn and a short drive to a viewpoint where the balloons rise around you — one of the best photo moments in Türkiye, for a fraction of the price of a flight.',
@@ -359,7 +359,7 @@ export const activities: Activity[] = [
     hours: 2,
     priceFrom: 45,
     image: 'turkish-night',
-    title: { en: 'Whirling Dervishes Ceremony in a Seljuk Caravanserai', zh: '塞尔柱商队驿站旋转舞仪式' },
+    title: { en: 'Cappadocia Whirling Dervishes Ceremony in a Seljuk Caravanserai', zh: '卡帕多奇亚塞尔柱商队驿站旋转舞仪式' },
     summary: { en: 'The Mevlevi sema ceremony, performed in an 800-year-old caravanserai near Avanos.', zh: '在阿瓦诺斯附近800年历史的商队驿站观看梅夫拉维旋转舞（Sema）仪式。' },
     description: {
       en: 'The sema is a spiritual ceremony, not a show: musicians play the ney flute and the dervishes turn in silence under the stone vaults of the Sarıhan caravanserai. It lasts about an hour; photos are allowed only at the end.',
@@ -416,7 +416,7 @@ export const activities: Activity[] = [
     hours: 3,
     priceFrom: 45,
     image: 'grand-bazaar',
-    title: { en: 'Grand Bazaar & Artisan Shopping Walk', zh: '大巴扎与手工艺购物漫步' },
+    title: { en: 'Istanbul Grand Bazaar & Artisan Shopping Walk', zh: '伊斯坦布尔大巴扎与手工艺购物漫步' },
     summary: {
       en: 'Find the real craftsmen behind the stalls — and learn how to bargain.',
       zh: '寻找摊位背后的真正手艺人——并学会讨价还价。',
@@ -439,7 +439,7 @@ export const activities: Activity[] = [
     hours: 8,
     priceFrom: 65,
     image: 'rafting',
-    title: { en: 'Köprülü Canyon Rafting', zh: '科普鲁吕峡谷漂流' },
+    title: { en: 'Antalya Köprülü Canyon Rafting', zh: '安塔利亚科普鲁吕峡谷漂流' },
     summary: {
       en: '14 km of easy rapids through a national park — great for beginners.',
       zh: '在国家公园内漂流14公里的轻松急流——非常适合初学者。',
@@ -483,7 +483,7 @@ export const activities: Activity[] = [
     hours: 2,
     priceFrom: 65,
     image: 'hammam',
-    title: { en: 'Traditional Turkish Hammam', zh: '传统土耳其浴' },
+    title: { en: 'Traditional Turkish Hammam in Istanbul', zh: '伊斯坦布尔传统土耳其浴' },
     summary: {
       en: 'Steam, scrub and foam massage in a centuries-old bathhouse.',
       zh: '在数百年历史的浴场中享受蒸汽、搓澡和泡沫按摩。',

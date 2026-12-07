@@ -1,0 +1,35 @@
+---
+/** Transfer price table: one row per route page, one column per vehicle. */
+import { fmt, formatPrice, minutesLabel, pick, url, useTranslations, type Lang } from '../i18n';
+import { reverseOf, vehicles } from '../data/transfers';
+import type { TransferRoute } from '../data/types';
+
+interface Props { routes: TransferRoute[]; lang: Lang; caption?: string }
+const { routes, lang, caption } = Astro.props;
+const t = useTranslations(lang);
+const tr = t.transfers;
+const cols = vehicles.filter((v) => routes.some((r) => r.prices[v.id]));
+---
+<div class="table-wrap">
+  <table class="table">
+    {caption && <caption class="sr-only">{caption}</caption>}
+    <thead>
+      <tr>
+        <th scope="col">{tr.route}</th>
+        <th scope="col">{t.common.duration}</th>
+        {cols.map((v) => <th scope="col">{pick(v.name, lang)}<br /><span style="text-transform:none;letter-spacing:0;color:var(--muted);font-weight:500">{fmt(tr.upToPax, { n: v.passengers })}</span></th>)}
+        <th scope="col"><span class="sr-only">{tr.bookThis}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {routes.map((r) => (
+        <tr>
+          <td><a href={url(lang, `transfers/${r.id}`)}><strong>{pick(r.from, lang)}</strong><br />{reverseOf(r) ? '⇄' : '→'} {pick(r.to, lang)}</a></td>
+          <td style="white-space:nowrap">≈ {minutesLabel(lang, r.durationMin)}</td>
+          {cols.map((v) => <td style="white-space:nowrap;font-weight:600">{r.prices[v.id] ? formatPrice(r.prices[v.id]!, lang) : '—'}</td>)}
+          <td><a class="btn btn--primary btn--sm" href={`${url(lang, 'transfers/book')}?route=${r.id}`}>{tr.bookThis}</a></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

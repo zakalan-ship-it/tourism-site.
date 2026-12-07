@@ -18,6 +18,7 @@ const zh: UI = {
     allDestinations: '全部目的地',
     activities: '特色体验',
     allActivities: '全部体验',
+    allTransfers: '全部接送服务',
     transfers: '接送服务',
     airportTransfers: '机场接送',
     privateTransfers: '包车与城际接送',
@@ -361,6 +362,15 @@ const zh: UI = {
     otherCities: '其他城市一日游',
     byCity: '按城市选择一日游',
     seeAllDay: '查看全部{n}条一日游',
+  },
+  cityPage: {
+    catIn: '{city}{cat}',
+    cat: { cultural: '人文之旅', historical: '历史之旅', bosphorus: '博斯普鲁斯游船', food: '美食体验', balloon: '热气球', private: '私人导游', shopping: '购物体验', adventure: '户外探险', family: '亲子活动' },
+    otherExperiences: '其他城市特色体验',
+    otherTransfers: '其他城市接送',
+    count: '{n}项体验',
+    routes: '{n}条线路',
+    perCar: '价格按车计算，单程，乘客人数以车型标注为准。',
   },
   activity: {
     about: '体验介绍',

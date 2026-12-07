@@ -57,7 +57,7 @@ export const pamukkaleAntalyaActivities: Activity[] = [
     hours: 9,
     priceFrom: 55,
     image: 'rafting',
-    title: { en: 'Green Canyon Boat Trip with Lunch', zh: '绿色峡谷游船（含午餐）' },
+    title: { en: 'Antalya Green Canyon Boat Trip with Lunch', zh: '安塔利亚绿色峡谷游船（含午餐）' },
     summary: { en: 'A relaxed boat day on the emerald Green Canyon lake in the Taurus Mountains, with swim stops and lunch on board.', zh: '在托罗斯山脉中的翡翠色绿色峡谷湖上悠闲乘船一天，中途游泳，船上午餐。' },
     description: {
       en: 'Drive up from the coast to the Oymapınar dam, then cruise for about four hours between steep forested cliffs on water of an unreal green. Swim stops in quiet coves and a lunch of grilled chicken or fish on board. Easy and good for all ages.',
@@ -108,7 +108,7 @@ export const pamukkaleAntalyaActivities: Activity[] = [
     hours: 5,
     priceFrom: 70,
     image: 'antalya',
-    title: { en: 'Olympos Cable Car to Tahtalı Mountain (2,365 m)', zh: '奥林波斯缆车登塔赫塔勒山（2365米）' },
+    title: { en: 'Antalya Olympos Cable Car to Tahtalı Mountain (2,365 m)', zh: '安塔利亚奥林波斯缆车登塔赫塔勒山（2365米）' },
     summary: { en: 'From the beaches of Kemer to the top of Tahtalı in ten minutes, for a view over the whole Turquoise Coast.', zh: '十分钟从凯梅尔海滩直达塔赫塔勒山顶，俯瞰整个绿松石海岸。' },
     description: {
       en: 'One of the longest cable cars in Europe climbs from near sea level to 2,365 metres. At the top: snow in spring, a restaurant terrace and on clear days views to Antalya and far out to sea.',

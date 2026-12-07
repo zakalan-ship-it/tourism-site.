@@ -6,6 +6,8 @@ import Icon from '../../../components/Icon.astro';
 import { fmt, langPaths, pick, url, useTranslations, type Lang } from '../../../i18n';
 import { activities, activityCategories } from '../../../data/activities';
 import { destinations } from '../../../data/destinations';
+import { experiencePages } from '../../../data/city-pages';
+import Img from '../../../components/Img.astro';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -14,6 +16,23 @@ const usedDest = destinations.filter((d) => activities.some((a) => a.destination
 ---
 <BaseLayout lang={lang} title={t.nav.activities} description={t.home.istanbulText} image="bosphorus">
   <PageHero lang={lang} title={t.nav.activities} eyebrow={t.home.istanbulEyebrow} lead={t.home.istanbulText} image="istanbul-tram" crumbs={[{ label: t.nav.activities }]} />
+
+  <section class="section section--tight" aria-labelledby="h-bycity" style="padding-bottom:0">
+    <div class="container">
+      <div class="city-tiles city-tiles--3">
+        {experiencePages.map((p) => {
+          const n = pick(p.name, lang);
+          return (
+            <a class="city-tile" href={url(lang, `activities/${p.path}-experiences`)}>
+              <Img image={p.image} alt="" sizes="(max-width: 680px) 50vw, 400px" widths={[400, 700]} />
+              <span><strong>{n.charAt(0).toUpperCase() + n.slice(1)}</strong><small>{fmt(t.cityPage.count, { n: activities.filter((a) => a.destination === p.dest).length })}</small></span>
+            </a>
+          );
+        })}
+      </div>
+      <h2 id="h-bycity" class="sr-only">{t.nav.activities}</h2>
+    </div>
+  </section>
 
   <section class="section section--tight">
     <div class="container">

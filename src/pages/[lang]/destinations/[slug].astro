@@ -12,6 +12,7 @@ import { fmt, formatPrice, langs, minutesLabel, pick, url, useTranslations, type
 import { destinations, regions } from '../../../data/destinations';
 import { getHub, type HubItem } from '../../../data/hubs';
 import { dayTourPageFor } from '../../../data/day-tours';
+import { experiencePageFor, transferPageFor } from '../../../data/city-pages';
 import { offerPrice, tours, toursFor } from '../../../data/tours';
 import { activities } from '../../../data/activities';
 import type { Destination } from '../../../data/types';
@@ -120,7 +121,10 @@ const description = hub ? pick(hub.description, lang) : pick(d.intro, lang);
           {tabs.map((x, i) => (
             <div class="hub-panel" role="tabpanel" id={`panel-${x.id}`} aria-labelledby={`tab-${x.id}`} hidden={i !== 0}>
               {x.id === 'routes' ? (
-                <RouteLinks routes={dRoutes} lang={lang} />
+                <>
+                  <RouteLinks routes={dRoutes} lang={lang} />
+                  {transferPageFor(d.slug) && <div class="hub-showall"><a class="btn btn--outline" href={url(lang, `transfers/${transferPageFor(d.slug)!.path}-transfers`)}>{pick(transferPageFor(d.slug)!.name, lang).replace(/^./, (c) => c.toUpperCase())} <Icon name="arrow-right" /></a></div>}
+                </>
               ) : (
                 <>
                   <div class="grid grid--3">
@@ -128,7 +132,9 @@ const description = hub ? pick(hub.description, lang) : pick(d.intro, lang);
                       ? dActs.map((a, j) => <div class={j >= SHOW ? 'hub-more' : undefined}><ActivityCard activity={a} lang={lang} /></div>)
                       : (x.id === 'day' ? dayTours : longTours).map((y, j) => <div class={j >= SHOW ? 'hub-more' : undefined}><TourCard tour={y} lang={lang} /></div>)}
                   </div>
-                  {x.id === 'day' && dayTourPageFor(d.slug) ? (
+                  {x.id === 'acts' && experiencePageFor(d.slug) ? (
+                    <div class="hub-showall"><a class="btn btn--outline" href={url(lang, `activities/${experiencePageFor(d.slug)!.path}-experiences`)}>{fmt(td.showAll, { n: x.n })} <Icon name="arrow-right" /></a></div>
+                  ) : x.id === 'day' && dayTourPageFor(d.slug) ? (
                     <div class="hub-showall"><a class="btn btn--outline" href={url(lang, `tours/${d.slug}-day-tours`)}>{fmt(t.dayTourPage.seeAllDay, { n: x.n })} <Icon name="arrow-right" /></a></div>
                   ) : x.n > SHOW && <div class="hub-showall"><button class="btn btn--outline" type="button" data-show-all>{fmt(td.showAll, { n: x.n })} <Icon name="chevron-down" /></button></div>}
                 </>

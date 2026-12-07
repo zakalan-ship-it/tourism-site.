@@ -127,7 +127,7 @@ export const cappadociaActivities: Activity[] = [
     hours: 2,
     priceFrom: 35,
     image: 'goreme',
-    title: { en: 'Pottery Workshop in Avanos — Make Your Own on the Wheel', zh: '阿瓦诺斯陶艺体验 · 亲手拉坯' },
+    title: { en: 'Cappadocia Pottery Workshop in Avanos — Make Your Own on the Wheel', zh: '卡帕多奇亚阿瓦诺斯陶艺体验 · 亲手拉坯' },
     summary: { en: 'Try the potter’s wheel in a family workshop in Avanos, where clay from the Red River has been shaped for thousands of years.', zh: '在阿瓦诺斯的家庭作坊体验拉坯——这里用红河的陶土制陶已有数千年历史。' },
     description: {
       en: 'A master potter shows you the traditional kick wheel, then helps you make your own piece. A fun hour for families, with tea in the workshop.',
