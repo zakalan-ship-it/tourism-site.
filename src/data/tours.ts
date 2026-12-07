@@ -3,6 +3,7 @@ import { cappadociaTours } from './tours-cappadocia';
 import { istanbulTours } from './tours-istanbul';
 import { photoTours } from './tours-photo';
 import { kusadasiTours } from './tours-kusadasi';
+import { antalyaTours, pamukkaleTours } from './tours-pamukkale-antalya';
 import type { Lang } from '../i18n/languages';
 
 /**
@@ -278,6 +279,8 @@ export const tours: Tour[] = [
   ...istanbulTours,
   ...photoTours,
   ...kusadasiTours,
+  ...pamukkaleTours,
+  ...antalyaTours,
   // ---- Cappadocia day tours (run with licensed partner guides based in Cappadocia) ----
   {
     slug: 'cappadocia-red-tour',

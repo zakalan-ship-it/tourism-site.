@@ -1,4 +1,5 @@
 import { cappadociaActivities } from './activities-cappadocia';
+import { pamukkaleAntalyaActivities } from './activities-pamukkale-antalya';
 import type { Activity, ActivityCategory } from './types';
 
 /** Display order of categories and their icon names (see components/Icon.astro). */
@@ -387,6 +388,7 @@ export const activities: Activity[] = [
     goodToKnow: [{ en: 'Guests must be 18 or over to taste wine. Soft drinks for non-drinkers.', zh: '品酒须年满18岁。不饮酒者提供软饮。' }],
   },
   ...cappadociaActivities,
+  ...pamukkaleAntalyaActivities,
   {
     slug: 'private-guide-istanbul',
     category: 'private',

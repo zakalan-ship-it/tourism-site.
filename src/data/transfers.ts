@@ -67,6 +67,16 @@ const besiktas: L = { en: 'Beşiktaş / Ortaköy / Bosphorus hotels', zh: '贝�
 const galataport: L = { en: 'Galataport cruise terminal', zh: '加拉塔港邮轮码头' };
 const sapanca: L = { en: 'Sapanca / Kartepe hotels', zh: '萨潘贾 / 卡尔泰佩酒店' };
 const bursaC: L = { en: 'Bursa city centre', zh: '布尔萨市中心' };
+const dnz: L = { en: 'Denizli Çardak Airport (DNZ)', zh: '代尼兹利恰尔达克机场（DNZ）' };
+const pamHotels: L = { en: 'Pamukkale / Karahayıt hotels', zh: '棉花堡 / 卡拉哈耶特酒店' };
+const dnzNote: L = {
+  en: 'Denizli Çardak is the closest airport to Pamukkale, with daily flights from Istanbul. We meet every flight and drive you straight to your hotel in Pamukkale or Karahayıt.',
+  zh: '代尼兹利恰尔达克机场是离棉花堡最近的机场，每天都有从伊斯坦布尔起飞的航班。我们接送所有航班，直接送您到棉花堡或卡拉哈耶特的酒店。',
+};
+const aytNote: L = {
+  en: 'Antalya Airport serves the whole Turquoise Coast. Your driver tracks your flight and waits in arrivals with a name sign — no shared shuttle stops at other hotels.',
+  zh: '安塔利亚机场服务整个绿松石海岸。司机会跟踪您的航班，在到达大厅举牌等候——不像拼车班车那样中途停靠其他酒店。',
+};
 const meet: L = {
   en: 'Your driver tracks your flight and waits in the arrivals hall with a name sign, with 60 minutes of free waiting after landing.',
   zh: '司机会跟踪您的航班，在到达大厅举牌等候，落地后免费等候60分钟。',
@@ -135,6 +145,34 @@ export const routes: TransferRoute[] = [
   // ---- Antalya & Aegean ----
   { id: 'antalya-airport-to-antalya-city', kind: 'airport', destination: 'antalya', from: ayt, to: antalya, durationMin: 25, prices: { van: 45, vip: 65, minibus: 80 } },
   { id: 'antalya-city-to-antalya-airport', kind: 'airport', destination: 'antalya', from: antalya, to: ayt, durationMin: 25, prices: { van: 45, vip: 65, minibus: 80 } },
+  { id: 'antalya-airport-to-belek', kind: 'airport', destination: 'antalya', from: ayt, to: { en: 'Belek hotels', zh: '贝莱克酒店' }, durationMin: 35, prices: { van: 55, vip: 75, minibus: 90 }, note: aytNote },
+  { id: 'belek-to-antalya-airport', kind: 'airport', destination: 'antalya', from: { en: 'Belek hotels', zh: '贝莱克酒店' }, to: ayt, durationMin: 35, prices: { van: 55, vip: 75, minibus: 90 } },
+  { id: 'antalya-airport-to-side', kind: 'airport', destination: 'antalya', from: ayt, to: { en: 'Side / Manavgat hotels', zh: '锡德 / 马纳夫加特酒店' }, durationMin: 65, prices: { van: 70, vip: 95, minibus: 115 }, note: aytNote },
+  { id: 'side-to-antalya-airport', kind: 'airport', destination: 'antalya', from: { en: 'Side / Manavgat hotels', zh: '锡德 / 马纳夫加特酒店' }, to: ayt, durationMin: 65, prices: { van: 70, vip: 95, minibus: 115 } },
+  { id: 'antalya-airport-to-kemer', kind: 'airport', destination: 'antalya', from: ayt, to: { en: 'Kemer / Beldibi / Tekirova hotels', zh: '凯梅尔 / 贝尔迪比 / 特基罗瓦酒店' }, durationMin: 60, prices: { van: 65, vip: 90, minibus: 110 }, note: aytNote },
+  { id: 'kemer-to-antalya-airport', kind: 'airport', destination: 'antalya', from: { en: 'Kemer / Beldibi / Tekirova hotels', zh: '凯梅尔 / 贝尔迪比 / 特基罗瓦酒店' }, to: ayt, durationMin: 60, prices: { van: 65, vip: 90, minibus: 110 } },
+  { id: 'antalya-airport-to-lara', kind: 'airport', destination: 'antalya', from: ayt, to: { en: 'Lara / Kundu hotels', zh: '拉拉 / 昆杜酒店' }, durationMin: 20, prices: { van: 40, vip: 60, minibus: 75 }, note: aytNote },
+  { id: 'lara-to-antalya-airport', kind: 'airport', destination: 'antalya', from: { en: 'Lara / Kundu hotels', zh: '拉拉 / 昆杜酒店' }, to: ayt, durationMin: 20, prices: { van: 40, vip: 60, minibus: 75 } },
+  { id: 'antalya-airport-to-konyaalti', kind: 'airport', destination: 'antalya', from: ayt, to: { en: 'Konyaaltı hotels', zh: '科尼亚阿尔特酒店' }, durationMin: 30, prices: { van: 45, vip: 65, minibus: 80 }, note: aytNote },
+  { id: 'konyaalti-to-antalya-airport', kind: 'airport', destination: 'antalya', from: { en: 'Konyaaltı hotels', zh: '科尼亚阿尔特酒店' }, to: ayt, durationMin: 30, prices: { van: 45, vip: 65, minibus: 80 } },
+  { id: 'antalya-airport-to-alanya', kind: 'airport', destination: 'antalya', from: ayt, to: { en: 'Alanya hotels', zh: '阿拉尼亚酒店' }, durationMin: 120, prices: { van: 110, vip: 145, minibus: 175 }, note: aytNote },
+  { id: 'alanya-to-antalya-airport', kind: 'airport', destination: 'antalya', from: { en: 'Alanya hotels', zh: '阿拉尼亚酒店' }, to: ayt, durationMin: 120, prices: { van: 110, vip: 145, minibus: 175 } },
+  { id: 'antalya-airport-to-kas', kind: 'airport', destination: 'antalya', from: ayt, to: { en: 'Kaş hotels', zh: '卡什酒店' }, durationMin: 180, prices: { van: 190, vip: 240, minibus: 290 }, note: aytNote },
+  { id: 'kas-to-antalya-airport', kind: 'airport', destination: 'antalya', from: { en: 'Kaş hotels', zh: '卡什酒店' }, to: ayt, durationMin: 180, prices: { van: 190, vip: 240, minibus: 290 } },
+  { id: 'antalya-airport-to-kalkan', kind: 'airport', destination: 'antalya', from: ayt, to: { en: 'Kalkan hotels', zh: '卡尔坎酒店' }, durationMin: 200, prices: { van: 210, vip: 260, minibus: 310 }, note: aytNote },
+  { id: 'kalkan-to-antalya-airport', kind: 'airport', destination: 'antalya', from: { en: 'Kalkan hotels', zh: '卡尔坎酒店' }, to: ayt, durationMin: 200, prices: { van: 210, vip: 260, minibus: 310 } },
+  { id: 'denizli-airport-to-pamukkale', kind: 'airport', destination: 'pamukkale', from: dnz, to: pamHotels, durationMin: 60, prices: { van: 70, vip: 95, minibus: 115 }, note: dnzNote },
+  { id: 'pamukkale-to-denizli-airport', kind: 'airport', destination: 'pamukkale', from: pamHotels, to: dnz, durationMin: 60, prices: { van: 70, vip: 95, minibus: 115 } },
+  { id: 'denizli-city-to-pamukkale', kind: 'city', destination: 'pamukkale', from: { en: 'Denizli bus or train station', zh: '代尼兹利汽车站或火车站' }, to: pamHotels, durationMin: 25, prices: { van: 35, vip: 50, minibus: 65 } },
+  { id: 'pamukkale-to-denizli-city', kind: 'city', destination: 'pamukkale', from: pamHotels, to: { en: 'Denizli bus or train station', zh: '代尼兹利汽车站或火车站' }, durationMin: 25, prices: { van: 35, vip: 50, minibus: 65 } },
+  { id: 'izmir-airport-to-pamukkale', kind: 'airport', destination: 'pamukkale', from: adb, to: pamHotels, durationMin: 210, prices: { van: 230, vip: 280, minibus: 330 } },
+  { id: 'pamukkale-to-izmir-airport', kind: 'airport', destination: 'pamukkale', from: pamHotels, to: adb, durationMin: 210, prices: { van: 230, vip: 280, minibus: 330 } },
+  { id: 'kusadasi-selcuk-to-pamukkale', kind: 'intercity', destination: 'pamukkale', from: kus, to: pamHotels, durationMin: 180, prices: { van: 210, vip: 260, minibus: 310 }, note: { en: 'A stop at Aphrodisias or Laodicea on the way can be added.', zh: '途中可加停阿佛洛狄西亚或老底嘉。' } },
+  { id: 'pamukkale-to-kusadasi-selcuk', kind: 'intercity', destination: 'pamukkale', from: pamHotels, to: kus, durationMin: 180, prices: { van: 210, vip: 260, minibus: 310 } },
+  { id: 'antalya-to-pamukkale', kind: 'intercity', destination: 'pamukkale', from: { en: 'Antalya hotels or Antalya Airport (AYT)', zh: '安塔利亚酒店或安塔利亚机场（AYT）' }, to: pamHotels, durationMin: 210, prices: { van: 260, vip: 320, minibus: 380 }, note: { en: 'Over the Taurus Mountains, with a stop for lunch and photos.', zh: '翻越托罗斯山脉，途中停车午餐和拍照。' } },
+  { id: 'pamukkale-to-antalya', kind: 'intercity', destination: 'pamukkale', from: pamHotels, to: { en: 'Antalya hotels or Antalya Airport (AYT)', zh: '安塔利亚酒店或安塔利亚机场（AYT）' }, durationMin: 210, prices: { van: 260, vip: 320, minibus: 380 } },
+  { id: 'antalya-cruise-port-to-antalya-airport', kind: 'airport', destination: 'antalya', from: { en: 'Antalya cruise port (Port Akdeniz)', zh: '安塔利亚邮轮港（阿克德尼兹港）' }, to: ayt, durationMin: 35, prices: { van: 55, vip: 75, minibus: 90 } },
+  { id: 'antalya-airport-to-antalya-cruise-port', kind: 'airport', destination: 'antalya', from: ayt, to: { en: 'Antalya cruise port (Port Akdeniz)', zh: '安塔利亚邮轮港（阿克德尼兹港）' }, durationMin: 35, prices: { van: 55, vip: 75, minibus: 90 } },
   { id: 'kusadasi-cruise-port-to-izmir-airport', kind: 'airport', destination: 'ephesus', from: { en: 'Kuşadası cruise port', zh: '库沙达斯邮轮港' }, to: adb, durationMin: 70, prices: { van: 85, vip: 115, minibus: 145 }, note: { en: 'Ending your cruise in Kuşadası? We meet you at the terminal gate with your luggage and drive you straight to İzmir Airport — with an Ephesus stop on the way if your flight is late.', zh: '在库沙达斯结束邮轮之旅？我们在码头出口接您和行李，直接送往伊兹密尔机场——航班较晚的话可顺路停留以弗所。' } },
   { id: 'izmir-airport-to-kusadasi-cruise-port', kind: 'airport', destination: 'ephesus', from: adb, to: { en: 'Kuşadası cruise port', zh: '库沙达斯邮轮港' }, durationMin: 70, prices: { van: 85, vip: 115, minibus: 145 }, note: { en: 'Flying in to join your cruise? We track your flight and wait if it is delayed.', zh: '飞来登船？我们会跟踪航班，延误也会等候。' } },
   { id: 'kusadasi-cruise-port-to-selcuk-ephesus', kind: 'city', destination: 'ephesus', from: { en: 'Kuşadası cruise port', zh: '库沙达斯邮轮港' }, to: { en: 'Ephesus / Selçuk (driver waits, return to port)', zh: '以弗所 / 塞尔丘克（司机等候并送回港口）' }, durationMin: 20, prices: { van: 90, vip: 120, minibus: 150 }, note: { en: 'Car and driver only, for travellers who want to explore Ephesus on their own: the driver waits up to 4 hours and takes you back to the ship.', zh: '仅含车辆和司机，适合想自行游览以弗所的旅客：司机最多等候4小时并送您回船。' } },
