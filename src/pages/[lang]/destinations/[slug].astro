@@ -65,19 +65,24 @@ const links = (item: HubItem) => (item.tours ?? []).map(product).filter((p): p i
 
 const sections = hub
   ? [
+      { id: 'tours', label: td.navTours },
       { id: 'overview', label: td.overview },
-      { id: 'top', label: fmt(td.topTen, { name }) },
-      { id: 'days', label: fmt(td.howManyDays, { name }) },
-      { id: 'stay', label: fmt(td.whereToStay, { name }) },
-      { id: 'arrive', label: fmt(td.gettingTo, { name }) },
-      { id: 'when', label: fmt(td.whenToGo, { name }) },
-      ...(dayTours.length ? [{ id: 'day-tours', label: fmt(td.dayTours, { name }) }] : []),
-      ...(longTours.length ? [{ id: 'multi-day', label: fmt(td.multiDayTours, { name }) }] : []),
-      ...(dActs.length ? [{ id: 'experiences', label: fmt(td.activitiesHere, { name }) }] : []),
-      ...(dRoutes.length ? [{ id: 'transfers', label: fmt(td.transfersHere, { name }) }] : []),
-      { id: 'faq', label: fmt(td.faq, { name }) },
+      { id: 'top', label: td.navTop },
+      { id: 'days', label: td.navDays },
+      { id: 'stay', label: td.navStay },
+      { id: 'arrive', label: td.navArrive },
+      { id: 'when', label: td.navWhen },
+      { id: 'faq', label: td.navFaq },
     ]
   : [];
+// Tabs at the top of a hub: the first SHOW cards of each tab are visible, the rest open with "Show all".
+const SHOW = 6;
+const tabs = [
+  { id: 'day', label: td.tabDay, n: dayTours.length },
+  { id: 'multi', label: td.tabMulti, n: longTours.length },
+  { id: 'acts', label: t.nav.activities, n: dActs.length },
+  { id: 'routes', label: t.nav.transfers, n: dRoutes.length },
+].filter((x) => x.n > 0);
 
 const place = { '@type': 'TouristDestination', name, description: pick(hub?.overview[0] ?? d.intro, lang), touristType: pick(d.tagline, lang), containedInPlace: { '@type': 'Country', name: 'Türkiye' }, ...(hub ? { includesAttraction: hub.top.map((a) => ({ '@type': 'TouristAttraction', name: pick(a.name, lang) })) } : {}) };
 const ld = hub
@@ -93,7 +98,7 @@ const description = hub ? pick(hub.description, lang) : pick(d.intro, lang);
   <PageHero lang={lang} title={name} eyebrow={pick(regions[d.region], lang)} lead={pick(d.tagline, lang)} image={d.image} crumbs={[{ label: t.nav.destinations, href: url(lang, 'destinations') }, { label: name }]} vivid>
     {dTours.length > 0 && (
       <div class="hero__ctas">
-        <a class="btn btn--primary" href={hub ? '#day-tours' : '#h-dtours'}>{td.seeTours} <Icon name="arrow-right" /></a>
+        <a class="btn btn--primary" href={hub ? '#tours' : '#h-dtours'}>{td.seeTours} <Icon name="arrow-right" /></a>
         {minPrice !== null && <span class="badge hero-price">{fmt(td.toursFrom, { price: formatPrice(minPrice, lang) })}</span>}
       </div>
     )}
@@ -101,9 +106,34 @@ const description = hub ? pick(hub.description, lang) : pick(d.intro, lang);
 
   {hub ? (
     <>
-      <nav class="hub-nav" aria-label={td.onThisPage}>
-        <div class="container"><ul>{sections.map((s) => <li><a class="chip" href={`#${s.id}`}>{s.label}</a></li>)}</ul></div>
+      <nav class="tabs-nav hub-nav" aria-label={td.onThisPage} data-section-nav>
+        <div class="container"><ul>{sections.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}</ul></div>
       </nav>
+
+      <section class="section hub-tours" id="tours" aria-labelledby="h-tours">
+        <div class="container" data-tabs>
+          <div class="section-head"><div><span class="eyebrow">{t.nav.tours}</span><h2 id="h-tours">{fmt(td.toursAndMore, { name })}</h2></div><a class="link-arrow" href={`${url(lang, 'tours')}?destination=${d.slug}`}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
+          <div class="chips hub-tabs" role="tablist" aria-label={fmt(td.toursAndMore, { name })}>
+            {tabs.map((x, i) => <button class="chip" type="button" role="tab" id={`tab-${x.id}`} aria-controls={`panel-${x.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{x.label} <span class="hub-tabs__n">{x.n}</span></button>)}
+          </div>
+          {tabs.map((x, i) => (
+            <div class="hub-panel" role="tabpanel" id={`panel-${x.id}`} aria-labelledby={`tab-${x.id}`} hidden={i !== 0}>
+              {x.id === 'routes' ? (
+                <RouteLinks routes={dRoutes} lang={lang} />
+              ) : (
+                <>
+                  <div class="grid grid--3">
+                    {x.id === 'acts'
+                      ? dActs.map((a, j) => <div class={j >= SHOW ? 'hub-more' : undefined}><ActivityCard activity={a} lang={lang} /></div>)
+                      : (x.id === 'day' ? dayTours : longTours).map((y, j) => <div class={j >= SHOW ? 'hub-more' : undefined}><TourCard tour={y} lang={lang} /></div>)}
+                  </div>
+                  {x.n > SHOW && <div class="hub-showall"><button class="btn btn--outline" type="button" data-show-all>{fmt(td.showAll, { n: x.n })} <Icon name="chevron-down" /></button></div>}
+                </>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section class="section" id="overview" aria-labelledby="h-overview">
         <div class="container split">
@@ -116,7 +146,7 @@ const description = hub ? pick(hub.description, lang) : pick(d.intro, lang);
               <div><dt>{td.gettingThere}</dt><dd style="font-weight:500">{pick(d.gettingThere, lang)}</dd></div>
             </dl>
             <div class="hero__ctas">
-              <a class="btn btn--primary" href="#day-tours">{td.seeTours} <Icon name="arrow-right" /></a>
+              <a class="btn btn--primary" href="#tours">{td.seeTours} <Icon name="arrow-right" /></a>
               <a class="btn btn--outline" href={`${url(lang, 'inquiry')}?message=${encodeURIComponent(name)}`}>{t.nav.planTrip}</a>
             </div>
           </div>
@@ -220,25 +250,8 @@ const description = hub ? pick(hub.description, lang) : pick(d.intro, lang);
       </div>
     </section>
   )}
-  {hub && dayTours.length > 0 && (
-    <section class="section" id="day-tours" aria-labelledby="h-day-tours">
-      <div class="container">
-        <div class="section-head"><div><span class="eyebrow">{t.nav.tours}</span><h2 id="h-day-tours">{fmt(td.dayTours, { name })}</h2></div><a class="link-arrow" href={`${url(lang, 'tours')}?destination=${d.slug}`}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
-        <div class="grid grid--3">{dayTours.map((x) => <TourCard tour={x} lang={lang} />)}</div>
-      </div>
-    </section>
-  )}
-  {hub && longTours.length > 0 && (
-    <section class="section section--sand" id="multi-day" aria-labelledby="h-multi-day">
-      <div class="container">
-        <div class="section-head"><div><span class="eyebrow">{t.nav.tours}</span><h2 id="h-multi-day">{fmt(td.multiDayTours, { name })}</h2></div></div>
-        <div class="grid grid--3">{longTours.map((x) => <TourCard tour={x} lang={lang} />)}</div>
-      </div>
-    </section>
-  )}
-
-  {dActs.length > 0 && (
-    <section class={`section ${hub ? '' : 'section--sand'}`} id="experiences" aria-labelledby="h-dacts">
+  {!hub && dActs.length > 0 && (
+    <section class="section section--sand" aria-labelledby="h-dacts">
       <div class="container">
         <div class="section-head"><div><span class="eyebrow">{t.nav.activities}</span><h2 id="h-dacts">{fmt(td.activitiesHere, { name })}</h2></div><a class="link-arrow" href={`${url(lang, 'activities')}?destination=${d.slug}`}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
         <div class="grid grid--3">{dActs.map((a) => <ActivityCard activity={a} lang={lang} />)}</div>
@@ -246,8 +259,8 @@ const description = hub ? pick(hub.description, lang) : pick(d.intro, lang);
     </section>
   )}
 
-  {dRoutes.length > 0 && (
-    <section class="section section--tight" id="transfers" aria-labelledby="h-droutes">
+  {!hub && dRoutes.length > 0 && (
+    <section class="section section--tight" aria-labelledby="h-droutes">
       <div class="container">
         <div class="section-head"><div><span class="eyebrow">{t.nav.transfers}</span><h2 id="h-droutes">{fmt(td.transfersHere, { name })}</h2></div><a class="link-arrow" href={url(lang, 'transfers')}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
         <RouteLinks routes={dRoutes} lang={lang} />
@@ -314,3 +327,12 @@ const description = hub ? pick(hub.description, lang) : pick(d.intro, lang);
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-show-all]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      btn.closest('.hub-panel')?.classList.add('is-expanded');
+      btn.parentElement?.remove();
+    });
+  });
+</script>
