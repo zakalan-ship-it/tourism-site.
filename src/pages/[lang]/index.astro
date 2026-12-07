@@ -6,10 +6,9 @@ import SearchPanel from '../../components/SearchPanel.astro';
 import TourCard from '../../components/TourCard.astro';
 import ActivityCard from '../../components/ActivityCard.astro';
 import DestinationCard from '../../components/DestinationCard.astro';
-import Price from '../../components/Price.astro';
 import VehicleCard from '../../components/VehicleCard.astro';
 import Newsletter from '../../components/Newsletter.astro';
-import { durationLabel, hoursLabel, langPaths, pick, url, useTranslations, type Lang } from '../../i18n';
+import { langPaths, pick, url, useTranslations, type Lang } from '../../i18n';
 import { destinations } from '../../data/destinations';
 import { tours, toursFor } from '../../data/tours';
 import { activities } from '../../data/activities';
@@ -32,9 +31,11 @@ const offerItems = [
   ...lt.filter((x) => x.offer).map((x) => ({ kind: 'tour' as const, item: x })),
   ...activities.filter((x) => x.offer).map((x) => ({ kind: 'activity' as const, item: x })),
 ].slice(0, 3);
-const istanbulActs = activities.filter((a) => a.destination === 'istanbul').slice(0, 4);
+const istanbulActs = activities.filter((a) => a.destination === 'istanbul').slice(0, 6);
 // Cappadocia: the day tours plus the balloon flight.
-const capTours = lt.filter((x) => x.days === 1 && x.destinations.length === 1 && x.destinations[0] === 'cappadocia');
+// Five Cappadocia day tours shown as full cards next to the balloon flight (two rows of three).
+const capPick = ['cappadocia-red-tour', 'cappadocia-green-tour', 'cappadocia-balloon-and-red-tour-day', 'cappadocia-private-guide-car-day', 'private-hidden-cappadocia-soganli-tour'];
+const capTours = capPick.map((slug) => lt.find((x) => x.slug === slug)).filter((x): x is NonNullable<typeof x> => !!x);
 const capBalloon = activities.find((a) => a.slug === 'cappadocia-hot-air-balloon');
 const cultural = lt.filter((x) => (x.category === 'historical' || x.category === 'cultural') && !popular.includes(x)).slice(0, 3);
 const trustIcons = ['award', 'bag', 'users', 'route'];
@@ -176,16 +177,12 @@ const whyIcons = ['pin', 'globe', 'route', 'briefcase'];
         <span class="eyebrow">{h.istanbulEyebrow}</span>
         <h2 id="ist-title">{h.istanbulTitle}</h2>
         <p class="lead">{h.istanbulText}</p>
-        <div class="mini-list">
-          {istanbulActs.map((a) => (
-            <a class="mini" href={url(lang, `activities/${a.slug}`)}>
-              <Img image={a.image} alt="" sizes="92px" widths={[200]} />
-              <div><h3>{pick(a.title, lang)}</h3><p>{durationLabel(lang, a)} · {t.activityCategory[a.category]}</p></div>
-              <Price lang={lang} amount={a.priceFrom} offer={a.offer} unit={a.priceUnit} />
-            </a>
-          ))}
-        </div>
         <a class="btn btn--primary" href={`${url(lang, 'activities')}?destination=istanbul`}>{t.nav.allActivities} <Icon name="arrow-right" /></a>
+      </div>
+    </div>
+    <div class="container" style="margin-top:clamp(40px, 6vw, 72px)">
+      <div class="grid grid--3">
+        {istanbulActs.map((a) => <div class="reveal"><ActivityCard activity={a} lang={lang} /></div>)}
       </div>
     </div>
   </section>
@@ -201,23 +198,13 @@ const whyIcons = ['pin', 'globe', 'route', 'briefcase'];
         <span class="eyebrow">{h.cappadociaEyebrow}</span>
         <h2 id="cap-title">{h.cappadociaTitle}</h2>
         <p class="lead">{h.cappadociaText}</p>
-        <div class="mini-list">
-          {capTours.map((x) => (
-            <a class="mini" href={url(lang, `tours/${x.slug}`)}>
-              <Img image={x.image} alt="" sizes="92px" widths={[200]} />
-              <div><h3>{pick(x.title, lang)}</h3><p>{t.common.fullDay} · {t.tourType[x.type]}</p></div>
-              <Price lang={lang} amount={x.priceFrom} offer={x.offer} unit={x.priceUnit} />
-            </a>
-          ))}
-          {capBalloon && (
-            <a class="mini" href={url(lang, `activities/${capBalloon.slug}`)}>
-              <Img image={capBalloon.image} alt="" sizes="92px" widths={[200]} />
-              <div><h3>{pick(capBalloon.title, lang)}</h3><p>{hoursLabel(lang, capBalloon.hours)} · {t.activityCategory[capBalloon.category]}</p></div>
-              <Price lang={lang} amount={capBalloon.priceFrom} offer={capBalloon.offer} unit={capBalloon.priceUnit} />
-            </a>
-          )}
-        </div>
         <a class="btn btn--primary" href={url(lang, 'destinations/cappadocia')}>{h.cappadociaCta} <Icon name="arrow-right" /></a>
+      </div>
+    </div>
+    <div class="container" style="margin-top:clamp(40px, 6vw, 72px)">
+      <div class="grid grid--3">
+        {capBalloon && <div class="reveal"><ActivityCard activity={capBalloon} lang={lang} /></div>}
+        {capTours.map((x) => <div class="reveal"><TourCard tour={x} lang={lang} /></div>)}
       </div>
     </div>
   </section>

@@ -93,3 +93,10 @@ export function durationLabel(lang: Lang, a: { hours: number; priceOptions?: { h
   if (h.length > 1) return fmt(useTranslations(lang).common.hoursRange, { a: Math.min(...h), b: Math.max(...h) });
   return hoursLabel(lang, a.hours);
 }
+
+/** Travel time from minutes: '1 h 20 min' / '1小时20分钟'. */
+export function minutesLabel(lang: Lang, m: number) {
+  const h = Math.floor(m / 60), r = m % 60;
+  if (lang === 'zh') return h ? `${h}小时${r ? `${r}分钟` : ''}` : `${m}分钟`;
+  return h ? `${h} h${r ? ` ${r} min` : ''}` : `${m} min`;
+}

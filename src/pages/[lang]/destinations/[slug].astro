@@ -7,10 +7,11 @@ import TourCard from '../../../components/TourCard.astro';
 import ActivityCard from '../../../components/ActivityCard.astro';
 import DestinationCard from '../../../components/DestinationCard.astro';
 import RouteLinks from '../../../components/RouteLinks.astro';
-import { pageRoutes } from '../../../data/transfers';
-import { fmt, formatPrice, langs, pick, url, useTranslations, type Lang } from '../../../i18n';
+import { pageIdFor, pageRoutes, routes } from '../../../data/transfers';
+import { fmt, formatPrice, langs, minutesLabel, pick, url, useTranslations, type Lang } from '../../../i18n';
 import { destinations, regions } from '../../../data/destinations';
-import { offerPrice, toursFor } from '../../../data/tours';
+import { getHub, type HubItem } from '../../../data/hubs';
+import { offerPrice, tours, toursFor } from '../../../data/tours';
 import { activities } from '../../../data/activities';
 import type { Destination } from '../../../data/types';
 
@@ -20,95 +21,291 @@ export function getStaticPaths() {
 const { destination: d } = Astro.props as { destination: Destination };
 const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
+const td = t.destination;
 const name = pick(d.name, lang);
+const hub = getHub(d.slug);
+
 // Tours based only here come first (shortest first), then multi-destination trips that pass through.
 const dTours = toursFor(lang)
   .filter((x) => x.destinations.includes(d.slug))
   .map((x, i) => ({ x, i }))
   .sort((a, b) => (a.x.destinations.length > 1 ? 1 : 0) - (b.x.destinations.length > 1 ? 1 : 0) || a.x.days - b.x.days || a.i - b.i)
   .map(({ x }) => x);
-const perPerson = dTours.filter((x) => x.priceFrom !== null && (x.priceUnit ?? 'person') === 'person').map((x) => (x.offer ? offerPrice(x.priceFrom!, x.offer.discount) : x.priceFrom!));
+const dayTours = dTours.filter((x) => x.days === 1);
+const longTours = dTours.filter((x) => x.days > 1);
+const finalPrice = (p: number | null, offer?: { discount: number }) => (p !== null && offer ? offerPrice(p, offer.discount) : p);
+const perPerson = dTours.filter((x) => x.priceFrom !== null && (x.priceUnit ?? 'person') === 'person').map((x) => finalPrice(x.priceFrom, x.offer)!);
 const minPrice = perPerson.length ? Math.min(...perPerson) : null;
 const dActs = activities.filter((a) => a.destination === d.slug);
 const dRoutes = pageRoutes.filter((r) => r.destination === d.slug);
 const others = destinations.filter((x) => x.slug !== d.slug && x.region === d.region).concat(destinations.filter((x) => x.region !== d.region)).slice(0, 4);
 const gallery = d.gallery?.length ? d.gallery.slice(0, 2) : [];
-const ld = { '@context': 'https://schema.org', '@type': 'TouristDestination', name, description: pick(d.intro, lang), touristType: pick(d.tagline, lang), containedInPlace: { '@type': 'Country', name: 'Türkiye' } };
+
+/** A tour or activity linked from the hub text: 'tours/<slug>' or 'activities/<slug>'. Null if not offered in this language. */
+function product(path: string) {
+  const [kind, slug] = path.split('/');
+  if (kind === 'tours') {
+    const x = tours.find((y) => y.slug === slug);
+    if (!x) throw new Error(`Hub ${d.slug}: unknown tour ${slug}`);
+    if (x.langs && !x.langs.includes(lang)) return null;
+    return { href: url(lang, path), title: pick(x.title, lang), price: finalPrice(x.priceFrom, x.offer) };
+  }
+  const a = activities.find((y) => y.slug === slug);
+  if (kind !== 'activities' || !a) throw new Error(`Hub ${d.slug}: unknown link ${path}`);
+  return { href: url(lang, path), title: pick(a.title, lang), price: finalPrice(a.priceFrom, a.offer) };
+}
+function route(id?: string) {
+  if (!id) return null;
+  const r = routes.find((x) => x.id === id);
+  if (!r) throw new Error(`Hub ${d.slug}: unknown transfer route ${id}`);
+  const lowest = Math.min(...Object.values(r.prices).filter((p): p is number => !!p));
+  return { href: url(lang, `transfers/${pageIdFor(r)}`), label: `${pick(r.from, lang)} → ${pick(r.to, lang)}`, meta: fmt(td.routeMeta, { time: minutesLabel(lang, r.durationMin), price: formatPrice(lowest, lang) }) };
+}
+const links = (item: HubItem) => (item.tours ?? []).map(product).filter((p): p is NonNullable<typeof p> => !!p);
+
+const sections = hub
+  ? [
+      { id: 'overview', label: td.overview },
+      { id: 'top', label: fmt(td.topTen, { name }) },
+      { id: 'days', label: fmt(td.howManyDays, { name }) },
+      { id: 'stay', label: fmt(td.whereToStay, { name }) },
+      { id: 'arrive', label: fmt(td.gettingTo, { name }) },
+      { id: 'when', label: fmt(td.whenToGo, { name }) },
+      ...(dayTours.length ? [{ id: 'day-tours', label: fmt(td.dayTours, { name }) }] : []),
+      ...(longTours.length ? [{ id: 'multi-day', label: fmt(td.multiDayTours, { name }) }] : []),
+      ...(dActs.length ? [{ id: 'experiences', label: fmt(td.activitiesHere, { name }) }] : []),
+      ...(dRoutes.length ? [{ id: 'transfers', label: fmt(td.transfersHere, { name }) }] : []),
+      { id: 'faq', label: fmt(td.faq, { name }) },
+    ]
+  : [];
+
+const place = { '@type': 'TouristDestination', name, description: pick(hub?.overview[0] ?? d.intro, lang), touristType: pick(d.tagline, lang), containedInPlace: { '@type': 'Country', name: 'Türkiye' }, ...(hub ? { includesAttraction: hub.top.map((a) => ({ '@type': 'TouristAttraction', name: pick(a.name, lang) })) } : {}) };
+const ld = hub
+  ? [
+      { '@context': 'https://schema.org', ...place },
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: hub.faq.map((f) => ({ '@type': 'Question', name: pick(f.q, lang), acceptedAnswer: { '@type': 'Answer', text: pick(f.a, lang) } })) },
+    ]
+  : { '@context': 'https://schema.org', ...place };
+const title = hub ? pick(hub.title, lang) : `${name} — ${pick(d.tagline, lang)}`;
+const description = hub ? pick(hub.description, lang) : pick(d.intro, lang);
 ---
-<BaseLayout lang={lang} title={`${name} — ${pick(d.tagline, lang)}`} description={pick(d.intro, lang)} image={d.image} jsonLd={ld}>
+<BaseLayout lang={lang} title={title} description={description} image={d.image} jsonLd={ld}>
   <PageHero lang={lang} title={name} eyebrow={pick(regions[d.region], lang)} lead={pick(d.tagline, lang)} image={d.image} crumbs={[{ label: t.nav.destinations, href: url(lang, 'destinations') }, { label: name }]} vivid>
     {dTours.length > 0 && (
       <div class="hero__ctas">
-        <a class="btn btn--primary" href="#h-dtours">{t.destination.seeTours} <Icon name="arrow-right" /></a>
-        {minPrice !== null && <span class="badge hero-price">{fmt(t.destination.toursFrom, { price: formatPrice(minPrice, lang) })}</span>}
+        <a class="btn btn--primary" href={hub ? '#day-tours' : '#h-dtours'}>{td.seeTours} <Icon name="arrow-right" /></a>
+        {minPrice !== null && <span class="badge hero-price">{fmt(td.toursFrom, { price: formatPrice(minPrice, lang) })}</span>}
       </div>
     )}
   </PageHero>
 
-  <section class="section" aria-labelledby="h-dtours">
-    <div class="container">
-      <div class="section-head"><div><span class="eyebrow">{t.nav.tours}</span><h2 id="h-dtours">{fmt(t.destination.toursHere, { name })}</h2></div></div>
-      {dTours.length ? (
+  {hub ? (
+    <>
+      <nav class="hub-nav" aria-label={td.onThisPage}>
+        <div class="container"><ul>{sections.map((s) => <li><a class="chip" href={`#${s.id}`}>{s.label}</a></li>)}</ul></div>
+      </nav>
+
+      <section class="section" id="overview" aria-labelledby="h-overview">
+        <div class="container split">
+          <div class="reveal">
+            <span class="eyebrow">{td.overview}</span>
+            <h2 id="h-overview" style="margin-bottom:18px">{pick(d.tagline, lang)}</h2>
+            {hub.overview.map((p, i) => <p class={i === 0 ? 'lead' : undefined}>{pick(p, lang)}</p>)}
+            <dl class="facts" style="grid-template-columns:1fr">
+              <div><dt>{td.bestTime}</dt><dd style="font-weight:500">{pick(d.bestTime, lang)}</dd></div>
+              <div><dt>{td.gettingThere}</dt><dd style="font-weight:500">{pick(d.gettingThere, lang)}</dd></div>
+            </dl>
+            <div class="hero__ctas">
+              <a class="btn btn--primary" href="#day-tours">{td.seeTours} <Icon name="arrow-right" /></a>
+              <a class="btn btn--outline" href={`${url(lang, 'inquiry')}?message=${encodeURIComponent(name)}`}>{t.nav.planTrip}</a>
+            </div>
+          </div>
+          <div class="split__media reveal">
+            <Img image={gallery[0] ?? d.image} alt={name} sizes="(max-width: 900px) 90vw, 560px" widths={[500, 800, 1100]} />
+            {gallery[1] && <Img image={gallery[1]} alt="" class="img-frame--small" sizes="240px" widths={[300, 500]} />}
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--paper" id="top" aria-labelledby="h-top">
+        <div class="container">
+          <div class="section-head"><div><span class="eyebrow">{name}</span><h2 id="h-top">{fmt(td.topTen, { name })}</h2></div></div>
+          <ol class="grid grid--2 hub-top">
+            {hub.top.map((a, i) => {
+              const p = a.link ? product(a.link) : null;
+              return (
+                <li class="attraction reveal">
+                  <span class="attraction__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{pick(a.name, lang)}</h3>
+                    <p>{pick(a.text, lang)}</p>
+                    {p && <a class="link-arrow hub-link" href={p.href}>{p.title} <Icon name="arrow-right" /></a>}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="days" aria-labelledby="h-days">
+        <div class="container">
+          <div class="section-head"><div><span class="eyebrow">{t.nav.planTrip}</span><h2 id="h-days">{fmt(td.howManyDays, { name })}</h2></div></div>
+          <div class="grid grid--3">
+            {hub.days.map((item) => (
+              <article class="hub-card reveal">
+                <h3>{pick(item.title, lang)}</h3>
+                <p>{pick(item.text, lang)}</p>
+                {links(item).length > 0 && (
+                  <ul class="hub-products">
+                    {links(item).map((p) => <li><a href={p.href}><span>{p.title}</span>{p.price !== null && <strong>{t.common.from} {formatPrice(p.price, lang)}</strong>}</a></li>)}
+                  </ul>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {[{ id: 'stay', title: fmt(td.whereToStay, { name }), items: hub.stay, sand: true }, { id: 'arrive', title: fmt(td.gettingTo, { name }), items: hub.arrive, sand: false }].map((s) => (
+        <section class={`section ${s.sand ? 'section--sand' : ''}`} id={s.id} aria-labelledby={`h-${s.id}`}>
+          <div class="container">
+            <div class="section-head"><div><span class="eyebrow">{s.id === 'stay' ? name : t.nav.transfers}</span><h2 id={`h-${s.id}`}>{s.title}</h2></div></div>
+            <div class="grid grid--3">
+              {s.items.map((item) => {
+                const r = route(item.route);
+                return (
+                  <article class="hub-card reveal">
+                    <h3>{pick(item.title, lang)}</h3>
+                    <p>{pick(item.text, lang)}</p>
+                    {r && <a class="hub-route" href={r.href}><Icon name="car" /><span><strong>{r.label}</strong><small>{r.meta}</small></span></a>}
+                    {links(item).map((p) => <a class="link-arrow hub-link" href={p.href}>{p.title} <Icon name="arrow-right" /></a>)}
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <section class="section section--paper" id="when" aria-labelledby="h-when">
+        <div class="container hub-when">
+          <div class="reveal">
+            <span class="eyebrow">{td.bestTime}</span>
+            <h2 id="h-when" style="margin-bottom:18px">{fmt(td.whenToGo, { name })}</h2>
+            {hub.when.map((p) => <p>{pick(p, lang)}</p>)}
+          </div>
+          <div class="box reveal">
+            <h3>{td.localTips}</h3>
+            <ul class="hub-tips">{hub.tips.map((tip) => <li>{pick(tip, lang)}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+    </>
+  ) : null}
+
+  {dTours.length === 0 && (
+    <section class="section" aria-labelledby="h-dtours">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">{t.nav.tours}</span><h2 id="h-dtours">{fmt(td.toursHere, { name })}</h2></div></div>
+        <div class="empty-state"><p>{td.noTours}</p><a class="btn btn--primary" href={url(lang, 'inquiry')}>{t.home.privateCta}</a></div>
+      </div>
+    </section>
+  )}
+  {!hub && dTours.length > 0 && (
+    <section class="section" aria-labelledby="h-dtours">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">{t.nav.tours}</span><h2 id="h-dtours">{fmt(td.toursHere, { name })}</h2></div></div>
         <div class="grid grid--3">{dTours.map((x) => <TourCard tour={x} lang={lang} />)}</div>
-      ) : (
-        <div class="empty-state"><p>{t.destination.noTours}</p><a class="btn btn--primary" href={url(lang, 'inquiry')}>{t.home.privateCta}</a></div>
-      )}
-    </div>
-  </section>
+      </div>
+    </section>
+  )}
+  {hub && dayTours.length > 0 && (
+    <section class="section" id="day-tours" aria-labelledby="h-day-tours">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">{t.nav.tours}</span><h2 id="h-day-tours">{fmt(td.dayTours, { name })}</h2></div><a class="link-arrow" href={`${url(lang, 'tours')}?destination=${d.slug}`}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
+        <div class="grid grid--3">{dayTours.map((x) => <TourCard tour={x} lang={lang} />)}</div>
+      </div>
+    </section>
+  )}
+  {hub && longTours.length > 0 && (
+    <section class="section section--sand" id="multi-day" aria-labelledby="h-multi-day">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">{t.nav.tours}</span><h2 id="h-multi-day">{fmt(td.multiDayTours, { name })}</h2></div></div>
+        <div class="grid grid--3">{longTours.map((x) => <TourCard tour={x} lang={lang} />)}</div>
+      </div>
+    </section>
+  )}
 
   {dActs.length > 0 && (
-    <section class="section section--sand" aria-labelledby="h-dacts">
+    <section class={`section ${hub ? '' : 'section--sand'}`} id="experiences" aria-labelledby="h-dacts">
       <div class="container">
-        <div class="section-head"><div><span class="eyebrow">{t.nav.activities}</span><h2 id="h-dacts">{fmt(t.destination.activitiesHere, { name })}</h2></div><a class="link-arrow" href={`${url(lang, 'activities')}?destination=${d.slug}`}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
+        <div class="section-head"><div><span class="eyebrow">{t.nav.activities}</span><h2 id="h-dacts">{fmt(td.activitiesHere, { name })}</h2></div><a class="link-arrow" href={`${url(lang, 'activities')}?destination=${d.slug}`}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
         <div class="grid grid--3">{dActs.map((a) => <ActivityCard activity={a} lang={lang} />)}</div>
       </div>
     </section>
   )}
 
   {dRoutes.length > 0 && (
-    <section class="section section--tight" aria-labelledby="h-droutes">
+    <section class="section section--tight" id="transfers" aria-labelledby="h-droutes">
       <div class="container">
-        <div class="section-head"><div><span class="eyebrow">{t.nav.transfers}</span><h2 id="h-droutes">{fmt(t.destination.transfersHere, { name })}</h2></div><a class="link-arrow" href={url(lang, 'transfers')}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
+        <div class="section-head"><div><span class="eyebrow">{t.nav.transfers}</span><h2 id="h-droutes">{fmt(td.transfersHere, { name })}</h2></div><a class="link-arrow" href={url(lang, 'transfers')}>{t.common.seeAll} <Icon name="arrow-right" /></a></div>
         <RouteLinks routes={dRoutes} lang={lang} />
       </div>
     </section>
   )}
 
-  <section class="section">
-    <div class="container split">
-      <div class="reveal">
-        <span class="eyebrow">{t.destination.eyebrow}</span>
-        <h2 style="margin-bottom:18px">{pick(d.tagline, lang)}</h2>
-        <p class="lead">{pick(d.intro, lang)}</p>
-        <dl class="facts" style="grid-template-columns:1fr">
-          <div><dt>{t.destination.bestTime}</dt><dd style="font-weight:500">{pick(d.bestTime, lang)}</dd></div>
-          <div><dt>{t.destination.gettingThere}</dt><dd style="font-weight:500">{pick(d.gettingThere, lang)}</dd></div>
-        </dl>
-        <div class="hero__ctas">
-          <a class="btn btn--primary" href={`${url(lang, 'tours')}?destination=${d.slug}`}>{fmt(t.destination.toursHere, { name })} <Icon name="arrow-right" /></a>
-          <a class="btn btn--outline" href={`${url(lang, 'inquiry')}?message=${encodeURIComponent(name)}`}>{t.nav.planTrip}</a>
-        </div>
-      </div>
-      <div class="split__media reveal">
-        <Img image={gallery[0] ?? d.image} alt={name} sizes="(max-width: 900px) 90vw, 560px" widths={[500, 800, 1100]} />
-        {gallery[1] && <Img image={gallery[1]} alt="" class="img-frame--small" sizes="240px" widths={[300, 500]} />}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--paper" aria-labelledby="h-attr">
-    <div class="container">
-      <div class="section-head"><div><span class="eyebrow">{name}</span><h2 id="h-attr">{t.destination.attractions}</h2></div></div>
-      <div class="grid grid--2" style="row-gap:36px">
-        {d.attractions.map((a, i) => (
-          <div class="attraction reveal">
-            <span class="attraction__num">{String(i + 1).padStart(2, '0')}</span>
-            <div><h3>{pick(a.name, lang)}</h3><p>{pick(a.text, lang)}</p></div>
-          </div>
+  {hub ? (
+    <section class="section section--paper" id="faq" aria-labelledby="h-faq">
+      <div class="container hub-faq">
+        <div class="section-head"><div><span class="eyebrow">FAQ</span><h2 id="h-faq">{fmt(td.faq, { name })}</h2></div></div>
+        {hub.faq.map((f) => (
+          <details>
+            <summary><h3>{pick(f.q, lang)}</h3><Icon name="chevron-down" /></summary>
+            <p>{pick(f.a, lang)}</p>
+          </details>
         ))}
       </div>
-    </div>
-  </section>
+    </section>
+  ) : (
+    <>
+      <section class="section">
+        <div class="container split">
+          <div class="reveal">
+            <span class="eyebrow">{td.eyebrow}</span>
+            <h2 style="margin-bottom:18px">{pick(d.tagline, lang)}</h2>
+            <p class="lead">{pick(d.intro, lang)}</p>
+            <dl class="facts" style="grid-template-columns:1fr">
+              <div><dt>{td.bestTime}</dt><dd style="font-weight:500">{pick(d.bestTime, lang)}</dd></div>
+              <div><dt>{td.gettingThere}</dt><dd style="font-weight:500">{pick(d.gettingThere, lang)}</dd></div>
+            </dl>
+            <div class="hero__ctas">
+              <a class="btn btn--primary" href={`${url(lang, 'tours')}?destination=${d.slug}`}>{fmt(td.toursHere, { name })} <Icon name="arrow-right" /></a>
+              <a class="btn btn--outline" href={`${url(lang, 'inquiry')}?message=${encodeURIComponent(name)}`}>{t.nav.planTrip}</a>
+            </div>
+          </div>
+          <div class="split__media reveal">
+            <Img image={gallery[0] ?? d.image} alt={name} sizes="(max-width: 900px) 90vw, 560px" widths={[500, 800, 1100]} />
+            {gallery[1] && <Img image={gallery[1]} alt="" class="img-frame--small" sizes="240px" widths={[300, 500]} />}
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--paper" aria-labelledby="h-attr">
+        <div class="container">
+          <div class="section-head"><div><span class="eyebrow">{name}</span><h2 id="h-attr">{td.attractions}</h2></div></div>
+          <div class="grid grid--2" style="row-gap:36px">
+            {d.attractions.map((a, i) => (
+              <div class="attraction reveal">
+                <span class="attraction__num">{String(i + 1).padStart(2, '0')}</span>
+                <div><h3>{pick(a.name, lang)}</h3><p>{pick(a.text, lang)}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )}
 
   <section class="section section--sand" aria-labelledby="h-more">
     <div class="container">
