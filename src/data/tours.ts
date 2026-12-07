@@ -4,6 +4,7 @@ import { istanbulTours } from './tours-istanbul';
 import { photoTours } from './tours-photo';
 import { kusadasiTours } from './tours-kusadasi';
 import { antalyaTours, pamukkaleTours } from './tours-pamukkale-antalya';
+import { d400Tours, turkeyD400Tours } from './tours-d400';
 import type { Lang } from '../i18n/languages';
 
 /**
@@ -281,6 +282,8 @@ export const tours: Tour[] = [
   ...kusadasiTours,
   ...pamukkaleTours,
   ...antalyaTours,
+  ...d400Tours,
+  ...turkeyD400Tours,
   // ---- Cappadocia day tours (run with licensed partner guides based in Cappadocia) ----
   {
     slug: 'cappadocia-red-tour',
@@ -824,17 +827,17 @@ export const tours: Tour[] = [
     gallery: ['duden', 'kas-beach', 'rafting'],
     title: { en: 'Antalya & the Turquoise Coast', zh: '安塔利亚与绿松石海岸' },
     summary: {
-      en: 'Old town walks, waterfalls, Roman theatres and a boat day along the coast.',
-      zh: '漫步老城、观赏瀑布、游览罗马剧场，并乘船畅游海岸一日。',
+      en: 'Old town walks, waterfalls, Roman theatres and a day on the D400 coastal road to Kaputaş Beach and Kaş.',
+      zh: '漫步老城、观赏瀑布、游览罗马剧场，并沿D400海岸公路前往卡普塔什海滩与卡什一日。',
     },
     overview: {
-      en: 'Culture and sea in equal measure. Discover Antalya’s Kaleiçi, the ancient cities of Perge and Aspendos and the Düden Waterfalls, then spend a day on a boat in the bays west of the city.',
-      zh: '文化与海洋并重。探访安塔利亚卡莱伊奇老城、佩尔格与阿斯潘多斯古城以及杜顿瀑布，再乘船畅游城西海湾一整天。',
+      en: 'Culture and sea in equal measure. Discover Antalya’s Kaleiçi, the ancient cities of Perge and Aspendos and the Düden Waterfalls, then spend a day on the D400, the cliff road west of the city, with a swim at Kaputaş Beach and an afternoon in Kaş.',
+      zh: '文化与海洋并重。探访安塔利亚卡莱伊奇老城、佩尔格与阿斯潘多斯古城以及杜顿瀑布，再用一整天沿城西的D400悬崖公路前往卡普塔什海滩游泳，下午游览卡什。',
     },
     highlights: [
       { en: 'Kaleiçi and Hadrian’s Gate', zh: '卡莱伊奇老城与哈德良门' },
       { en: 'Aspendos Roman theatre', zh: '阿斯潘多斯罗马剧场' },
-      { en: 'Coastal boat trip with swim stops', zh: '海岸游船及游泳停靠' },
+      { en: 'The D400 coastal road to Kaputaş Beach and Kaş', zh: 'D400海岸公路至卡普塔什海滩与卡什' },
     ],
     itinerary: [
       {
@@ -852,8 +855,8 @@ export const tours: Tour[] = [
         meals: ['B', 'L'],
       },
       {
-        title: { en: 'Boat day', zh: '游船日' },
-        text: { en: 'A relaxed boat trip with swim stops in turquoise bays and lunch on board.', zh: '轻松的游船之旅，在碧蓝海湾停靠游泳，船上享用午餐。' },
+        title: { en: 'The D400 coastal road, Kaputaş Beach & Kaş', zh: 'D400最美海岸公路、卡普塔什海滩与卡什' },
+        text: { en: 'A day on the famous D400 along the cliffs of the Lycian coast: photo stops, a swim at Kaputaş Beach, lunch and a walk in the harbour town of Kaş, and back to Antalya at sunset.', zh: '沿吕基亚海岸悬崖行驶著名的D400公路：沿途拍照，在卡普塔什网红海滩游泳，在港口小镇卡什午餐并漫步，日落时返回安塔利亚。' },
         meals: ['B', 'L'],
       },
       {

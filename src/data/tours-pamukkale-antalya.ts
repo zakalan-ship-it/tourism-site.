@@ -918,46 +918,6 @@ export const antalyaTours: Tour[] = [
     important: [swim, { en: 'Bring a torch or use your phone light for the path to the flames.', zh: '上山看火焰的小路请带手电或使用手机照明。' }],
   },
   {
-    slug: 'kas-day-trip-from-antalya',
-    category: 'nature',
-    type: 'private',
-    days: 1,
-    nights: 0,
-    priceFrom: 330,
-    priceUnit: 'group',
-    maxGroup: 6,
-    destinations: ['antalya'],
-    departures: year,
-    image: 'kas-beach',
-    ledBy: antLed,
-    title: { en: 'Kaş Day Trip from Antalya: Coast Road, Kaputaş Beach & Old Town', zh: '从安塔利亚出发卡什一日游：海岸公路、卡普塔什海滩与老城' },
-    summary: {
-      en: 'The most beautiful coast road in Türkiye, a swim at Kaputaş Beach in its canyon, and the white houses and harbour of Kaş.',
-      zh: '土耳其最美的海岸公路、在峡谷中的卡普塔什海滩游泳，以及卡什的白房子与港口。',
-    },
-    overview: {
-      en: 'The D400 road west of Antalya winds between the Taurus Mountains and the sea. We drive it in a private car with photo stops, swim at Kaputaş, a turquoise cove at the foot of a gorge, and spend the afternoon in Kaş — bougainvillea lanes, a Lycian sarcophagus in the main street and a Hellenistic theatre facing the Greek island of Meis.',
-      zh: '安塔利亚以西的D400公路蜿蜒于托罗斯山脉与大海之间。我们乘专车沿途停车拍照，在峡谷脚下碧蓝的卡普塔什海湾游泳，下午游览卡什——九重葛小巷、主街上的吕基亚石棺，以及面朝希腊梅伊斯岛的希腊化时期剧场。',
-    },
-    highlights: [
-      { en: 'Photo stops along the D400 coast road', zh: 'D400海岸公路沿途拍照' },
-      { en: 'Swim at Kaputaş Beach', zh: '卡普塔什海滩游泳' },
-      { en: 'The old town, harbour and antique theatre of Kaş', zh: '卡什老城、港口与古剧场' },
-    ],
-    itinerary: it([
-      {
-        t: { en: 'Antalya – Kaputaş – Kaş – Antalya (about 12 hours)', zh: '安塔利亚—卡普塔什—卡什—安塔利亚（约12小时）' },
-        x: {
-          en: 'Early start along the coast with photo stops. Swim at Kaputaş Beach, then Kaş for lunch by the harbour, a walk through the old town and the theatre. Drive back in the late afternoon.',
-          zh: '清早出发沿海岸行驶，沿途停车拍照。在卡普塔什海滩游泳，然后到卡什港边午餐，漫步老城和剧场。傍晚驱车返回。',
-        },
-      },
-    ]),
-    included: ['privateGuide', 'privateTransport', antPickup, 'water'],
-    excluded: ['mealsExcluded', 'tips'],
-    important: [swim, { en: 'Kaputaş is reached by about 180 steps down from the road.', zh: '从公路下到卡普塔什海滩需走约180级台阶。' }],
-  },
-  {
     slug: 'saklikent-tlos-xanthos-private-tour',
     category: 'combined',
     type: 'private',
