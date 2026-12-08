@@ -1,7 +1,8 @@
 /**
  * Inquiry, transfer, contact and newsletter forms.
  * - Client-side validation with translated messages and accessible error output.
- * - If a form endpoint is configured (src/config/site.ts), the form is POSTed as JSON.
+ * - With a Web3Forms key (src/config/site.ts) the form is e-mailed to the company inbox;
+ *   with a custom endpoint it is POSTed as JSON.
  * - Otherwise the visitor gets a ready-made WhatsApp / e-mail message. Nothing is ever
  *   presented as a confirmed booking or payment.
  */
@@ -14,7 +15,7 @@ interface I18n {
   validation: Dict;
   form: Dict;
   newsletter: Dict;
-  config: { endpoint: string; newsletterEndpoint: string; whatsapp: string; email: string };
+  config: { web3formsKey?: string; endpoint: string; newsletterEndpoint: string; whatsapp: string; email: string };
 }
 
 const i18n = (): I18n => JSON.parse(document.getElementById('i18n-data')?.textContent ?? '{}');
@@ -144,8 +145,63 @@ function summarise(form: HTMLFormElement) {
 
 function payload(form: HTMLFormElement) {
   const data: Record<string, unknown> = { formType: form.dataset.form, page: location.href, language: document.documentElement.lang, ...landingInfo() };
-  new FormData(form).forEach((v, k) => { data[k] = v; });
+  new FormData(form).forEach((v, k) => { if (k !== 'botcheck') data[k] = v; });
   return data;
+}
+
+const WEB3FORMS = 'https://api.web3forms.com/submit';
+const FORM_NAMES: Record<string, string> = { inquiry: 'Trip inquiry', contact: 'Contact message', transfer: 'Transfer booking request', newsletter: 'Newsletter sign-up' };
+
+/** Where a form goes, and the body to send. */
+function delivery(form: HTMLFormElement, data: I18n, summary: string): { url: string; body: Record<string, unknown> } | null {
+  const key = data.config.web3formsKey;
+  if (key) {
+    const fd = new FormData(form);
+    const str = (k: string) => String(fd.get(k) ?? '').trim();
+    const type = form.dataset.form || 'inquiry';
+    const name = str('name') || [str('firstName'), str('lastName')].filter(Boolean).join(' ');
+    const info = landingInfo();
+    return {
+      url: WEB3FORMS,
+      body: {
+        access_key: key,
+        subject: `WellXplore website: ${FORM_NAMES[type] ?? 'Form'}${name ? ` from ${name}` : ''}`,
+        from_name: 'WellXplore website',
+        ...(str('email') ? { replyto: str('email') } : {}),
+        botcheck: '',
+        Name: name || undefined,
+        Email: str('email') || undefined,
+        Details: summary || undefined,
+        Language: document.documentElement.lang,
+        Page: location.href,
+        'First page visited': info.landing,
+        'Came from': info.referrer,
+      },
+    };
+  }
+  const endpoint = (type: string) => (type === 'newsletter' ? data.config.newsletterEndpoint : form.dataset.endpoint || data.config.endpoint);
+  const url = endpoint(form.dataset.form || '');
+  return url ? { url, body: { ...payload(form), summary } } : null;
+}
+
+/** Spam bots fill every field; people never see this one. */
+function addHoneypot(form: HTMLFormElement) {
+  if (form.querySelector('[name="botcheck"]')) return;
+  const trap = document.createElement('input');
+  trap.type = 'checkbox'; trap.name = 'botcheck'; trap.tabIndex = -1; trap.hidden = true;
+  trap.setAttribute('aria-hidden', 'true'); trap.autocomplete = 'off';
+  form.appendChild(trap);
+}
+const isBot = (form: HTMLFormElement) => !!form.querySelector<HTMLInputElement>('[name="botcheck"]')?.checked;
+
+async function send(target: { url: string; body: Record<string, unknown> }) {
+  const res = await fetch(target.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(target.body),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.success === false) throw new Error(String(res.status));
 }
 
 function setStatus(form: HTMLFormElement, html: string) {
@@ -194,20 +250,15 @@ function readyState(form: HTMLFormElement, data: I18n, summary: string) {
 async function submitForm(form: HTMLFormElement, data: I18n) {
   const f = data.form;
   const summary = summarise(form);
-  const endpoint = form.dataset.endpoint || data.config.endpoint;
-  // No form backend yet: the visitor sends the summary by WhatsApp or e-mail, so count the completed form here.
-  if (!endpoint) { track('inquiry_ready', { form_type: form.dataset.form }); readyState(form, data, summary); return; }
+  const target = delivery(form, data, summary);
+  // No form backend: the visitor sends the summary by WhatsApp or e-mail, so count the completed form here.
+  if (!target) { track('inquiry_ready', { form_type: form.dataset.form }); readyState(form, data, summary); return; }
 
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const label = button?.textContent;
   if (button) { button.disabled = true; button.textContent = f.sending; }
   try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...payload(form), summary }),
-    });
-    if (!res.ok) throw new Error(String(res.status));
+    if (!isBot(form)) await send(target);
     track(form.dataset.form === 'transfer' ? 'transfer_book' : 'inquiry_submit', { form_type: form.dataset.form });
     form.reset();
     setStatus(form, `<div class="form-status form-status--ok"><h3>${esc(f.successTitle)}</h3><p>${esc(f.successText)}</p></div>`);
@@ -221,11 +272,10 @@ async function submitForm(form: HTMLFormElement, data: I18n) {
 
 async function submitNewsletter(form: HTMLFormElement, data: I18n) {
   const n = data.newsletter;
-  const endpoint = data.config.newsletterEndpoint;
-  if (endpoint) {
+  const target = delivery(form, data, '');
+  if (target) {
     try {
-      const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload(form)) });
-      if (!res.ok) throw new Error();
+      if (!isBot(form)) await send(target);
       form.reset();
       setStatus(form, `<p class="form-status">${esc(n.success)}</p>`);
       return;
@@ -246,6 +296,7 @@ export function initForms() {
 
   forms.forEach((form) => {
     form.noValidate = true;
+    addHoneypot(form);
     const fields = () => Array.from(form.querySelectorAll<Field>('input, select, textarea')).filter((f) => f.name);
 
     // Minimum date = today for future-only date fields.
@@ -274,7 +325,7 @@ export function initForms() {
       );
     });
 
-    // Toggle dependent blocks, e.g. agency name when "I am an agency" is ticked.
+    // Toggle dependent blocks (a field shown only when a box is ticked).
     form.querySelectorAll<HTMLInputElement>('[data-toggles]').forEach((cb) => {
       const target = form.querySelector<HTMLElement>(cb.dataset.toggles!);
       const sync = () => { if (target) target.hidden = !cb.checked; };

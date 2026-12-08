@@ -57,6 +57,11 @@ export const site = {
 
   forms: {
     /**
+     * Web3Forms access key (free, web3forms.com). When set, every form is e-mailed to the inbox
+     * the key was created for. The key is public by design (it can only send to that inbox).
+     */
+    web3formsKey: '',
+    /**
      * Where inquiry, transfer, contact and newsletter forms are POSTed (JSON).
      * Works with Formspree, Getform, Netlify Functions or your own API.
      * Leave empty to let visitors send their inquiry by WhatsApp or e-mail instead.
