@@ -13,7 +13,7 @@ const mark = (tone === 'light' ? markLight : markDark).replace('<svg ', '<svg cl
 <span class:list={['logo', `logo--${tone}`, `logo--${size}`]}>
   <Fragment set:html={mark} />
   <span class="logo__text">
-    <span class="logo__name">WellXplore</span>
+    <span class="logo__name">Well<span class="logo__x">Xplore</span></span>
     {tagline && <span class="logo__tag">{tagline}</span>}
   </span>
 </span>
