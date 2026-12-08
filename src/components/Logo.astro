@@ -1,0 +1,19 @@
+---
+/**
+ * WellXplore logo: the tulip & compass-rose mark with the name set in the site's serif.
+ * tone="light" for dark backgrounds (header, footer), tone="dark" for light backgrounds.
+ */
+import markDark from '../assets/brand/mark-dark.svg?raw';
+import markLight from '../assets/brand/mark-light.svg?raw';
+
+interface Props { tone?: 'light' | 'dark'; size?: 'header' | 'footer'; tagline?: string }
+const { tone = 'light', size = 'header', tagline = 'Istanbul · Türkiye' } = Astro.props;
+const mark = (tone === 'light' ? markLight : markDark).replace('<svg ', '<svg class="logo__mark" aria-hidden="true" focusable="false" ').replace(/ role="img" aria-label="[^"]*"/, '');
+---
+<span class:list={['logo', `logo--${tone}`, `logo--${size}`]}>
+  <Fragment set:html={mark} />
+  <span class="logo__text">
+    <span class="logo__name">WellXplore</span>
+    {tagline && <span class="logo__tag">{tagline}</span>}
+  </span>
+</span>
