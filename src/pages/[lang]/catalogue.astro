@@ -21,7 +21,6 @@ const cheapest = (prices: Partial<Record<string, number>>) => Math.min(...Object
   <PageHero lang={lang} title={c.title} eyebrow="WellXplore" lead={c.intro} image="ephesus" crumbs={[{ label: c.title }]}>
     <div class="hero__ctas on-dark no-print" style="margin-top:26px">
       <button class="btn btn--gold" type="button" data-print><Icon name="print" />{t.common.printable}</button>
-      <a class="btn btn--outline" href="#b2b">{c.b2bCta}</a>
     </div>
   </PageHero>
 
@@ -90,12 +89,6 @@ const cheapest = (prices: Partial<Record<string, number>>) => Math.min(...Object
             <li><a class="link-arrow" href="#cat-transfers">{c.transfersSection} <Icon name="arrow-right" /></a></li>
           </ul>
         </nav>
-        <div class="price-box" id="b2b">
-          <Icon name="briefcase" class="ornament" />
-          <h2 style="font-size:1.7rem;color:#fff;margin-bottom:10px">{c.b2bTitle}</h2>
-          <p style="color:#c9d1d4">{c.b2bText}</p>
-          <a class="btn btn--gold btn--block" href={`${url(lang, 'contact')}?subject=3#contact-form`}>{c.b2bCta} <Icon name="arrow-right" /></a>
-        </div>
       </aside>
     </div>
   </section>

@@ -122,7 +122,7 @@ for (let h = 0; h < 24; h++) for (const m of [0, 15, 30, 45]) times.push(`${Stri
           </div>
           <div class="field">
             <label for="tf-email">{f.email}<span class="req" aria-hidden="true">*</span></label>
-            <input class="input" id="tf-email" name="email" type="email" autocomplete="email" required />
+            <input class="input" id="tf-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" required />
           </div>
           <div class="field span-2">
             <label for="tf-phone">{f.phone}<span class="req" aria-hidden="true">*</span></label>

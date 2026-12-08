@@ -15,7 +15,7 @@ const consent = fmt(t.newsletter.consent, { privacy: `<a href="${url(lang, 'priv
       <form data-form="newsletter" novalidate>
         <label class="sr-only" for="nl-email">{t.newsletter.email}</label>
         <div class="newsletter__row field">
-          <input id="nl-email" name="email" type="email" autocomplete="email" placeholder={t.newsletter.placeholder} required />
+          <input id="nl-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder={t.newsletter.placeholder} required />
           <button class="btn btn--gold" type="submit">{t.newsletter.submit}</button>
         </div>
         <label class="check consent"><input type="checkbox" name="consent" required data-consent /> <span set:html={consent} /></label>

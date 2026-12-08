@@ -40,14 +40,14 @@ const ld = {
           </div>
           <div class="field">
             <label for="c-email">{f.email}<span class="req" aria-hidden="true">*</span></label>
-            <input class="input" id="c-email" name="email" type="email" autocomplete="email" required />
+            <input class="input" id="c-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" required />
           </div>
           <div class="field">
             <label for="c-phone">{f.phone} <span class="hint">({f.optional})</span></label>
             <input class="input" id="c-phone" name="phone" type="tel" autocomplete="tel" data-phone />
           </div>
           <div class="field">
-            <label for="c-company">{f.agencyName} <span class="hint">({f.optional})</span></label>
+            <label for="c-company">{t.footer.company} <span class="hint">({f.optional})</span></label>
             <input class="input" id="c-company" name="company" autocomplete="organization" />
           </div>
           <div class="field span-2">
@@ -72,11 +72,6 @@ const ld = {
             <li><Icon name="clock" /><span><strong>{c.hours}</strong>{site.contact.hours}</span></li>
             
           </ul>
-        </div>
-        <div class="price-box" id="partners">
-          <Icon name="briefcase" class="ornament" />
-          <h2 style="color:#fff;font-size:1.6rem;margin-bottom:10px">{c.partnersTitle}</h2>
-          <p style="color:#c9d1d4;margin:0">{c.partnersText}</p>
         </div>
       </aside>
     </div>

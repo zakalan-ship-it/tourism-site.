@@ -66,7 +66,7 @@ const guideLangs = [
     </div>
     <div class="field">
       <label for={`${id}-email`}>{f.email}<span class="req" aria-hidden="true">*</span></label>
-      <input class="input" id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+      <input class="input" id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" required />
     </div>
     <div class="field">
       <label for={`${id}-phone`}>{f.phone}<span class="req" aria-hidden="true">*</span></label>
@@ -137,13 +137,6 @@ const guideLangs = [
     <div class="field span-2">
       <label for={`${id}-message`}>{f.message} <span class="hint">({f.optional})</span></label>
       <textarea class="input" id={`${id}-message`} name="message" rows="4" data-prefill placeholder={f.messagePlaceholder}></textarea>
-    </div>
-    <div class="field span-2">
-      <label class="check"><input type="checkbox" name="agency" data-toggles={`#${id}-agency-wrap`} /> {f.agency}</label>
-    </div>
-    <div class="field span-2" id={`${id}-agency-wrap`} hidden>
-      <label for={`${id}-agencyName`}>{f.agencyName}</label>
-      <input class="input" id={`${id}-agencyName`} name="agencyName" autocomplete="organization" />
     </div>
     <div class="field span-2 consent">
       <label class="check"><input type="checkbox" name="consent" required data-consent /> <span set:html={consentHtml} /></label>

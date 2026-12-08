@@ -10,7 +10,6 @@ export interface AboutContent {
   story: { title: string; paragraphs: string[] };
   values: { title: string; text: string }[];
   services: { title: string; items: string[] };
-  b2b: { title: string; text: string };
 }
 
 export const about: L<AboutContent> = {
@@ -41,7 +40,6 @@ export const about: L<AboutContent> = {
         'Bilingual (English & Chinese) guiding for mixed groups',
       ],
     },
-    b2b: { title: 'For travel agencies', text: 'We also guide for partner agencies that need licensed English- or Chinese-speaking guides in Türkiye. Get in touch for our partner terms.' },
   },
   zh: {
     lead: 'WellXplore 由常驻伊斯坦布尔的两位持证导游 Özlem 和 Mesut 创立。我们都能用中文和英语带团——每一次旅行都由我们亲自带领。',
@@ -70,6 +68,5 @@ export const about: L<AboutContent> = {
         '为中英文混合团队提供双语导游',
       ],
     },
-    b2b: { title: '旅行社合作', text: '我们也为需要土耳其持证中文或英语导游的合作旅行社提供导游服务。欢迎联系我们了解合作条款。' },
   },
 };

@@ -20,6 +20,20 @@ interface I18n {
 const i18n = (): I18n => JSON.parse(document.getElementById('i18n-data')?.textContent ?? '{}');
 const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/**
+ * Tidy an e-mail address the way phone keyboards mangle it: spaces that autocorrect inserts
+ * ("name@ hotmail.com"), invisible characters, full-width ＠ and ． from Chinese keyboards,
+ * the Turkish ı / İ (no mail provider uses them) and a stray dot at the end.
+ */
+export function cleanEmail(value: string) {
+  return value
+    .normalize('NFKC')
+    .replace(/[\s\u200B-\u200D\u2060\uFEFF]+/g, '')
+    .replace(/ı/g, 'i')
+    .replace(/İ/g, 'I')
+    .replace(/\.+$/, '');
+}
 const PHONE = /^\+?[0-9\s().-]{7,20}$/;
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
@@ -54,10 +68,16 @@ function validateField(field: Field, t: Dict): string {
   if (field instanceof HTMLInputElement && field.type === 'checkbox') {
     return field.required && !field.checked ? (field.dataset.consent !== undefined ? t.consent : t.required) : '';
   }
+  if (field instanceof HTMLInputElement && field.type === 'email' && value) {
+    const clean = cleanEmail(value);
+    if (clean !== field.value) field.value = clean;
+    // Browsers turn non-Latin letters in the domain into 'xn--' code (hotmaıl.com → xn--hotmal-t9a.com):
+    // almost always a keyboard slip, so ask the visitor to check rather than lose the reply.
+    if (!EMAIL.test(clean) || /@(.*\.)?xn--/i.test(clean)) return t.email;
+  }
   if (field.required && !value) return t.required;
   if (!value) return '';
   if (field instanceof HTMLInputElement) {
-    if (field.type === 'email' && !EMAIL.test(value)) return t.email;
     if (field.dataset.phone !== undefined && !PHONE.test(value)) return t.phone;
     if (field.type === 'date' && field.dataset.future !== undefined && value < today()) return t.datePast;
     if (field.dataset.after) {
