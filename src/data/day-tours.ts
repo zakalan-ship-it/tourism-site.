@@ -42,7 +42,7 @@ export const dayTourPages: DayTourPage[] = [
       en: 'The Red Tour covers the north (Göreme, Uçhisar, Paşabağ), the Green Tour the south (an underground city and the Ihlara Valley). Or design your own day with a private guide and car.',
       zh: '红线游览北部（格雷梅、乌奇希萨、帕夏巴），绿线游览南部（地下城与伊赫拉拉山谷）。也可以请私人导游包车，自定行程。',
     },
-    image: 'goreme',
+    image: 'cappadocia-balloons-uchisar',
   },
   {
     dest: 'antalya',
