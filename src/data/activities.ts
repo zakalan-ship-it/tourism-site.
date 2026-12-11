@@ -325,7 +325,7 @@ export const activities: Activity[] = [
     hours: 2,
     priceFrom: 100,
     priceUnit: 'group',
-    image: 'cappadocia-balloons',
+    image: 'cappadocia-classic-car-balloons',
     title: { en: 'Cappadocia Classic Car Ride', zh: '卡帕多奇亚老爷车之旅' },
     summary: { en: 'A vintage car with driver to the best photo spots — sunrise with the balloons is the favourite. Up to 4 guests.', zh: '乘坐复古老爷车前往最佳拍照点——日出时与热气球合影最受欢迎。每车最多4人。' },
     description: {

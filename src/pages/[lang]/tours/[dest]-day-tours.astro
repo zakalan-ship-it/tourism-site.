@@ -33,7 +33,7 @@ const list = toursFor(lang)
 const prices = list.filter((x) => x.priceFrom !== null && (x.priceUnit ?? 'person') === 'person').map((x) => (x.offer ? offerPrice(x.priceFrom!, x.offer.discount) : x.priceFrom!));
 const minPrice = prices.length ? Math.min(...prices) : null;
 const types = (['private', 'group', 'day'] as const).filter((ty) => list.some((x) => x.type === ty));
-const acts = activities.filter((a) => a.destination === page.dest).slice(0, 6);
+const acts = activities.filter((a) => a.destination === page.dest).slice(0, 9);
 const others = dayTourPages.filter((p) => p.dest !== page.dest);
 const description = fmt(pick(page.description, lang), { n: list.length, price: minPrice !== null ? formatPrice(minPrice, lang) : '' });
 const ld = {
