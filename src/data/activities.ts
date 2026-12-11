@@ -24,7 +24,7 @@ export const activities: Activity[] = [
     featured: true,
     hours: 3.5,
     priceFrom: 60,
-    image: 'istanbul-hagia-sophia',
+    image: 'hagia-sophia-guided-group',
     title: { en: 'Istanbul Old City Walk: Hagia Sophia & Blue Mosque', zh: '伊斯坦布尔老城徒步：圣索菲亚与蓝色清真寺' },
     summary: {
       en: 'The two great domes of Sultanahmet with a guide who brings 1,500 years to life.',
@@ -46,7 +46,7 @@ export const activities: Activity[] = [
     destination: 'istanbul',
     hours: 4,
     priceFrom: 80,
-    image: 'topkapi',
+    image: 'basilica-cistern-guided',
     title: { en: 'Istanbul Topkapı Palace & Basilica Cistern Tour', zh: '伊斯坦布尔托普卡帕宫与地下水宫游' },
     summary: {
       en: 'The sultans’ palace, the Harem and the underground forest of columns.',
@@ -69,7 +69,7 @@ export const activities: Activity[] = [
     featured: true,
     hours: 2.5,
     priceFrom: 50,
-    image: 'istanbul-skyline',
+    image: 'bosphorus-sunset-maidens-tower',
     offer: { discount: 20, validUntil: '2027-03-31' },
     title: { en: 'Istanbul Bosphorus Sunset Cruise', zh: '伊斯坦布尔博斯普鲁斯日落游船' },
     summary: {
@@ -97,7 +97,7 @@ export const activities: Activity[] = [
       { hours: 3, price: 815 },
       { hours: 4, price: 1045 },
     ],
-    image: 'yacht-bosphorus',
+    image: 'private-yacht-deck-rumeli',
     gallery: ['yacht-lounge', 'yacht-salon', 'yacht-stern', 'yacht-deck'],
     title: { en: 'Istanbul Private Yacht on the Bosphorus', zh: '伊斯坦布尔博斯普鲁斯私人游艇包船' },
     summary: {
@@ -130,7 +130,7 @@ export const activities: Activity[] = [
     destination: 'istanbul',
     hours: 3.5,
     priceFrom: 95,
-    image: 'bosphorus-ferry',
+    image: 'bosphorus-dinner-cruise-show',
     title: { en: 'Istanbul Bosphorus Dinner Cruise with Show', zh: '伊斯坦布尔博斯普鲁斯晚餐游船及表演' },
     summary: {
       en: 'A three-course dinner, live music and folk dance on the illuminated Bosphorus.',
@@ -150,7 +150,7 @@ export const activities: Activity[] = [
     featured: true,
     hours: 4,
     priceFrom: 100,
-    image: 'breakfast',
+    image: 'karakoy-food-tour',
     title: { en: 'Istanbul Food Tour: Two Continents', zh: '伊斯坦布尔两大洲美食之旅' },
     summary: {
       en: 'Taste 12+ specialities from Karaköy to Kadıköy, with a ferry in between.',
