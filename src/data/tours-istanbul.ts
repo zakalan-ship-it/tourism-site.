@@ -851,7 +851,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: year,
-    image: 'balat',
+    image: 'fener-red-school',
     gallery: ['istanbul-tram', 'istanbul-galata'],
     title: { en: 'Balat & Fener Walking Tour — Colourful Houses, Churches & Old Istanbul', zh: '巴拉特与费内尔徒步游 · 彩色房屋、教堂与老伊斯坦布尔' },
     summary: {
@@ -892,7 +892,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: { ...year, weekdays: [1, 3, 4, 5, 6, 7] },
-    image: 'theodosian-walls',
+    image: 'chora-mosaics',
     gallery: ['balat', 'istanbul-skyline'],
     title: { en: 'Byzantine Istanbul Private Tour — Constantinople from Hagia Sophia to the City Walls', zh: '拜占庭伊斯坦布尔私人游 · 从圣索菲亚到君士坦丁堡城墙' },
     summary: {
@@ -933,7 +933,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: { ...year, weekdays: [1, 2, 3, 4, 6, 7] },
-    image: 'istanbul-blue-mosque',
+    image: 'istanbul-tiled-mosque-interior',
     gallery: ['istanbul-mosque-dusk', 'spice-bazaar'],
     title: { en: 'Great Mosques of Istanbul Private Tour — Süleymaniye, Blue Mosque & Rüstem Paşa', zh: '伊斯坦布尔大清真寺私人游 · 苏莱曼尼耶、蓝色清真寺与吕斯泰姆帕夏' },
     summary: {
