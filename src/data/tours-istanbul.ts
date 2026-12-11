@@ -265,7 +265,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: { ...year, weekdays: [1, 2, 3, 4, 5, 6] },
-    image: 'balat',
+    image: 'bulgarian-iron-church',
     gallery: ['istanbul-hagia-sophia', 'istanbul-tram'],
     title: { en: 'Christian Istanbul — Private Tour of Churches, Fener & the Chora Mosaics', zh: '基督教伊斯坦布尔 · 教堂、费内尔与卡里耶马赛克私人游' },
     summary: {
