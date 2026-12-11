@@ -97,7 +97,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: year,
-    image: 'istanbul-blue-mosque',
+    image: 'istanbul-hagia-sophia-sunset',
     gallery: ['istanbul-hagia-sophia', 'grand-bazaar'],
     title: { en: 'Private Istanbul Layover Tour with Airport Transfers', zh: '伊斯坦布尔转机私人游 · 含机场接送' },
     summary: {
