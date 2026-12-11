@@ -770,7 +770,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: year,
-    image: 'istanbul-hagia-sophia',
+    image: 'hagia-sophia-deesis',
     gallery: ['istanbul-blue-mosque', 'ozlem-group-hippodrome'],
     title: { en: 'Istanbul Half-Day Old City Private Tour — Hagia Sophia, Blue Mosque & Basilica Cistern', zh: '伊斯坦布尔老城半日私人游 · 圣索菲亚、蓝色清真寺与地下水宫' },
     summary: {
