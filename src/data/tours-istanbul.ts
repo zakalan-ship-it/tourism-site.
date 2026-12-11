@@ -1096,7 +1096,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: { ...year, weekdays: [2, 3, 4, 5, 6, 7] },
-    image: 'bosphorus-ferry',
+    image: 'rahmi-koc-museum',
     gallery: ['istanbul-tram', 'food-dondurma'],
     title: { en: 'Istanbul Family Tour with Kids — Private Guide, Car & Fun Stops', zh: '伊斯坦布尔亲子游 · 私人导游+专车，孩子也爱玩' },
     summary: {
