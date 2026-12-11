@@ -1293,7 +1293,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: year,
-    image: 'arnavutkoy',
+    image: 'agva-goksu-river',
     gallery: ['bosphorus', 'bosphorus-ferry'],
     title: { en: 'Private Şile & Ağva Day Trip from Istanbul — Black Sea Coast & River Boat', zh: '从伊斯坦布尔出发 · 希莱与阿瓦私人一日游 · 黑海海岸与河上游船' },
     summary: {
