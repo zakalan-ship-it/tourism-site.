@@ -1176,7 +1176,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: year,
-    image: 'istanbul-skyline',
+    image: 'kadikoy-ferry-pier',
     gallery: ['istanbul-blue-mosque', 'bosphorus'],
     title: { en: 'Sabiha Gökçen (SAW) Layover Tour — Private Istanbul Tour with Airport Transfers', zh: '萨比哈·格克琴机场（SAW）转机游 · 伊斯坦布尔私人游含机场接送' },
     summary: {
@@ -1252,7 +1252,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: year,
-    image: 'uludag',
+    image: 'kartepe-ski-resort',
     gallery: ['bursa', 'bosphorus'],
     title: { en: 'Private Sapanca & Kartepe Day Trip from Istanbul — Lake, Waterfalls & Cable Car', zh: '从伊斯坦布尔出发 · 萨潘贾与卡尔泰佩私人一日游 · 湖泊、瀑布与缆车' },
     summary: {
