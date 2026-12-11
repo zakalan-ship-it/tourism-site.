@@ -974,7 +974,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: { ...year, weekdays: [1, 3, 4, 5, 6, 7] },
-    image: 'istanbul-mosque-dusk',
+    image: 'eyup-sultan-mosque',
     gallery: ['topkapi', 'istanbul-skyline'],
     title: { en: 'Islamic Istanbul Private Tour — Eyüp Sultan, Sacred Relics & Pierre Loti Hill', zh: '伊斯兰伊斯坦布尔私人游 · 埃于普苏丹清真寺、圣物与皮埃尔·洛蒂山' },
     summary: {
@@ -1015,7 +1015,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: { ...year, weekdays: [3, 4, 5, 6, 7] },
-    image: 'dolmabahce',
+    image: 'dolmabahce-chandelier',
     gallery: ['topkapi', 'bosphorus'],
     title: { en: 'Ottoman Palaces Private Tour — Topkapı & Dolmabahçe in One Day with Car', zh: '奥斯曼宫殿私人游 · 一天游托普卡帕宫与多尔玛巴赫切宫（含专车）' },
     summary: {
@@ -1055,7 +1055,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: { ...year, weekdays: [2, 3, 4, 5, 6, 7] },
-    image: 'arnavutkoy',
+    image: 'rumeli-fortress',
     gallery: ['bosphorus', 'ortakoy'],
     title: { en: 'Bosphorus Villages & Black Sea Private Tour — Rumeli Fortress, Yoros Castle & Fish Lunch', zh: '博斯普鲁斯村庄与黑海私人一日游 · 鲁梅利堡垒、约罗斯城堡与海鲜午餐' },
     summary: {
