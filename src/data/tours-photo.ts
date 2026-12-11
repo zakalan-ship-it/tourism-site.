@@ -138,7 +138,7 @@ export const photoTours: Tour[] = [
     maxGroup: 4,
     destinations: ['istanbul'],
     departures: year,
-    image: 'istanbul-mosque-dusk',
+    image: 'rooftop-photo-shoot-red-dress',
     gallery: ['istanbul-blue-mosque', 'istanbul-skyline'],
     ledBy: photographer,
     title: {
