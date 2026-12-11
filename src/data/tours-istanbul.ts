@@ -562,7 +562,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: year,
-    image: 'turkish-night',
+    image: 'whirling-dervishes-konya',
     gallery: ['istanbul-mosque-dusk', 'spice-piles'],
     ledBy: localPartner,
     title: { en: 'Private Konya Day Trip from Istanbul by Plane — Mevlana Museum & Whirling Dervishes', zh: '从伊斯坦布尔乘飞机 · 科尼亚私人一日游 · 梅夫拉纳博物馆与旋转舞' },
@@ -892,7 +892,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: { ...year, weekdays: [1, 3, 4, 5, 6, 7] },
-    image: 'istanbul-hagia-sophia',
+    image: 'theodosian-walls',
     gallery: ['balat', 'istanbul-skyline'],
     title: { en: 'Byzantine Istanbul Private Tour — Constantinople from Hagia Sophia to the City Walls', zh: '拜占庭伊斯坦布尔私人游 · 从圣索菲亚到君士坦丁堡城墙' },
     summary: {
