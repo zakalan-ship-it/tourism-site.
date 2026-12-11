@@ -476,7 +476,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul', 'gallipoli'],
     departures: year,
-    image: 'gallipoli',
+    image: 'canakkale-martyrs-memorial-aerial',
     gallery: ['troy', 'bosphorus'],
     title: { en: 'Private Gallipoli Day Trip from Istanbul — ANZAC Cove & Battlefields', zh: '从伊斯坦布尔出发 · 加里波利私人一日游 · 澳新军团湾与战场' },
     summary: {
