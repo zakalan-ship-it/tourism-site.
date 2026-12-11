@@ -141,7 +141,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: year,
-    image: 'istanbul-mosque-dusk',
+    image: 'basilica-cistern',
     gallery: ['istanbul-hagia-sophia', 'spice-bazaar'],
     title: { en: 'Private Istanbul Shore Excursion from Galataport — On-Time Return Guaranteed', zh: '伊斯坦布尔邮轮岸上游 · 加拉塔港出发 · 保证准时返船' },
     summary: {
