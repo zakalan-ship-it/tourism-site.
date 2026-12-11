@@ -341,7 +341,7 @@ export const pamukkaleTours: Tour[] = [
     minTravellers: 2,
     destinations: ['istanbul', 'pamukkale'],
     departures: year,
-    image: 'pamukkale',
+    image: 'pamukkale-travertine-pools',
     gallery: ['hierapolis'],
     ledBy: pamLed,
     title: { en: 'Pamukkale Day Trip from Istanbul by Plane', zh: '从伊斯坦布尔乘飞机棉花堡一日游' },
