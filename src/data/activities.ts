@@ -173,7 +173,7 @@ export const activities: Activity[] = [
     featured: true,
     hours: 3,
     priceFrom: 150,
-    image: 'cap-balloon-basket',
+    image: 'goreme-balloons-village',
     title: { en: 'Cappadocia Sunrise Balloon Flight', zh: '卡帕多奇亚日出热气球' },
     summary: {
       en: 'About an hour in the air over fairy chimneys as the sun rises.',
@@ -197,7 +197,7 @@ export const activities: Activity[] = [
     hours: 2,
     priceFrom: 120,
     priceUnit: 'group',
-    image: 'cappadocia',
+    image: 'cappadocia-jeep-safari-4x4',
     title: { en: 'Cappadocia Private Jeep Safari', zh: '卡帕多奇亚私人吉普车越野' },
     summary: { en: 'An open 4×4 with driver through the valleys to the best viewpoints — up to 4 guests per jeep.', zh: '敞篷四驱车配司机，穿越山谷前往最佳观景点——每车最多4人。' },
     description: {
@@ -213,7 +213,7 @@ export const activities: Activity[] = [
     destination: 'cappadocia',
     hours: 3,
     priceFrom: 70,
-    image: 'turkish-night',
+    image: 'cappadocia-cave-turkish-night',
     title: { en: 'Cappadocia Turkish Night Show in a Cave Restaurant', zh: '卡帕多奇亚洞穴餐厅土耳其之夜表演' },
     summary: { en: 'Dinner with folk dances, music and a whirling dervish performance in a cave venue.', zh: '在洞穴餐厅享用晚餐，欣赏民族舞蹈、音乐和旋转舞表演。' },
     description: {
@@ -229,7 +229,7 @@ export const activities: Activity[] = [
     destination: 'cappadocia',
     hours: 2,
     priceFrom: 35,
-    image: 'cap-rose-valley',
+    image: 'cappadocia-atv-group',
     title: { en: 'Cappadocia ATV Sunset Ride', zh: '卡帕多奇亚日落全地形车' },
     summary: {
       en: 'Ride quad bikes through the valleys to a sunset viewpoint.',
@@ -248,7 +248,7 @@ export const activities: Activity[] = [
     destination: 'cappadocia',
     hours: 2,
     priceFrom: 40,
-    image: 'cap-horse-riding',
+    image: 'cappadocia-horse-riding-valley',
     title: { en: 'Cappadocia Horse Riding at Sunset', zh: '卡帕多奇亚日落骑马' },
     summary: { en: 'Two hours on horseback through Sword, Rose and Red valleys, timed for sunset.', zh: '骑马两小时穿越剑谷、玫瑰谷和红谷，正好赶上日落。' },
     description: {
@@ -265,7 +265,7 @@ export const activities: Activity[] = [
     destination: 'cappadocia',
     hours: 9,
     priceFrom: 95,
-    image: 'erciyes-ski',
+    image: 'erciyes-ski-slopes',
     title: { en: 'Erciyes Ski Day Trip from Cappadocia', zh: '卡帕多奇亚出发·埃尔吉耶斯滑雪一日游' },
     summary: {
       en: 'A winter day on the slopes of Mount Erciyes (3,917 m), about 1 hour 15 minutes from Göreme — for beginners and experienced skiers.',
