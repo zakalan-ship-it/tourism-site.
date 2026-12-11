@@ -435,7 +435,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: year,
-    image: 'istanbul-hagia-sophia',
+    image: 'iznik-hagia-sophia',
     gallery: ['bursa', 'bosphorus'],
     title: { en: 'Private İznik (Nicaea) Day Trip from Istanbul — Council of Nicaea & Iznik Tiles', zh: '从伊斯坦布尔出发 · 伊兹尼克（尼西亚）私人一日游 · 尼西亚公会议与伊兹尼克瓷砖' },
     summary: {
