@@ -810,7 +810,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: { ...year, weekdays: [1, 3, 4, 5, 6, 7] },
-    image: 'topkapi',
+    image: 'topkapi-gate-salutation',
     gallery: ['istanbul-hagia-sophia', 'istanbul-skyline'],
     title: { en: 'Topkapı Palace & Harem Private Tour — Half Day with a Licensed Guide', zh: '托普卡帕宫与后宫半日私人游 · 持证导游' },
     summary: {
