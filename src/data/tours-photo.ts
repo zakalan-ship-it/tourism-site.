@@ -36,7 +36,7 @@ export const photoTours: Tour[] = [
     maxGroup: 4,
     destinations: ['cappadocia'],
     departures: year,
-    image: 'cappadocia-balloons',
+    image: 'cappadocia-rooftop-red-dress',
     gallery: ['cap-balloon-basket', 'cap-rose-valley'],
     ledBy: photographer,
     title: {
@@ -87,7 +87,7 @@ export const photoTours: Tour[] = [
     maxGroup: 4,
     destinations: ['cappadocia'],
     departures: year,
-    image: 'cap-rose-valley',
+    image: 'cappadocia-photographer-couple',
     gallery: ['goreme', 'cappadocia'],
     ledBy: photographer,
     title: {

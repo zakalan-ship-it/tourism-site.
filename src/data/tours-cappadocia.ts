@@ -43,7 +43,7 @@ export const cappadociaTours: Tour[] = [
     maxGroup: 6,
     destinations: ['cappadocia'],
     departures: year,
-    image: 'goreme',
+    image: 'pasabag-fairy-chimneys',
     gallery: ['cappadocia', 'cappadocia-balloons'],
     ledBy: partner,
     title: {
