@@ -310,7 +310,7 @@ export const istanbulTours: Tour[] = [
     destinations: ['istanbul'],
     // Most museums close on Mondays.
     departures: { ...year, weekdays: [2, 3, 4, 5, 6, 7] },
-    image: 'istanbul-galata',
+    image: 'pera-museum',
     gallery: ['istanbul-tram', 'arnavutkoy'],
     title: { en: 'Istanbul Modern Art Tour — Galleries, Museums & Creative Districts', zh: '伊斯坦布尔当代艺术游 · 画廊、美术馆与创意街区' },
     summary: {
