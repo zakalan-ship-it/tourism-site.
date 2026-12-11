@@ -351,7 +351,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: year,
-    image: 'bosphorus-ferry',
+    image: 'buyukada-aya-yorgi',
     gallery: ['arnavutkoy', 'bosphorus'],
     title: { en: 'Private Princes’ Islands Day Trip from Istanbul — Büyükada by Ferry', zh: '从伊斯坦布尔出发 · 王子群岛私人一日游（乘渡轮游布于克岛）' },
     summary: {
