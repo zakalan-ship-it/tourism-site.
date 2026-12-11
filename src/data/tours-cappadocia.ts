@@ -88,7 +88,7 @@ export const cappadociaTours: Tour[] = [
     maxGroup: 6,
     destinations: ['cappadocia'],
     departures: year,
-    image: 'cappadocia',
+    image: 'selime-monastery',
     gallery: ['cap-hiking', 'goreme'],
     ledBy: partner,
     title: {
@@ -133,7 +133,7 @@ export const cappadociaTours: Tour[] = [
     maxGroup: 6,
     destinations: ['cappadocia'],
     departures: year,
-    image: 'cap-rose-valley',
+    image: 'soganli-village',
     gallery: ['cappadocia', 'goreme'],
     ledBy: partner,
     title: {
@@ -178,7 +178,7 @@ export const cappadociaTours: Tour[] = [
     maxGroup: 6,
     destinations: ['cappadocia'],
     departures: year,
-    image: 'cap-hiking',
+    image: 'cappadocia-valley-hikers',
     gallery: ['cap-rose-valley', 'cappadocia-balloons'],
     ledBy: partner,
     title: {
