@@ -224,7 +224,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: year,
-    image: 'istanbul-mosque-dusk',
+    image: 'galata-tower-evening',
     gallery: ['istanbul-galata', 'istanbul-tram'],
     title: { en: 'Istanbul by Night — Private Tour of the Old City, Galata & İstiklal', zh: '伊斯坦布尔夜游 · 老城、加拉塔与独立大街私人游' },
     summary: {
