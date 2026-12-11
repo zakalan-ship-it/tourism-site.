@@ -183,7 +183,7 @@ export const istanbulTours: Tour[] = [
     destinations: ['istanbul'],
     // National palaces close on Mondays.
     departures: { ...year, weekdays: [2, 3, 4, 5, 6, 7] },
-    image: 'bosphorus',
+    image: 'beylerbeyi-palace',
     gallery: ['bosphorus-ferry', 'arnavutkoy'],
     title: { en: 'Istanbul Asian Side Private Tour — Beylerbeyi Palace, Çamlıca Hill & Kadıköy', zh: '伊斯坦布尔亚洲区私人一日游 · 贝勒贝伊宫、恰姆勒贾山与卡德柯伊' },
     summary: {
