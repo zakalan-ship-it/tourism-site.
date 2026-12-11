@@ -213,7 +213,7 @@ export const tours: Tour[] = [
     minTravellers: 3,
     destinations: ['istanbul'],
     departures: { from: '2027-01-15', to: '2027-12-31' },
-    image: 'food-midye',
+    image: 'istanbul-street-food-night',
     gallery: ['baklava', 'food-lahmacun', 'food-dondurma'],
     title: { en: 'Istanbul Street Food Experience — Taste Istanbul Like a Local!', zh: '伊斯坦布尔街头美食之旅 · 像本地人一样品尝伊斯坦布尔' },
     summary: {
