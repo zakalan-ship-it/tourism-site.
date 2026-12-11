@@ -223,7 +223,7 @@ export const cappadociaTours: Tour[] = [
     maxGroup: 6,
     destinations: ['cappadocia'],
     departures: year,
-    image: 'cappadocia',
+    image: 'salt-lake-tuz-golu',
     gallery: ['goreme', 'cap-rose-valley'],
     ledBy: partner,
     title: {
@@ -901,7 +901,7 @@ export const cappadociaTours: Tour[] = [
     maxGroup: 15,
     destinations: ['cappadocia'],
     departures: year,
-    image: 'cap-balloon-basket',
+    image: 'cappadocia-sunrise-balloons',
     gallery: ['cappadocia-balloons', 'goreme'],
     ledBy: partner,
     title: {
@@ -1000,7 +1000,7 @@ export const cappadociaTours: Tour[] = [
     maxGroup: 6,
     destinations: ['cappadocia'],
     departures: year,
-    image: 'turkish-night',
+    image: 'sema-ceremony-konya',
     gallery: ['cappadocia', 'goreme'],
     ledBy: partner,
     title: {
