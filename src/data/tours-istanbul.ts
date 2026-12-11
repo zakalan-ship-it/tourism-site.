@@ -394,7 +394,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul'],
     departures: year,
-    image: 'istanbul-mosque-dusk',
+    image: 'selimiye-interior',
     gallery: ['istanbul-blue-mosque', 'spice-piles'],
     title: { en: 'Private Edirne Day Trip from Istanbul — Selimiye Mosque & the Old Ottoman Capital', zh: '从伊斯坦布尔出发 · 埃迪尔内私人一日游 · 塞利米耶清真寺与奥斯曼旧都' },
     summary: {
