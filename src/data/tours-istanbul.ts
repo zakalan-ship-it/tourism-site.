@@ -519,7 +519,7 @@ export const istanbulTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul', 'ephesus'],
     departures: year,
-    image: 'ephesus',
+    image: 'ephesus-celsus-library',
     gallery: ['izmir', 'pamukkale'],
     ledBy: localPartner,
     title: { en: 'Private Ephesus Day Trip from Istanbul by Plane — Flights Included', zh: '从伊斯坦布尔乘飞机 · 以弗所私人一日游（含机票）' },
