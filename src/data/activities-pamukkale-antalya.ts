@@ -16,7 +16,7 @@ export const pamukkaleAntalyaActivities: Activity[] = [
     featured: true,
     hours: 3,
     priceFrom: 190,
-    image: 'pamukkale',
+    image: 'pamukkale-balloons-terraces',
     title: { en: 'Pamukkale Hot Air Balloon Flight at Sunrise', zh: '棉花堡日出热气球飞行' },
     summary: { en: 'About one hour over the white terraces and Hierapolis as the sun rises.', zh: '日出时在白色梯田与希拉波利斯上空飞行约1小时。' },
     description: {
