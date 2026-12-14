@@ -946,7 +946,7 @@ export const cappadociaTours: Tour[] = [
     maxGroup: 15,
     destinations: ['cappadocia'],
     departures: year,
-    image: 'goreme',
+    image: 'goreme-dark-church-frescoes',
     gallery: ['cappadocia', 'cap-rose-valley'],
     ledBy: partner,
     title: {
