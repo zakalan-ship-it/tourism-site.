@@ -374,7 +374,7 @@ export const cappadociaTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul', 'cappadocia'],
     departures: year,
-    image: 'cap-balloon-basket',
+    image: 'cappadocia-balloon-couple',
     gallery: ['goreme', 'cap-rose-valley'],
     ledBy: partner,
     title: {
@@ -428,7 +428,7 @@ export const cappadociaTours: Tour[] = [
     maxGroup: 15,
     destinations: ['istanbul', 'cappadocia'],
     departures: year,
-    image: 'goreme',
+    image: 'cappadocia-group-balloons-walk',
     gallery: ['cappadocia-balloons', 'cap-rose-valley'],
     ledBy: partner,
     title: {
