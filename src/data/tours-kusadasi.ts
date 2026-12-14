@@ -42,7 +42,7 @@ export const kusadasiTours: Tour[] = [
     maxGroup: 6,
     destinations: ['ephesus'],
     departures: year,
-    image: 'ephesus',
+    image: 'selcuk-st-john-basilica-castle',
     gallery: ['ephesus-virgin-mary-house', 'selcuk-st-john-basilica'],
     ledBy,
     title: {
@@ -87,7 +87,7 @@ export const kusadasiTours: Tour[] = [
     maxGroup: 6,
     destinations: ['ephesus'],
     departures: year,
-    image: 'ephesus',
+    image: 'ephesus-curetes-street',
     gallery: ['selcuk-st-john-basilica', 'izmir'],
     ledBy,
     title: {
@@ -131,7 +131,7 @@ export const kusadasiTours: Tour[] = [
     maxGroup: 6,
     destinations: ['ephesus'],
     departures: year,
-    image: 'selcuk-st-john-basilica',
+    image: 'house-of-virgin-mary',
     gallery: ['ephesus-virgin-mary-house', 'ephesus'],
     ledBy,
     title: {
@@ -177,7 +177,7 @@ export const kusadasiTours: Tour[] = [
     maxGroup: 6,
     destinations: ['ephesus'],
     departures: year,
-    image: 'sirince',
+    image: 'sirince-wine-tasting',
     gallery: ['ephesus', 'ephesus-virgin-mary-house'],
     ledBy,
     title: {
@@ -223,7 +223,7 @@ export const kusadasiTours: Tour[] = [
     maxGroup: 6,
     destinations: ['ephesus'],
     departures: year,
-    image: 'ephesus',
+    image: 'kusadasi-port-van',
     gallery: ['ephesus-virgin-mary-house', 'selcuk-st-john-basilica'],
     ledBy,
     title: {
@@ -267,7 +267,7 @@ export const kusadasiTours: Tour[] = [
     maxGroup: 15,
     destinations: ['ephesus'],
     departures: year,
-    image: 'ephesus',
+    image: 'ephesus-celsus-library-visitors',
     gallery: ['ephesus-virgin-mary-house'],
     ledBy,
     title: {
