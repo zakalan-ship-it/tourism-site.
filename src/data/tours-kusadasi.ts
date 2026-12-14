@@ -311,7 +311,7 @@ export const kusadasiTours: Tour[] = [
     maxGroup: 6,
     destinations: ['ephesus', 'pamukkale'],
     departures: year,
-    image: 'pamukkale',
+    image: 'pamukkale-terraces-visitors',
     gallery: ['ephesus'],
     ledBy,
     title: {
@@ -356,7 +356,7 @@ export const kusadasiTours: Tour[] = [
     maxGroup: 6,
     destinations: ['ephesus'],
     departures: year,
-    image: 'didyma',
+    image: 'didyma-temple-apollo',
     gallery: ['priene', 'ephesus'],
     ledBy,
     title: {
@@ -402,7 +402,7 @@ export const kusadasiTours: Tour[] = [
     maxGroup: 6,
     destinations: ['ephesus', 'izmir'],
     departures: year,
-    image: 'izmir',
+    image: 'pergamon-theatre',
     gallery: ['troy-ruins', 'ephesus'],
     ledBy,
     title: {
@@ -448,7 +448,7 @@ export const kusadasiTours: Tour[] = [
     maxGroup: 6,
     destinations: ['izmir', 'ephesus'],
     departures: year,
-    image: 'ephesus',
+    image: 'ephesus-celsus-library-night',
     gallery: ['ephesus-virgin-mary-house', 'izmir'],
     ledBy,
     title: {
