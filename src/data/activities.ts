@@ -288,7 +288,7 @@ export const activities: Activity[] = [
     destination: 'cappadocia',
     hours: 3.5,
     priceFrom: 35,
-    image: 'cap-hiking',
+    image: 'cappadocia-guided-hike-group',
     title: { en: 'Cappadocia Valley Hiking Tour', zh: '卡帕多奇亚山谷徒步' },
     summary: {
       en: 'A guided walk of about 7 km through Rose, Red and Love valleys — fairy chimneys, cave churches and wide views.',
@@ -308,7 +308,7 @@ export const activities: Activity[] = [
     destination: 'cappadocia',
     hours: 1.5,
     priceFrom: 55,
-    image: 'goreme',
+    image: 'cappadocia-camel-safari-uchisar',
     title: { en: 'Cappadocia Camel Safari', zh: '卡帕多奇亚骆驼之旅' },
     summary: { en: 'A gentle camel ride past Pigeon Valley and Uçhisar Castle — great for families.', zh: '骑骆驼悠闲漫步鸽子谷和乌奇希萨城堡——非常适合家庭。' },
     description: {
