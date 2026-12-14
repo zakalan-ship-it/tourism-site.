@@ -84,7 +84,7 @@ export const dayTourPages: DayTourPage[] = [
       en: 'Walk the white terraces barefoot, explore Hierapolis and swim in the Antique Pool. Join from Pamukkale itself, fly in from Istanbul, or come by car from Antalya or Kuşadası.',
       zh: '赤脚走上白色梯田，探访希拉波利斯，在古代温泉池游泳。可在棉花堡当地参加，也可从伊斯坦布尔飞来，或从安塔利亚、库沙达瑟乘车前往。',
     },
-    image: 'pamukkale',
+    image: 'pamukkale-pools-visitors',
   },
 ];
 

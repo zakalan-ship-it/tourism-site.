@@ -692,7 +692,7 @@ export const cappadociaTours: Tour[] = [
     maxGroup: 6,
     destinations: ['istanbul', 'cappadocia', 'ephesus', 'pamukkale'],
     departures: year,
-    image: 'pamukkale-pools-visitors',
+    image: 'pamukkale-travertine-pools-valley',
     gallery: ['cappadocia-balloons', 'ephesus'],
     ledBy: partner,
     title: {
