@@ -605,7 +605,7 @@ export const tours: Tour[] = [
     maxGroup: 12,
     destinations: ['istanbul', 'cappadocia', 'pamukkale', 'ephesus', 'izmir', 'troy', 'gallipoli', 'bursa'],
     departures: { from: '2027-03-01', to: '2027-11-30', weekdays: [1, 6] },
-    image: 'pamukkale',
+    image: 'cappadocia-balloons-love-valley',
     gallery: ['ephesus', 'cappadocia-balloons', 'troy', 'bursa'],
     offer: { discount: 12, validUntil: '2027-01-31', label: { en: 'Early booking', zh: '早鸟优惠' } },
     title: { en: 'Grand Türkiye', zh: '土耳其全景大环游' },
@@ -700,7 +700,7 @@ export const tours: Tour[] = [
     maxGroup: 10,
     destinations: ['izmir', 'ephesus', 'pamukkale', 'troy', 'gallipoli'],
     departures: { from: '2027-03-15', to: '2027-11-15', weekdays: [7] },
-    image: 'ephesus',
+    image: 'ephesus-celsus-library-mazeus-gate',
     gallery: ['izmir', 'troy-ruins', 'gallipoli'],
     title: { en: 'Aegean History Trail', zh: '爱琴海历史之路' },
     summary: {
