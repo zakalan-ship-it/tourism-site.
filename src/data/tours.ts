@@ -927,7 +927,7 @@ export const tours: Tour[] = [
     maxGroup: 10,
     destinations: ['bursa'],
     departures: { from: '2026-11-15', to: '2027-12-20', weekdays: [3, 6] },
-    image: 'bursa',
+    image: 'cumalikizik-village-street',
     gallery: ['uludag'],
     title: { en: 'Bursa Day Trip: The First Ottoman Capital', zh: '布尔萨一日游：奥斯曼第一座首都' },
     summary: {
