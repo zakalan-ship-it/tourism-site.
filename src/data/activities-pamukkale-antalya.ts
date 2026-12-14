@@ -16,7 +16,7 @@ export const pamukkaleAntalyaActivities: Activity[] = [
     featured: true,
     hours: 3,
     priceFrom: 190,
-    image: 'pamukkale-balloons-terraces',
+    image: 'pamukkale-balloon-basket-sunrise',
     title: { en: 'Pamukkale Hot Air Balloon Flight at Sunrise', zh: '棉花堡日出热气球飞行' },
     summary: { en: 'About one hour over the white terraces and Hierapolis as the sun rises.', zh: '日出时在白色梯田与希拉波利斯上空飞行约1小时。' },
     description: {
@@ -36,7 +36,7 @@ export const pamukkaleAntalyaActivities: Activity[] = [
     destination: 'pamukkale',
     hours: 2,
     priceFrom: 120,
-    image: 'pamukkale',
+    image: 'pamukkale-tandem-paragliding',
     title: { en: 'Pamukkale Tandem Paragliding over the Travertines', zh: '棉花堡双人滑翔伞飞越钙华梯田' },
     summary: { en: 'Take off from the hill above Hierapolis and glide over the white terraces with a licensed pilot.', zh: '从希拉波利斯上方的山坡起飞，与持证飞行员一起滑翔飞越白色梯田。' },
     description: {
