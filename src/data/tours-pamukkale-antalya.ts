@@ -807,7 +807,7 @@ export const antalyaTours: Tour[] = [
     maxGroup: 6,
     destinations: ['antalya'],
     departures: year,
-    image: 'antalya',
+    image: 'sagalassos-antonine-fountain',
     ledBy: antLed,
     title: { en: 'Sagalassos Ancient City Tour from Antalya', zh: '从安塔利亚出发萨加拉索斯古城游' },
     summary: {
@@ -847,7 +847,7 @@ export const antalyaTours: Tour[] = [
     maxGroup: 6,
     destinations: ['antalya'],
     departures: year,
-    image: 'antalya',
+    image: 'termessos-theatre',
     ledBy: antLed,
     title: { en: 'Termessos Private Tour: the Eagle’s Nest City', zh: '特尔梅索斯私人游：鹰巢之城' },
     summary: {
@@ -928,7 +928,7 @@ export const antalyaTours: Tour[] = [
     maxGroup: 6,
     destinations: ['antalya'],
     departures: year,
-    image: 'kas-beach',
+    image: 'saklikent-gorge-hikers',
     ledBy: antLed,
     title: { en: 'Saklıkent Gorge, Tlos & Xanthos Private Tour', zh: '萨克勒肯特峡谷、特洛斯与桑索斯私人游' },
     summary: {
@@ -970,7 +970,7 @@ export const antalyaTours: Tour[] = [
     maxGroup: 6,
     destinations: ['antalya'],
     departures: year,
-    image: 'aspendos',
+    image: 'side-temple-apollo-sunset',
     ledBy: antLed,
     title: { en: 'Side Old Town & Manavgat Waterfall Private Tour', zh: '锡德老城与马纳夫加特瀑布私人游' },
     summary: {
