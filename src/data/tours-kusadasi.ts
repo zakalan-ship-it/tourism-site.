@@ -311,7 +311,7 @@ export const kusadasiTours: Tour[] = [
     maxGroup: 6,
     destinations: ['ephesus', 'pamukkale'],
     departures: year,
-    image: 'pamukkale-terraces-visitors',
+    image: 'pamukkale-cleopatra-pool',
     gallery: ['ephesus'],
     ledBy,
     title: {
