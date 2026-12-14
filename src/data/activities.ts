@@ -482,7 +482,7 @@ export const activities: Activity[] = [
     destination: 'istanbul',
     hours: 2,
     priceFrom: 65,
-    image: 'hammam',
+    image: 'hammam-dome-marble',
     title: { en: 'Traditional Turkish Hammam in Istanbul', zh: '伊斯坦布尔传统土耳其浴' },
     summary: {
       en: 'Steam, scrub and foam massage in a centuries-old bathhouse.',
