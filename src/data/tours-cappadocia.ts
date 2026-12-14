@@ -1045,7 +1045,7 @@ export const cappadociaTours: Tour[] = [
     maxGroup: 6,
     destinations: ['cappadocia'],
     departures: { ...year, weekdays: [1, 2, 3, 4, 5, 6] },
-    image: 'troy-ruins',
+    image: 'hattusa-lion-gate',
     gallery: ['cappadocia', 'istanbul-mosque-dusk'],
     ledBy: partner,
     title: {
@@ -1100,7 +1100,7 @@ export const cappadociaTours: Tour[] = [
     maxGroup: 6,
     destinations: ['cappadocia'],
     departures: year,
-    image: 'troy-ruins',
+    image: 'gobeklitepe-enclosures',
     gallery: ['cappadocia', 'spice-piles'],
     ledBy: partner,
     title: {
@@ -1155,7 +1155,7 @@ export const cappadociaTours: Tour[] = [
     maxGroup: 6,
     destinations: ['cappadocia'],
     departures: { from: '2027-04-15', to: '2027-10-31' },
-    image: 'troy-ruins',
+    image: 'mount-nemrut-heads-sunset',
     gallery: ['cappadocia-balloons', 'spice-piles'],
     ledBy: partner,
     title: {
