@@ -772,7 +772,7 @@ export const tours: Tour[] = [
     maxGroup: 10,
     destinations: ['cappadocia'],
     departures: { from: '2026-11-15', to: '2027-12-20' },
-    image: 'goreme',
+    image: 'cappadocia-balloons-fairy-chimneys-dawn',
     gallery: ['cappadocia-balloons', 'cappadocia'],
     offer: { discount: 15, validUntil: '2027-03-15', label: { en: 'Winter special', zh: '冬季特惠' } },
     title: { en: 'Cappadocia Escape', zh: '卡帕多奇亚小憩' },
