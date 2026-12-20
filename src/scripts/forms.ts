@@ -7,6 +7,7 @@
  *   presented as a confirmed booking or payment.
  */
 import { landingInfo, track } from './analytics';
+import { fullPhone, initPhoneFields } from './phone';
 
 type Dict = Record<string, string>;
 interface I18n {
@@ -79,7 +80,7 @@ function validateField(field: Field, t: Dict): string {
   if (field.required && !value) return t.required;
   if (!value) return '';
   if (field instanceof HTMLInputElement) {
-    if (field.dataset.phone !== undefined && !PHONE.test(value)) return t.phone;
+    if (field.dataset.phone !== undefined && !PHONE.test(fullPhone(field))) return t.phone;
     if (field.type === 'date' && field.dataset.future !== undefined && value < today()) return t.datePast;
     if (field.dataset.after) {
       const other = document.querySelector<HTMLInputElement>(field.dataset.after);
@@ -137,7 +138,8 @@ function summarise(form: HTMLFormElement) {
       lines.push(field.value && field.value !== 'on' ? `${fieldLabel(form, field)}: ${field.value}` : `✓ ${fieldLabel(form, field)}`);
       return;
     }
-    const value = field instanceof HTMLSelectElement ? field.selectedOptions[0]?.textContent?.trim() ?? '' : field.value.trim();
+    const value = field instanceof HTMLSelectElement ? field.selectedOptions[0]?.textContent?.trim() ?? ''
+      : field instanceof HTMLInputElement && field.dataset.phone !== undefined ? fullPhone(field) : field.value.trim();
     if (value) lines.push(`${fieldLabel(form, field)}: ${value}`);
   });
   return lines.join('\n');
@@ -146,6 +148,8 @@ function summarise(form: HTMLFormElement) {
 function payload(form: HTMLFormElement) {
   const data: Record<string, unknown> = { formType: form.dataset.form, page: location.href, language: document.documentElement.lang, ...landingInfo() };
   new FormData(form).forEach((v, k) => { if (k !== 'botcheck') data[k] = v; });
+  const phone = form.querySelector<HTMLInputElement>('input[data-phone]');
+  if (phone?.name && phone.value.trim()) data[phone.name] = fullPhone(phone);
   return data;
 }
 
@@ -171,6 +175,7 @@ function delivery(form: HTMLFormElement, data: I18n, summary: string): { url: st
         botcheck: '',
         Name: name || undefined,
         Email: str('email') || undefined,
+        Phone: (() => { const p = form.querySelector<HTMLInputElement>('input[data-phone]'); return p ? fullPhone(p) || undefined : undefined; })(),
         Details: summary || undefined,
         Language: document.documentElement.lang,
         Page: location.href,
@@ -293,6 +298,7 @@ export function initForms() {
   if (!forms.length) return;
   const data = i18n();
   const t = data.validation;
+  initPhoneFields(data.lang, data.form.countryCode ?? 'Country code');
 
   forms.forEach((form) => {
     form.noValidate = true;
