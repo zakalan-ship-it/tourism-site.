@@ -12,3 +12,7 @@ Needs Python with openpyxl. After building, recalculate once with LibreOffice so
 
 `claims.json` is the hand-curated list of commercial claims (Claims to confirm sheet). Regenerating overwrites
 any answers typed into the workbook, so keep the filled-in copy separately.
+
+**Do not regenerate over the master copy.** WellXplore keeps the master workbook with its answers. This
+generator is only for a fresh blank template. Its defaults follow the December 2026 decisions: three service
+types, and multi-day packages with hotels or flights recommended as custom quotation.

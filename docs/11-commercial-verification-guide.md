@@ -44,6 +44,13 @@ given. Where a number is needed, the workbook leaves an empty yellow cell.
 | **Estimated** | A reasonable figure you have not checked yet. | Should not be advertised as an established price. Either confirm it or switch to custom quotation before the next update. | *Istanbul street food tour*, $129 per person (10 tastings, your own guiding). |
 | **Custom quotation** | The price changes too much with dates, group size, hotel level or flights to show one honest figure. | Show "price on request" (optionally "typical range" if you approve one), and quote personally. | *Grand Türkiye 11 days*, $2,960 per person, including domestic flights, hotels and partner guides, and currently advertised at −12%. *Trade fair services* on the business page. |
 
+## Rule decided by WellXplore (December 2026)
+
+**Multi-day packages that combine hotels, flights or several suppliers are quotation-based** until their full
+cost structure and operating arrangements have been verified. In the workbook, treat the 21 tours
+recommended as "Supplier-dependent – consider custom quotation" as **Custom quotation** unless you have
+completed their cost breakdown and confirmed every supplier.
+
 ## Practical rules
 
 1. A price is **Confirmed** only when all of these are filled in: price, unit, maximum guests (for group prices), "valid until" date and a source (your rate card, a supplier e-mail, a contract). The workbook checks this automatically.
@@ -147,6 +154,19 @@ guide, vehicle and hotels already secured. What to offer when a small-group tour
 agreed before it is published.
 
 # 5. Guide and delivery model
+
+## The three service types WellXplore uses (decided December 2026)
+
+Partner-operated tours are not a problem. What matters is that every page says clearly who delivers the service.
+
+| Service type | Meaning | Typical examples |
+| --- | --- | --- |
+| **Personally guided by WellXplore** | Mesut or Özlem guide the guests in person (a licensed partner may stand in during the busiest weeks, and the guest is told before booking). | Istanbul guide days, Istanbul street food tour |
+| **Operated by a trusted partner** | A licensed local partner guide, driver, operator or photographer runs the service. WellXplore selects the partner, books it and supports the guest. | Cappadocia Red and Green Tours, balloon flights, Antalya and Pamukkale tours, photo shoots |
+| **Coordinated and customised by WellXplore** | WellXplore designs and coordinates the trip and combines services (own guiding in some places, partners in others, hotels, flights, transfers). | Istanbul & Cappadocia packages, Grand Türkiye, the 8- and 12-day D400 tours |
+
+When you fill in the **Guide & delivery** sheet, map your answer to one of these three types. The
+wording on each page will then say which type it is, in English and Chinese.
 
 The **Guide & delivery** sheet lists every page with the delivery model the site describes, the exact
 wording, why it could mislead, and a yellow column for who actually delivers it.
@@ -283,14 +303,20 @@ Nothing is transferred to the website until all steps below are complete.
    - offers without a confirmed original price and its date;
    - unanswered departures, capacities, P1 guide rows or claims.
 2. **Price changes over 30%** are listed for a second look. They are not errors.
-3. **You send me the completed workbook.** I do not edit your answers. If something is unclear, I ask rather than assume.
+3. **You send me the completed workbook.** I keep its structure, formulas, drop-down lists and source references exactly as they are, and I never replace it with a simplified version. I do not edit your answers. If something is unclear, I ask rather than assume.
 4. **Automated validation before any change** (I run it and send you the result):
    - every product in the workbook matches a page on the site (no missing or extra products);
    - units, currencies and dates are valid; "per group" always has a maximum;
    - no confirmed price is lower than its entered direct costs;
    - discounts are recalculated from the confirmed original price;
    - departure and guide wording uses only your approved texts.
-5. **Change report:** a readable list of every change, old and new, for your final OK.
+5. **Change report (nothing is transferred automatically).** For every product and page affected:
+   - current wording and proposed wording, in English and Chinese side by side;
+   - price changes (current, proposed, difference, unit, validity), with the cost and margin result;
+   - differences between the English and Chinese versions;
+   - remaining risks and open questions (for example, suppliers not yet confirmed).
+
+   Website changes start only after your explicit written approval of the change report.
 6. **English and Simplified Chinese consistency:**
    - prices, units, capacities, dates and discounts come from the same data for both languages, and a check confirms they match;
    - every changed sentence (departures, guide wording, inclusions, claims) is written in both languages in the same update; the existing language-parity test blocks the build if a translation is missing;

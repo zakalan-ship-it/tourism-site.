@@ -162,8 +162,8 @@ def tour_decisions(t, cur, comp):
 
 def tour_rec(t, cur, comp):
     hotels = bool(t['hotels']); flights = has(t['included'], 'domestic flights', 'flight to')
-    if hotels and flights: return 'Supplier-dependent – consider custom quotation'
-    if t['unit'] == 'group' and hotels: return 'Supplier-dependent – consider custom quotation'
+    if hotels and flights: return 'Custom quotation – until costs and operations are verified'
+    if t['unit'] == 'group' and hotels: return 'Custom quotation – until costs and operations are verified'
     if cur.startswith('WellXplore'): return 'Confirmed – after cost check'
     if cur.startswith('Supplier'): return 'Supplier-dependent'
     return 'Estimated'
@@ -371,7 +371,7 @@ write_sheet(wg, GH, grows, [8, 36, 22, 22, 24, 50, 46, 22, 26, 22], input_cols=(
 for r in range(2, wg.max_row + 1):
     for k in (3, 4):
         cell = wg.cell(r, k); cell.hyperlink = cell.value; cell.font = Font(name=FONT, size=9, color='1D6F6B', underline='single')
-dv_list(wg, ['WellXplore in person', 'WellXplore or partner (depends on dates)', 'Mixed by day', 'Partner guide', 'Partner driver + guide', 'Operator only (no guide)'], f'H2:H{wg.max_row}'); priority_fill(wg)
+dv_list(wg, ['Personally guided by WellXplore', 'Operated by a trusted partner', 'Coordinated and customised by WellXplore'], f'H2:H{wg.max_row}'); priority_fill(wg)
 
 # ------------------------------------------------------------------ Per-group capacity
 CH = ['Priority', 'Tour ID', 'Tour name (EN)', 'Price shown (USD)', 'Max guests (site data)', 'Where the capacity is shown', 'Capacity basis (code note)', 'Includes vehicle?', 'Includes hotels?', 'Check',

@@ -147,3 +147,11 @@ Publishing today: commit, push `wellxplore-website` and `main`, `npm run build:g
 - Reviews and guest gallery stay hidden until genuine content exists.
 - The GitHub Pages address stays live until the domain checklist is complete.
 - Reuse components and the central data files; keep URLs, SEO and existing functions intact.
+- Commercial source of truth: `docs/review/WellXplore_Price_and_Claims_Verification.xlsx` (master copy kept by
+  WellXplore). Never overwrite or simplify the returned workbook; validate it, then send a change report
+  (current/proposed wording, prices, EN/ZH differences, risks). No website change without explicit approval.
+- Website prices, discounts and commercial wording stay unchanged until that approval.
+- Service types: personally guided by WellXplore / operated by a trusted partner / coordinated and customised
+  by WellXplore. Every page must state which applies.
+- Multi-day packages with hotels, flights or several suppliers are quotation-based until their costs and
+  operations are verified.
