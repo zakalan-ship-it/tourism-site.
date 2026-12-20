@@ -1,0 +1,21 @@
+---
+/** Says plainly what kind of service this is: private, small group, day tour, tailor-made or partner-operated. */
+import Icon from '../Icon.astro';
+import { useTranslations, type Lang } from '../../i18n';
+
+export type ServiceKind = 'private' | 'group' | 'day' | 'custom' | 'supplier';
+interface Props { lang: Lang; kinds: ServiceKind[] }
+const { lang, kinds } = Astro.props;
+const t = useTranslations(lang).trust;
+const icon = { private: 'user', group: 'users', day: 'sun', custom: 'route', supplier: 'shield' } as const;
+---
+{kinds.length > 0 && (
+  <div class="service-type">
+    <p class="service-type__title">{t.serviceTitle}</p>
+    <ul role="list">
+      {kinds.map((k) => (
+        <li><Icon name={icon[k]} /><span><strong>{t.service[k].label}</strong>{t.service[k].text}</span></li>
+      ))}
+    </ul>
+  </div>
+)}

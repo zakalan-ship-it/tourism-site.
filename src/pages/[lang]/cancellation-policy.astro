@@ -1,0 +1,35 @@
+---
+/** Cancellation & Refund Policy. Built only once the policy is approved (src/i18n/pages/cancellation.ts). */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { formatDate, langs, pick, useTranslations, type Lang } from '../../i18n';
+import { cancellation, cancellationApproved, cancellationUpdated } from '../../i18n/pages/cancellation';
+import { site } from '../../config/site';
+
+export function getStaticPaths() {
+  return cancellationApproved ? langs.map((lang) => ({ params: { lang } })) : [];
+}
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const d = pick(cancellation, lang);
+---
+<BaseLayout lang={lang} title={d.title} description={d.intro}>
+  <PageHero lang={lang} title={d.title} eyebrow={t.footer.legal} crumbs={[{ label: d.title }]} />
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+        {cancellationUpdated && <p class="hint">{formatDate(cancellationUpdated, lang)}</p>}
+        <p class="lead">{d.intro}</p>
+        {d.sections.map((s) => (
+          <>
+            <h2>{s.h}</h2>
+            {s.p?.map((p) => <p>{p}</p>)}
+            {s.list && <ul>{s.list.map((li) => <li>{li}</li>)}</ul>}
+          </>
+        ))}
+        <h2>{t.footer.contact}</h2>
+        <p>{site.legalName}<br />{site.contact.address.line1}, {site.contact.address.line2}, {site.contact.address.country}<br />{site.contact.phoneDisplay}</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

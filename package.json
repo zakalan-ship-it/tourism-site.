@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:github": "SITE_URL=https://zakalan-ship-it.github.io BASE_PATH=/tourism-site. astro build",
+    "build:domain": "SITE_URL=https://www.wellxplore.com astro build",
+    "build:staging": "PREVIEW=1 astro build",
     "preview": "astro preview",
     "check:i18n": "esbuild scripts/check-i18n.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/check-i18n.mjs --log-level=warning && node node_modules/.cache/check-i18n.mjs",
     "check:links": "node scripts/check-links.mjs",

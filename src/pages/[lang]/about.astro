@@ -8,6 +8,7 @@ import { about } from '../../i18n/pages/about';
 import { guides } from '../../data/guides';
 import GuideCard from '../../components/GuideCard.astro';
 import { site } from '../../config/site';
+import Credentials from '../../components/trust/Credentials.astro';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -21,6 +22,9 @@ const orderedGuides = lang === 'zh' ? [...guides].reverse() : guides;
 
   <section class="section">
     <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">{t.trust.teamEyebrow}</span><h2>{t.trust.teamTitle}</h2></div>
+      </div>
       <div class="guides-intro" style="margin-bottom:56px">
         {orderedGuides.map((g) => <GuideCard guide={g} lang={lang} />)}
       </div>
@@ -39,7 +43,9 @@ const orderedGuides = lang === 'zh' ? [...guides].reverse() : guides;
     </div>
   </section>
 
-  <section class="section section--sand">
+  <Credentials lang={lang} />
+
+  <section class="section">
     <div class="container">
       <div class="grid grid--4">
         {a.values.map((v, i) => (

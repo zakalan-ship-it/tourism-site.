@@ -1,0 +1,46 @@
+---
+/** One genuine guest review (data: src/data/reviews.ts). */
+import Img from '../Img.astro';
+import Icon from '../Icon.astro';
+import { fmt, formatDate, pick, useTranslations, type Lang } from '../../i18n';
+import type { Review } from '../../data/types';
+import { platformName } from '../../data/reviews';
+import { tours } from '../../data/tours';
+import { activities } from '../../data/activities';
+
+interface Props {
+  review: Review;
+  lang: Lang;
+  /** Show which tour the review is about. */
+  showProduct?: boolean;
+}
+const { review: r, lang, showProduct = false } = Astro.props;
+const t = useTranslations(lang).trust;
+const slug = r.products?.[0];
+const product = slug ? (tours.find((x) => x.slug === slug) ?? activities.find((x) => x.slug === slug)) : undefined;
+const source = r.source === 'direct' ? t.sourceDirect : platformName[r.source];
+---
+<figure class="review-card">
+  <div class="review-card__head">
+    <span class="review-card__stars" role="img" aria-label={fmt(t.stars, { n: r.rating })}>{'★'.repeat(r.rating)}<span aria-hidden="true" class="review-card__off">{'★'.repeat(5 - r.rating)}</span></span>
+    <time datetime={r.date}>{formatDate(r.date, lang, { month: 'long', year: 'numeric' })}</time>
+  </div>
+  <blockquote>“{pick(r.text, lang)}”</blockquote>
+  {showProduct && product && <p class="review-card__product">{fmt(t.reviewedTour, { tour: pick(product.title, lang) })}</p>}
+  <figcaption>
+    {r.photo && r.photoConsent ? (
+      <Img image={r.photo} alt="" class="review-card__avatar" sizes="48px" widths={[96]} />
+    ) : (
+      <span class="review-card__avatar review-card__avatar--initial" aria-hidden="true">{r.name.charAt(0)}</span>
+    )}
+    <span class="review-card__who">
+      <strong>{r.name}</strong>
+      {r.country && <span>{pick(r.country, lang)}</span>}
+    </span>
+    {r.sourceUrl ? (
+      <a class={`review-card__source review-card__source--${r.source}`} href={r.sourceUrl} target="_blank" rel="noopener">{source}<Icon name="arrow-right" /></a>
+    ) : (
+      <span class={`review-card__source review-card__source--${r.source}`}>{source}</span>
+    )}
+  </figcaption>
+</figure>

@@ -18,6 +18,7 @@ const channelSets = {
 } as const;
 const socials = channelSets[lang].filter(([k]) => site.social[k]);
 const iconFor: Record<string, string> = { instagram: 'instagram', facebook: 'facebook', youtube: 'youtube' };
+import { cancellationApproved } from '../i18n/pages/cancellation';
 ---
 <footer class="site-footer">
   <div class="container">
@@ -82,10 +83,11 @@ const iconFor: Record<string, string> = { instagram: 'instagram', facebook: 'fac
     </div>
 
     <div class="footer-bottom">
-      <span>© {year} {site.legalName}. {t.footer.rights}{site.licence && <> · TÜRSAB {site.licence}</>}</span>
+      <span>© {year} {site.legalName}. {t.footer.rights}{site.licence && <> · <a href={`${url(lang, 'about')}#credentials`}>TÜRSAB {site.licence}</a></>}</span>
       <nav aria-label={t.footer.legal}>
         <a href={url(lang, 'privacy')}>{t.footer.privacy}</a>
         <a href={url(lang, 'terms')}>{t.footer.terms}</a>
+        {cancellationApproved && <a href={url(lang, 'cancellation-policy')}>{t.trust.cancelPolicy}</a>}
         <a href={url(lang, 'cookies')}>{t.footer.cookies}</a>
         <button type="button" data-cookie-open>{t.footer.cookieSettings}</button>
         <a href={url(lang, 'credits')}>{t.footer.credits}</a>

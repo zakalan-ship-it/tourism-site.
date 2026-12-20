@@ -216,6 +216,24 @@ function initWeChat() {
 }
 
 /* ---------------- Print buttons ---------------- */
+/* ---------------- WhatsApp: add the visitor's chosen date to the pre-filled message ---------------- */
+function initWhatsAppDate() {
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[data-wa]');
+    if (!a) return;
+    const input = $$<HTMLInputElement>('input[data-wa-date]').find((i) => i.value);
+    const lines = (a.dataset.wa ?? '').split('\n');
+    if (input) {
+      let data: { locale?: string; form?: { waDate?: string } } = {};
+      try { data = JSON.parse($('#i18n-data')?.textContent ?? '{}'); } catch { /* ignore */ }
+      const date = new Intl.DateTimeFormat(data.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(input.value + 'T00:00:00Z'));
+      lines.splice(1, 0, (data.form?.waDate ?? 'Preferred date: {date}').replace('{date}', date));
+    }
+    // encodeURIComponent (not URLSearchParams) so spaces stay %20: WhatsApp shows '+' literally on some phones.
+    a.href = `${a.href.split('?')[0]}?text=${encodeURIComponent(lines.join('\n'))}`;
+  });
+}
+
 function initPrint() {
   $$('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
 }
@@ -232,6 +250,7 @@ function init() {
   rememberLanding();
   trackContactClicks();
   initPrint();
+  initWhatsAppDate();
   initWeChat();
   initForms();
   initFilters();

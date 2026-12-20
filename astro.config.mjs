@@ -29,6 +29,9 @@ export default defineConfig({
         'astro:build:done': ({ dir }) => {
           const lines = Object.entries(redirects).map(([from, to]) => `${base}${from} ${to} 301`);
           writeFileSync(new URL('_redirects', dir), lines.join('\n') + '\n');
+          // GitHub Pages custom domain: a CNAME file is written only for a real domain at the site root.
+          const host = new URL(process.env.SITE_URL || 'https://www.wellxplore.com').hostname;
+          if (!base && !/github\.io$|netlify\.app$|localhost/.test(host)) writeFileSync(new URL('CNAME', dir), host + '\n');
         },
       },
     },

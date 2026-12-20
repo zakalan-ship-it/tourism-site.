@@ -1,0 +1,27 @@
+---
+/** The four-step booking process. 'full' = homepage band, 'compact' = inside product pages and forms. */
+import BookingStepsList from './BookingStepsList.astro';
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props { lang: Lang; variant?: 'full' | 'compact'; id?: string }
+const { lang, variant = 'full', id = 'how-booking-works' } = Astro.props;
+const t = useTranslations(lang).trust;
+---
+{variant === 'full' ? (
+  <section class="section section--sand" id={id} aria-labelledby={`${id}-title`}>
+    <div class="container">
+      <div class="section-head section-head--center">
+        <div>
+          <span class="eyebrow">{t.stepsEyebrow}</span>
+          <h2 id={`${id}-title`}>{t.stepsTitle}</h2>
+        </div>
+      </div>
+      <BookingStepsList lang={lang} variant="full" />
+    </div>
+  </section>
+) : (
+  <div class="booking-steps-box" id={id}>
+    <p class="booking-steps-box__title">{t.stepsEyebrow}</p>
+    <BookingStepsList lang={lang} variant="compact" />
+  </div>
+)}

@@ -1,0 +1,66 @@
+---
+/**
+ * Review section. Renders nothing until genuine reviews or verified platform ratings exist.
+ * - variant 'home': "Trusted by Travellers Exploring Türkiye" with platform ratings and latest reviews.
+ * - variant 'product': reviews of this tour/activity; otherwise company reviews, clearly labelled.
+ */
+import Icon from '../Icon.astro';
+import ReviewCard from './ReviewCard.astro';
+import { fmt, useTranslations, type Lang } from '../../i18n';
+import { hasReviews, latestReviews, platformLinks, platformStats, reviewsFor } from '../../data/reviews';
+
+interface Props {
+  lang: Lang;
+  variant?: 'home' | 'product';
+  /** Tour or activity slug (product variant). */
+  slug?: string;
+  kind?: 'tour' | 'activity';
+  id?: string;
+}
+const { lang, variant = 'home', slug = '', kind = 'tour', id = 'reviews' } = Astro.props;
+const t = useTranslations(lang).trust;
+const stats = platformStats();
+const links = platformLinks();
+const own = variant === 'product' ? reviewsFor(slug) : [];
+const list = variant === 'home' ? latestReviews(6) : own.length ? own.slice(0, 6) : latestReviews(3);
+const company = variant === 'product' && own.length === 0;
+const title = variant === 'home' ? t.reviewsTitle : company ? t.companyReviewsTitle : kind === 'activity' ? t.activityReviewsTitle : t.tourReviewsTitle;
+---
+{hasReviews() && (
+  variant === 'home' ? (
+    <section class="section section--paper reviews" id={id} aria-labelledby={`${id}-title`}>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">{t.reviewsEyebrow}</span>
+            <h2 id={`${id}-title`}>{title}</h2>
+            <p class="lead">{t.reviewsLead}</p>
+          </div>
+        </div>
+        {stats.length > 0 && (
+          <ul class="rating-badges" role="list">
+            {stats.map((s) => (
+              <li><a class={`rating-badge rating-badge--${s.id}`} href={s.profileUrl} target="_blank" rel="noopener">
+                <strong>{s.rating.toFixed(1)}</strong>
+                <span class="rating-badge__stars" aria-hidden="true">{'★'.repeat(Math.round(s.rating))}</span>
+                <span>{fmt(t.ratingLabel, { rating: s.rating.toFixed(1) })} · {fmt(t.reviewCount, { n: s.count })}</span>
+                <em>{s.name}</em>
+              </a></li>
+            ))}
+          </ul>
+        )}
+        {list.length > 0 && <div class="grid grid--3 reviews__grid">{list.map((r) => <ReviewCard review={r} lang={lang} showProduct />)}</div>}
+        {links.length > 0 && (
+          <p class="reviews__links">{links.map((l) => <a class="btn btn--outline" href={l.url} target="_blank" rel="noopener">{fmt(t.seeAll, { platform: l.name })} <Icon name="arrow-right" /></a>)}</p>
+        )}
+      </div>
+    </section>
+  ) : list.length > 0 && (
+    <section class="detail-section reviews reviews--product" id={id} aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`}>{title}</h2>
+      {company && <p class="hint">{t.companyReviewsNote}</p>}
+      <div class="reviews__stack">{list.map((r) => <ReviewCard review={r} lang={lang} showProduct={company} />)}</div>
+      {links.length > 0 && <p class="reviews__links">{links.map((l) => <a href={l.url} target="_blank" rel="noopener">{fmt(t.seeAll, { platform: l.name })} <Icon name="arrow-right" /></a>)}</p>}
+    </section>
+  )
+)}

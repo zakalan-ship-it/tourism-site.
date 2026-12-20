@@ -1,0 +1,19 @@
+---
+import Icon from '../Icon.astro';
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props { lang: Lang; variant: 'full' | 'compact' }
+const { lang, variant } = Astro.props;
+const t = useTranslations(lang).trust;
+const icons = ['compass', 'mail', 'check-circle', 'heart'] as const;
+---
+<ol class={`booking-steps booking-steps--${variant}`} role="list">
+  {t.steps.map((s, i) => (
+    <li class="booking-steps__item">
+      <span class="booking-steps__icon" aria-hidden="true"><Icon name={icons[i]} /><b>{i + 1}</b></span>
+      <h3>{s.title}</h3>
+      <p>{s.text}</p>
+    </li>
+  ))}
+</ol>
+<p class="booking-steps__note"><Icon name="shield" />{t.stepsNote}</p>

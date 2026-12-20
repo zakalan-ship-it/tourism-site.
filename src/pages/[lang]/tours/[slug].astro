@@ -7,7 +7,15 @@ import Icon from '../../../components/Icon.astro';
 import Price from '../../../components/Price.astro';
 import TourCard from '../../../components/TourCard.astro';
 import InquiryForm from '../../../components/InquiryForm.astro';
-import { daysLabel, fmt, formatDate, joinList, langs, nightsLabel, pick, url, useTranslations, type Lang } from '../../../i18n';
+import ServiceType from '../../../components/trust/ServiceType.astro';
+import CancellationInfo from '../../../components/trust/CancellationInfo.astro';
+import Faq from '../../../components/trust/Faq.astro';
+import ReviewsSection from '../../../components/trust/ReviewsSection.astro';
+import BookingSteps from '../../../components/trust/BookingSteps.astro';
+import StickyInquiry from '../../../components/trust/StickyInquiry.astro';
+import { tourFaq } from '../../../data/faq';
+import { hasReviews } from '../../../data/reviews';
+import { daysLabel, fmt, formatDate, formatPrice, joinList, langs, nightsLabel, pick, url, useTranslations, waMessage, type Lang } from '../../../i18n';
 import { toursFor, offerPrice } from '../../../data/tours';
 import { getDestination } from '../../../data/destinations';
 import { phrase } from '../../../data/phrases';
@@ -46,8 +54,13 @@ const sections = [
   ['departures', tt.departures],
   ['pricing', tt.pricing],
   ...(tour.important?.length ? [['important', tt.important]] : []),
+  ['cancellation', t.trust.cancelTitle],
+  ['faq', t.trust.faqEyebrow],
+  ...(hasReviews() ? [['reviews', t.trust.reviewsEyebrow]] : []),
   ['inquiry', tt.inquireTitle],
 ] as [string, string][];
+const faqItems = tourFaq(tour, lang);
+const cancelKind = tour.days > 1 ? 'multiDay' : tour.type === 'private' ? 'private' : 'standard';
 
 const finalPrice = tour.priceFrom !== null ? (tour.offer ? offerPrice(tour.priceFrom, tour.offer.discount) : tour.priceFrom) : null;
 const ld = {
@@ -60,9 +73,11 @@ const ld = {
   provider: { '@type': 'TravelAgency', name: 'WellXplore' },
   ...(finalPrice !== null ? { offers: { '@type': 'Offer', price: finalPrice, priceCurrency: site.currency, availability: 'https://schema.org/InStock', url: new URL(url(lang, `tours/${tour.slug}`), Astro.site).href } } : {}),
 };
-const waText = `${t.tour.inquireTitle}: ${title}`;
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const waText = waMessage(lang, title, pageUrl);
+const unitText = tour.priceUnit === 'group' ? t.common.perGroup : t.common.perPerson;
 ---
-<BaseLayout lang={lang} availableLangs={tour.langs} title={title} description={pick(tour.summary, lang)} image={tour.image} jsonLd={ld}>
+<BaseLayout lang={lang} availableLangs={tour.langs} title={title} description={pick(tour.summary, lang)} image={tour.image} jsonLd={ld} chatName={title}>
   <PageHero lang={lang} title={title} eyebrow={t.tourCategory[tour.category]} lead={pick(tour.summary, lang)} image={tour.image} crumbs={[{ label: t.nav.tours, href: url(lang, 'tours') }, { label: title }]} vivid>
     <div class="page-hero__meta">
       <span class="badge"><Icon name="pin" />{places.map((p) => pick(p!.name, lang)).join(' · ')}</span>
@@ -94,6 +109,7 @@ const waText = `${t.tour.inquireTitle}: ${title}`;
           <div><dt>{t.common.category}</dt><dd>{t.tourCategory[tour.category]}</dd></div>
           <div><dt>{t.common.groupSize}</dt><dd>{tour.maxGroup ? fmt(t.common.upTo, { n: tour.maxGroup }) : '—'}</dd></div>
         </dl>
+        <ServiceType lang={lang} kinds={[tour.type]} />
         <h3 style="margin-bottom:12px">{t.common.highlights}</h3>
         <ul class="checklist">{tour.highlights.map((h) => <li><Icon name="check-circle" />{pick(h, lang)}</li>)}</ul>
         <h3 style="margin-bottom:12px">{tt.destinationsVisited}</h3>
@@ -180,7 +196,7 @@ const waText = `${t.tour.inquireTitle}: ${title}`;
             <p>{fmt(tt.departuresText, { from: formatDate(dep.from, lang), to: formatDate(dep.to, lang) })} {weekdayNames ? fmt(tt.weekdays, { days: joinList(lang, weekdayNames) }) : tt.daily}</p>
             <div class="box" data-date-check data-departures={JSON.stringify(dep)}>
               <label for="date-check" style="font-weight:600">{tt.checkDate}</label>
-              <div class="date-check"><input class="input" id="date-check" type="date" /></div>
+              <div class="date-check"><input class="input" id="date-check" type="date" data-wa-date /></div>
               <p class="date-result" data-date-result aria-live="polite"></p>
             </div>
           </>
@@ -205,8 +221,13 @@ const waText = `${t.tour.inquireTitle}: ${title}`;
         </section>
       )}
 
+      <CancellationInfo lang={lang} kind={cancelKind} />
+      <Faq variant="detail" items={faqItems} title={t.trust.tourFaqTitle} />
+      <ReviewsSection lang={lang} variant="product" slug={tour.slug} kind="tour" />
+
       <section class="detail-section" id="inquiry" aria-labelledby="h-inq">
         <h2 id="h-inq" class="sr-only">{tt.inquireTitle}</h2>
+        <BookingSteps lang={lang} variant="compact" id="booking-steps" />
         <InquiryForm lang={lang} product={`tour:${tour.slug}`} title={tt.inquireTitle} />
       </section>
     </div>
@@ -235,4 +256,5 @@ const waText = `${t.tour.inquireTitle}: ${title}`;
       <div class="grid grid--3">{related.map((x) => <TourCard tour={x} lang={lang} />)}</div>
     </div>
   </section>
+  <StickyInquiry lang={lang} priceText={finalPrice !== null ? formatPrice(finalPrice, lang) : ''} unitText={finalPrice !== null ? unitText : ''} waText={waText} />
 </BaseLayout>

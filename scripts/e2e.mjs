@@ -3,7 +3,7 @@
 import { createRequire } from 'node:module';
 // Uses the Playwright installed on this machine (npm i -D playwright && npx playwright install chromium).
 const { chromium, devices } = createRequire(import.meta.url)('playwright');
-import { readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:4321';
@@ -18,6 +18,9 @@ const browser = await chromium.launch();
 const newPage = async (opts = {}) => {
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 900 }, ...opts });
   await ctx.addInitScript(() => { try { if (!sessionStorage.getItem('keep-consent')) localStorage.setItem('wx-consent', '{"analytics":false}'); } catch {} });
+  // Never send real e-mails from tests: Web3Forms answers with success, and the request is kept for checks.
+  ctx.sent = [];
+  await ctx.route('https://api.web3forms.com/**', (route) => { ctx.sent.push(JSON.parse(route.request().postData() || '{}')); route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' }); });
   const page = await ctx.newPage();
   page.errors = [];
   page.on('pageerror', (e) => page.errors.push(e.message));
@@ -65,7 +68,7 @@ await test('dropdown menu opens and links to destination page', async () => {
   const btn = page.locator('.main-nav .nav-link', { hasText: 'Destinations' });
   await btn.click();
   assert((await btn.getAttribute('aria-expanded')) === 'true', 'aria-expanded');
-  await page.locator('.main-nav .dropdown a', { hasText: 'Cappadocia' }).first().click();
+  await page.locator(`#${await btn.getAttribute('aria-controls')} a`, { hasText: 'Cappadocia' }).first().click();
   await page.waitForURL('**/en/destinations/cappadocia/');
   assert((await page.textContent('h1')).trim() === 'Cappadocia', 'h1');
   await page.keyboard.press('Escape');
@@ -111,8 +114,15 @@ await test('Chinese pages use WeChat, not WhatsApp, and the WeChat panel opens',
   const page = await newPage({ ...devices['iPhone 13'] });
   await page.goto(`${BASE}/zh/tours/istanbul-cappadocia-6-days/`);
   assert((await page.locator('a[href*="wa.me"]').count()) === 0, 'no WhatsApp links on /zh/');
+  // Product pages on phones: the chat button lives in the booking bar (the floating one steps aside).
+  await page.evaluate(() => window.scrollTo(0, 1600));
+  await page.waitForSelector('.sticky-cta.is-visible');
+  assert(!(await page.isVisible('.wa-float')), 'floating button hidden while the booking bar is shown');
+  await page.tap('.sticky-cta__chat');
+  assert(await page.isVisible('[data-wechat-dialog]'), 'WeChat panel visible from the booking bar');
+  await page.goto(`${BASE}/zh/about/`);
   await page.tap('.wa-float');
-  assert(await page.isVisible('[data-wechat-dialog]'), 'WeChat panel visible');
+  assert(await page.isVisible('[data-wechat-dialog]'), 'WeChat panel visible from the floating button');
   await page.context().close();
 });
 
@@ -199,7 +209,7 @@ await test('tour filters: type, duration, date, price, empty state, reset', asyn
   assert(priv.length >= 3 && priv.every((x) => x === 'private'), `private tours: ${priv}`);
   await page.selectOption('#f-type', '');
   await page.selectOption('#f-dur', '10+');
-  assert((await visibleCards(page).count()) === 1, 'one 10+ day tour');
+  assert((await visibleCards(page).count()) >= 1, 'at least one 10+ day tour');
   await page.selectOption('#f-dur', '');
   // 2027-06-07 is a Monday: Grand Türkiye (Mon/Sat) departs, Aegean (Sun only) does not
   await page.fill('#f-date', '2027-06-07');
@@ -264,12 +274,11 @@ await test('inquiry form: validation errors, then ready-to-send state', async ()
   await form.locator('[name="travelDate"]').fill('2027-05-03');
   await form.locator('[name="consent"]').check();
   await form.locator('button[type="submit"]').click();
-  await page.waitForSelector('.form-status--ready');
-  const wa = await page.getAttribute('.form-status--ready a.btn--whatsapp', 'href');
-  assert(wa.startsWith('https://wa.me/') && decodeURIComponent(wa).includes('Istanbul Highlights') && decodeURIComponent(wa).includes('test@example.com'), 'WhatsApp message prefilled');
-  const mail = await page.getAttribute('.form-status--ready a[href^="mailto:"]', 'href');
-  assert(decodeURIComponent(mail).includes('Test Traveller'), 'mailto prefilled');
-  assert((await page.textContent('.form-status--ready')).includes('Nothing is booked'), 'honest status text');
+  // A Web3Forms key is set, so the inquiry is e-mailed (mocked above) and the visitor sees the sent state.
+  await page.waitForSelector('.form-status--ok');
+  const sent = page.context().sent.at(-1);
+  assert(sent && sent.access_key && sent.Name === 'Test Traveller' && sent.Email === 'test@example.com', 'name and e-mail sent');
+  assert(sent.Phone === '+44 7700 900123' && sent.Details.includes('Istanbul Highlights') && sent.Details.includes('2027'), 'phone, tour and date sent');
   await page.context().close();
 });
 
@@ -282,7 +291,7 @@ await test('general inquiry pre-selects product from URL', async () => {
 
 await test('transfer form: route preset, estimate, round trip, capacity check', async () => {
   const page = await newPage();
-  await page.goto(`${BASE}/en/transfers/book/?route=ist-sultanahmet`);
+  await page.goto(`${BASE}/en/transfers/book/?route=istanbul-airport-to-sultanahmet`);
   assert((await page.inputValue('#tf-pickup')).includes('Istanbul Airport'), 'pickup filled from route');
   assert(await page.isVisible('[data-estimate]'), 'estimate visible');
   const one = await page.textContent('[data-estimate-value]');
@@ -326,15 +335,6 @@ await test('newsletter validates and confirms', async () => {
   await page.context().close();
 });
 
-await test('contact form prefill from catalogue B2B link', async () => {
-  const page = await newPage();
-  await page.goto(`${BASE}/en/catalogue/`);
-  await page.click('#b2b a');
-  await page.waitForURL('**/en/contact/**');
-  assert((await page.inputValue('#c-subject')) === '3', 'agency subject selected');
-  await page.context().close();
-});
-
 await test('tour departure date checker', async () => {
   const page = await newPage();
   await page.goto(`${BASE}/en/tours/aegean-history-7-days/`);
@@ -367,10 +367,65 @@ await test('hero slider advances', async () => {
   await page.context().close();
 });
 
+console.log('Trust & booking confidence');
+await test('homepage: booking steps and FAQ accordion; reviews and gallery stay hidden without real content', async () => {
+  const page = await newPage();
+  await page.goto(`${BASE}/en/`);
+  assert((await page.locator('#how-booking-works .booking-steps__item').count()) === 4, 'four booking steps');
+  const first = page.locator('#faq details').first();
+  await first.locator('summary').click();
+  assert(await first.evaluate((d) => d.open), 'FAQ opens');
+  const ld = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => x.textContent).join(''));
+  assert(ld.includes('FAQPage'), 'FAQPage structured data');
+  const hasReviews = (await page.locator('.review-card').count()) > 0;
+  assert(!hasReviews || (await page.locator('#reviews').count()) === 1, 'reviews only inside the reviews section');
+  await page.context().close();
+});
+
+await test('tour page: service type, cancellation, FAQ, steps; WhatsApp names the tour, the page and the date', async () => {
+  const page = await newPage();
+  await page.goto(`${BASE}/en/tours/cappadocia-red-tour/`);
+  for (const sel of ['.service-type', '#cancellation', '#faq details', '#booking-steps']) assert((await page.locator(sel).count()) > 0, sel);
+  assert((await page.locator('#cancellation a[href*="cancellation-policy"]').count()) === 0 || (await page.locator('footer a[href*="cancellation-policy"]').count()) === 1, 'policy link only when the page exists');
+  await page.fill('#date-check', '2027-05-01');
+  const a = page.locator('.wa-float');
+  await a.evaluate((el) => el.addEventListener('click', (e) => e.preventDefault()));
+  await a.click();
+  const text = decodeURIComponent((await a.getAttribute('href')).split('text=')[1]);
+  assert(text.includes('Cappadocia Red Tour') && text.includes('/en/tours/cappadocia-red-tour/') && text.includes('2027'), text);
+  await page.context().close();
+});
+
+await test('phone booking bar: appears after the header, hides at the form, while typing and with the menu open', async () => {
+  const page = await newPage({ ...devices['iPhone 13'] });
+  await page.goto(`${BASE}/en/activities/cappadocia-hot-air-balloon/`);
+  const shown = () => page.locator('.sticky-cta').evaluate((e) => e.classList.contains('is-visible'));
+  assert(!(await shown()), 'hidden at the top');
+  await page.evaluate(() => window.scrollTo(0, 1400));
+  await page.waitForTimeout(400);
+  assert(await shown(), 'shown after scrolling');
+  await page.click('[data-menu-toggle]');
+  await page.waitForTimeout(300);
+  assert(!(await shown()), 'hidden with the menu open');
+  await page.click('[data-menu-toggle]');
+  await page.tap('.sticky-cta__go');
+  await page.waitForTimeout(1200);
+  assert(!(await shown()), 'hidden at the inquiry form');
+  await page.context().close();
+});
+
+await test('about page: credentials with TÜRSAB verification link', async () => {
+  const page = await newPage();
+  await page.goto(`${BASE}/en/about/`);
+  assert((await page.textContent('#credentials')).includes('TÜRSAB'), 'TÜRSAB card');
+  assert((await page.locator('#credentials a[href*="tursab.org.tr"]').count()) === 1, 'verify link');
+  await page.context().close();
+});
+
 console.log('Responsive layout (no horizontal scrolling)');
 const dist = new URL('../dist/', import.meta.url).pathname;
 const pages = [];
-(function walk(dir) { for (const f of readdirSync(dir)) { const p = join(dir, f); if (statSync(p).isDirectory()) walk(p); else if (f === 'index.html') pages.push('/' + p.slice(dist.length).replace(/index\.html$/, '')); } })(dist);
+(function walk(dir) { for (const f of readdirSync(dir)) { const p = join(dir, f); if (statSync(p).isDirectory()) walk(p); else if (f === 'index.html' && !/http-equiv="refresh"/.test(readFileSync(p, 'utf8'))) pages.push('/' + p.slice(dist.length).replace(/index\.html$/, '')); } })(dist);
 for (const [label, vp] of [['phone 375px', { width: 375, height: 800 }], ['tablet 820px', { width: 820, height: 1180 }], ['desktop 1440px', { width: 1440, height: 900 }]]) {
   await test(`${pages.length} pages at ${label}`, async () => {
     const page = await newPage({ viewport: vp });

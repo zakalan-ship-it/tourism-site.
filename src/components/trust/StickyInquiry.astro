@@ -1,0 +1,57 @@
+---
+/**
+ * Mobile/tablet booking bar on product pages (hidden on wide screens, where the price box is sticky).
+ * It appears once the visitor scrolls past the page header, and steps aside while the inquiry form
+ * is on screen, while a form field has focus (phone keyboards) and while the menu is open.
+ */
+import Icon from '../Icon.astro';
+import ChatButton from '../ChatButton.astro';
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  /** e.g. "From $120" — empty = price on request */
+  priceText?: string;
+  unitText?: string;
+  waText: string;
+  target?: string;
+}
+const { lang, priceText = '', unitText = '', waText, target = '#inquiry' } = Astro.props;
+const t = useTranslations(lang);
+---
+<div class="sticky-cta" data-sticky-cta data-target={target} hidden>
+  <div class="sticky-cta__price">
+    {priceText ? <><small>{t.trust.stickyFrom}</small><strong>{priceText}</strong>{unitText && <em>{unitText}</em>}</> : <strong class="sticky-cta__request">{t.trust.stickyOnRequest}</strong>}
+  </div>
+  <ChatButton lang={lang} text={waText} variant="icon" class="sticky-cta__chat" />
+  <a class="btn btn--gold sticky-cta__go" href={target}>{t.common.inquire} <Icon name="arrow-right" /></a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  if (bar) {
+    bar.hidden = false;
+    document.body.classList.add('has-sticky-cta');
+    const target = document.querySelector(bar.dataset.target || '#inquiry');
+    const hero = document.querySelector('.page-hero');
+    let pastHero = false;
+    let formVisible = false;
+    let typing = false;
+    const update = () => {
+      const show = pastHero && !formVisible && !typing && !document.body.classList.contains('menu-open');
+      bar.classList.toggle('is-visible', show);
+      bar.setAttribute('aria-hidden', String(!show));
+      bar.inert = !show;
+    };
+    if ('IntersectionObserver' in window) {
+      if (hero) new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }).observe(hero);
+      else pastHero = true;
+      if (target) new IntersectionObserver(([e]) => { formVisible = e.isIntersecting; update(); }, { rootMargin: '0px 0px -30% 0px' }).observe(target);
+    } else pastHero = true;
+    const isField = (el: EventTarget | null) => el instanceof HTMLElement && el.matches('input:not([type=checkbox]):not([type=radio]), textarea, select');
+    document.addEventListener('focusin', (e) => { if (isField(e.target)) { typing = true; update(); } });
+    document.addEventListener('focusout', () => { typing = false; setTimeout(update, 100); });
+    new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    update();
+  }
+</script>

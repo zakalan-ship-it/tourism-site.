@@ -33,7 +33,7 @@ const floatLabel = variant === 'float' ? t.common.talkToGuide : '';
     <Icon name={icon} />{showLabel && label}{floatLabel && <span class="wa-float__label" aria-hidden="true">{floatLabel}</span>}
   </button>
 ) : (
-  <a class={cls} href={whatsappLink(text)} target="_blank" rel="noopener" aria-label={showLabel ? undefined : floatLabel ? `${floatLabel} – ${label}` : label}>
+  <a class={cls} href={whatsappLink(text)} data-wa={text || undefined} target="_blank" rel="noopener" aria-label={showLabel ? undefined : floatLabel ? `${floatLabel} – ${label}` : label}>
     <Icon name={icon} />{showLabel && label}{floatLabel && <span class="wa-float__label" aria-hidden="true">{floatLabel}</span>}
   </a>
 )}

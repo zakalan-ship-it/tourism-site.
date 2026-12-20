@@ -1,0 +1,23 @@
+---
+/**
+ * Cancellation box for product pages. Until the policy is approved (src/i18n/pages/cancellation.ts)
+ * it only repeats what the Terms already say: conditions are written in the offer.
+ */
+import Icon from '../Icon.astro';
+import { pick, url, useTranslations, type Lang } from '../../i18n';
+import { cancellationApproved, cancelSummary, type CancelKind } from '../../i18n/pages/cancellation';
+
+interface Props { lang: Lang; kind: CancelKind; id?: string; heading?: boolean }
+const { lang, kind, id = 'cancellation', heading = true } = Astro.props;
+const t = useTranslations(lang).trust;
+---
+<section class="detail-section cancel-info" id={id} aria-labelledby={`${id}-title`}>
+  {heading ? <h2 id={`${id}-title`}>{t.cancelTitle}</h2> : <h3 id={`${id}-title`}>{t.cancelTitle}</h3>}
+  <div class="cancel-info__box">
+    <Icon name="calendar" />
+    <div>
+      <p>{cancellationApproved ? pick(cancelSummary[kind], lang) : t.cancelPending}</p>
+      {cancellationApproved && <a href={url(lang, 'cancellation-policy')}>{t.cancelLink} <Icon name="arrow-right" /></a>}
+    </div>
+  </div>
+</section>

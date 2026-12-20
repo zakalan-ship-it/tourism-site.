@@ -7,7 +7,14 @@ import Icon from '../../../components/Icon.astro';
 import Price from '../../../components/Price.astro';
 import ActivityCard from '../../../components/ActivityCard.astro';
 import InquiryForm from '../../../components/InquiryForm.astro';
-import { durationLabel, fmt, formatDate, formatPrice, hoursLabel, langs, pick, url, useTranslations, type Lang } from '../../../i18n';
+import ServiceType from '../../../components/trust/ServiceType.astro';
+import CancellationInfo from '../../../components/trust/CancellationInfo.astro';
+import Faq from '../../../components/trust/Faq.astro';
+import ReviewsSection from '../../../components/trust/ReviewsSection.astro';
+import BookingSteps from '../../../components/trust/BookingSteps.astro';
+import StickyInquiry from '../../../components/trust/StickyInquiry.astro';
+import { activityFaq } from '../../../data/faq';
+import { durationLabel, fmt, formatDate, formatPrice, hoursLabel, langs, pick, url, useTranslations, waMessage, type Lang } from '../../../i18n';
 import { activities } from '../../../data/activities';
 import { getDestination } from '../../../data/destinations';
 import { phrase } from '../../../data/phrases';
@@ -27,6 +34,10 @@ const place = pick(dest?.name, lang);
 const duration = durationLabel(lang, a);
 const related = activities.filter((x) => x.slug !== a.slug && (x.category === a.category || x.destination === a.destination)).slice(0, 3);
 const finalPrice = a.priceFrom !== null ? (a.offer ? offerPrice(a.priceFrom, a.offer.discount) : a.priceFrom) : null;
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const waText = waMessage(lang, title, pageUrl);
+const kinds = a.category === 'balloon' ? (['supplier'] as const) : a.category === 'private' ? (['private'] as const) : ([] as const);
+const unitText = a.priceUnit === 'group' ? t.common.perGroup : a.priceUnit === 'boat' ? t.common.perBoat : t.common.perPerson;
 // A bookable experience, so TouristTrip with its starting price (the place itself is the destination page).
 const ld = {
   '@context': 'https://schema.org',
@@ -38,7 +49,7 @@ const ld = {
   ...(finalPrice !== null ? { offers: { '@type': 'Offer', price: finalPrice, priceCurrency: site.currency, availability: 'https://schema.org/InStock', url: new URL(url(lang, `activities/${a.slug}`), Astro.site).href } } : {}),
 };
 ---
-<BaseLayout lang={lang} title={title} description={pick(a.summary, lang)} image={a.image} jsonLd={ld}>
+<BaseLayout lang={lang} title={title} description={pick(a.summary, lang)} image={a.image} jsonLd={ld} chatName={title}>
   <PageHero lang={lang} title={title} eyebrow={t.activityCategory[a.category]} lead={pick(a.summary, lang)} image={a.image} crumbs={[{ label: t.nav.activities, href: url(lang, 'activities') }, { label: title }]} vivid>
     <div class="page-hero__meta">
       <span class="badge"><Icon name="clock" />{duration}</span>
@@ -57,6 +68,7 @@ const ld = {
           <div><dt>{t.common.location}</dt><dd>{dest ? <a href={url(lang, `destinations/${dest.slug}`)}>{place}</a> : place}</dd></div>
           <div><dt>{t.common.category}</dt><dd>{t.activityCategory[a.category]}</dd></div>
         </dl>
+        <ServiceType lang={lang} kinds={[...kinds]} />
         {a.priceOptions && a.priceOptions.length > 0 && (
           <div class="box price-options">
             <h3>{t.activity.prices}</h3>
@@ -88,7 +100,11 @@ const ld = {
           </>
         )}
       </section>
+      <CancellationInfo lang={lang} kind={a.category === 'balloon' ? 'balloon' : 'standard'} />
+      <Faq variant="detail" items={activityFaq(a, lang)} title={t.trust.activityFaqTitle} />
+      <ReviewsSection lang={lang} variant="product" slug={a.slug} kind="activity" />
       <section id="inquiry" aria-label={t.activity.inquireTitle}>
+        <BookingSteps lang={lang} variant="compact" id="booking-steps" />
         <InquiryForm lang={lang} product={`activity:${a.slug}`} title={t.activity.inquireTitle} compact />
       </section>
     </div>
@@ -104,7 +120,7 @@ const ld = {
           <li><Icon name="shield" />{t.form.notice}</li>
         </ul>
         <a class="btn btn--gold btn--block" href="#inquiry">{t.common.inquire} <Icon name="arrow-right" /></a>
-        <ChatButton lang={lang} text={`${t.activity.inquireTitle}: ${title}`} class="btn--block" />
+        <ChatButton lang={lang} text={waText} class="btn--block" />
       </div>
     </aside>
   </div>
@@ -117,4 +133,5 @@ const ld = {
       </div>
     </section>
   )}
+  <StickyInquiry lang={lang} priceText={finalPrice !== null ? formatPrice(finalPrice, lang) : ''} unitText={finalPrice !== null ? unitText : ''} waText={waText} />
 </BaseLayout>

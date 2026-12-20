@@ -1,0 +1,27 @@
+---
+/** Accordion FAQ (native <details>, works without JavaScript). Answers may contain simple links. */
+import FaqItems from './FaqItems.astro';
+
+interface Props {
+  items: { q: string; a: string }[];
+  title: string;
+  eyebrow?: string;
+  id?: string;
+  /** 'section' = full-width band (homepage), 'detail' = inside a product page column. */
+  variant?: 'section' | 'detail';
+}
+const { items, title, eyebrow, id = 'faq', variant = 'section' } = Astro.props;
+---
+{items.length > 0 && (variant === 'section' ? (
+  <section class="section section--paper" id={id} aria-labelledby={`${id}-title`}>
+    <div class="container hub-faq">
+      <div class="section-head"><div>{eyebrow && <span class="eyebrow">{eyebrow}</span>}<h2 id={`${id}-title`}>{title}</h2></div></div>
+      <FaqItems items={items} />
+    </div>
+  </section>
+) : (
+  <section class="detail-section hub-faq faq--detail" id={id} aria-labelledby={`${id}-title`}>
+    <h2 id={`${id}-title`}>{title}</h2>
+    <FaqItems items={items} />
+  </section>
+))}

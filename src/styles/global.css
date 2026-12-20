@@ -897,3 +897,133 @@ h1, h2, .hero__title { text-wrap: balance; }
 .phone-cc span { font-size: 1rem; }
 .phone-cc select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; border: 0; }
 .phone-cc:focus-within { border-color: var(--gold, #b98b45); box-shadow: 0 0 0 3px rgba(185, 139, 69, 0.2); }
+
+/* ================================================================ Trust & conversion (components/trust) */
+
+/* Reviews */
+.reviews .rating-badges { list-style: none; padding: 0; margin: 0 0 32px; display: flex; flex-wrap: wrap; gap: 16px; }
+.rating-badge { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; padding: 16px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink); text-decoration: none; min-width: 240px; box-shadow: var(--shadow-sm); }
+.rating-badge strong { grid-row: span 3; font: 700 2.1rem/1 var(--sans); font-variant-numeric: lining-nums; }
+.rating-badge .rating-badge__stars { color: var(--gold); letter-spacing: 2px; font-size: 1rem; }
+.rating-badge span { font-size: 0.85rem; color: var(--ink-soft); }
+.rating-badge em { font-style: normal; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-text); }
+.review-card { margin: 0; padding: 26px; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.review-card__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.82rem; color: var(--muted); }
+.review-card__stars { color: var(--gold); letter-spacing: 2px; font-size: 1rem; }
+.review-card__off { color: var(--line); }
+.review-card blockquote { margin: 0; font: 400 1.18rem/1.5 var(--serif); color: var(--ink); }
+:lang(zh) .review-card blockquote { font-size: 1rem; line-height: 1.8; }
+.review-card__product { margin: 0; font-size: 0.82rem; color: var(--gold-text); font-weight: 600; }
+.review-card figcaption { margin-top: auto; display: flex; align-items: center; gap: 12px; font-size: 0.88rem; }
+.review-card__avatar { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex: none; }
+.review-card__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.review-card__avatar--initial { display: grid; place-items: center; background: var(--teal); color: #fff; font-weight: 700; }
+.review-card__who { display: flex; flex-direction: column; min-width: 0; }
+.review-card__who span { color: var(--muted); font-size: 0.82rem; }
+.review-card__source { margin-left: auto; font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 4px; text-decoration: none; white-space: nowrap; }
+.review-card__source svg { width: 14px; height: 14px; }
+.reviews__links { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
+.reviews--product .reviews__stack { display: grid; gap: 16px; margin-top: 14px; }
+.reviews--product .reviews__links a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.reviews--product .reviews__links svg { width: 16px; height: 16px; }
+
+/* Real Journeys gallery + lightbox */
+.guest-gallery__grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.guest-gallery__item { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; cursor: zoom-in; aspect-ratio: 4 / 5; background: var(--sand); }
+.guest-gallery__item .img-frame, .guest-gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.guest-gallery__item:hover img { transform: scale(1.04); }
+.guest-gallery__meta { position: absolute; inset: auto 0 0; padding: 28px 12px 10px; font-size: 0.78rem; font-weight: 600; color: #fff; text-align: left; background: linear-gradient(transparent, rgba(0, 0, 0, 0.65)); }
+.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8, 14, 18, 0.94); color: #fff; }
+.lightbox::backdrop { background: rgba(8, 14, 18, 0.8); }
+.lightbox__stage { height: 100%; display: grid; place-items: center; padding: 64px 16px 72px; }
+.lightbox__stage figure { margin: 0; max-width: min(1200px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 12px; }
+.lightbox__stage .img-frame, .lightbox__stage img { max-height: calc(100dvh - 190px); width: auto; max-width: 100%; object-fit: contain; border-radius: 10px; }
+.lightbox__stage figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; color: #d7dde0; }
+.lightbox__stage figcaption strong { color: #fff; }
+.lightbox__count { position: absolute; top: 18px; left: 20px; margin: 0; font-size: 0.85rem; color: #b9c2c6; }
+.lightbox__btn { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.35); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.lightbox__btn svg { width: 22px; height: 22px; }
+.lightbox__close { top: 12px; right: 12px; }
+.lightbox__prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.lightbox__next { right: 12px; top: 50%; transform: translateY(-50%); }
+
+/* Booking steps */
+.booking-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: step; }
+.booking-steps__item { position: relative; }
+.booking-steps--full .booking-steps__item { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px 24px; }
+.booking-steps__icon { position: relative; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--teal-tint); color: var(--teal); margin-bottom: 16px; }
+.booking-steps__icon svg { width: 26px; height: 26px; }
+.booking-steps__icon b { position: absolute; top: -4px; right: -6px; width: 24px; height: 24px; border-radius: 50%; background: var(--gold-btn); color: #fff; font-size: 0.78rem; display: grid; place-items: center; }
+.booking-steps__item h3 { font: 600 1.05rem var(--sans); margin: 0 0 8px; }
+.booking-steps__item p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+.booking-steps__note { display: flex; gap: 10px; align-items: flex-start; margin: 28px auto 0; max-width: 760px; justify-content: center; font-size: 0.92rem; color: var(--ink-soft); text-align: left; }
+.booking-steps__note svg { width: 20px; height: 20px; flex: none; color: var(--teal); margin-top: 2px; }
+.booking-steps-box { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); padding: 24px; margin-bottom: 24px; }
+.booking-steps-box__title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-text); margin: 0 0 18px; }
+.booking-steps--compact { grid-template-columns: repeat(2, 1fr); gap: 18px 22px; }
+.booking-steps--compact .booking-steps__item { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; }
+.booking-steps--compact .booking-steps__icon { width: 44px; height: 44px; margin: 0; grid-row: span 2; }
+.booking-steps--compact .booking-steps__icon svg { width: 20px; height: 20px; }
+.booking-steps--compact .booking-steps__icon b { width: 20px; height: 20px; font-size: 0.7rem; }
+.booking-steps--compact h3 { font-size: 0.95rem; margin: 0 0 4px; }
+.booking-steps--compact p { font-size: 0.86rem; }
+.booking-steps-box .booking-steps__note { margin: 18px 0 0; justify-content: flex-start; font-size: 0.86rem; }
+@media (max-width: 1024px) { .booking-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .booking-steps, .booking-steps--compact { grid-template-columns: 1fr; } }
+
+/* Product FAQ, cancellation, service type */
+.faq--detail { max-width: none; }
+.faq--detail summary h3 { font-size: 1rem; }
+.cancel-info__box { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: var(--radius); background: var(--teal-tint); }
+.cancel-info__box > svg { width: 22px; height: 22px; flex: none; color: var(--teal); margin-top: 2px; }
+.cancel-info__box p { margin: 0; color: var(--ink); }
+.cancel-info__box a { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-weight: 600; }
+.cancel-info__box a svg { width: 16px; height: 16px; }
+.service-type { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin: 0 0 28px; background: var(--paper); }
+.service-type__title { margin: 0 0 10px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-text); }
+.service-type ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.service-type li { display: flex; gap: 12px; align-items: flex-start; }
+.service-type li svg { width: 22px; height: 22px; flex: none; color: var(--teal); margin-top: 1px; }
+.service-type strong { display: block; }
+.service-type span { color: var(--ink-soft); font-size: 0.92rem; }
+
+/* Credentials */
+.credentials__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.credential-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.credential-card__icon { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--teal-tint); color: var(--teal); }
+.credential-card__icon svg { width: 24px; height: 24px; }
+.credential-card h3 { margin: 6px 0 0; font: 600 1.1rem var(--sans); }
+.credential-card p { margin: 0; color: var(--ink-soft); }
+.credential-card__number { font: 600 1.5rem var(--serif) !important; color: var(--ink) !important; letter-spacing: 0.02em; }
+.credential-card .btn { margin-top: auto; }
+.credential-card__list { margin: 0; padding-left: 18px; color: var(--ink-soft); }
+.credential-card__dl { margin: 0; display: grid; gap: 4px; }
+.credential-card__dl dt { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.credential-card__dl dd { margin: 0; color: var(--ink); }
+@media (max-width: 900px) { .credentials__grid { grid-template-columns: 1fr; } }
+
+/* Mobile / tablet booking bar */
+.sticky-cta { display: none; }
+@media (max-width: 1024px) {
+  .sticky-cta {
+    position: fixed; z-index: 95; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px;
+    padding: 10px max(16px, env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right));
+    background: rgba(255, 253, 249, 0.97); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px -18px rgba(15, 28, 36, 0.45);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    transform: translateY(110%); transition: transform 0.3s var(--ease); visibility: hidden;
+  }
+  .sticky-cta.is-visible { transform: none; visibility: visible; }
+  .sticky-cta[hidden] { display: none; }
+  .sticky-cta__price { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; margin-right: auto; }
+  .sticky-cta__price small { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .sticky-cta__price strong { font-size: 1.2rem; color: var(--ink); }
+  .sticky-cta__price em { font-style: normal; font-size: 0.74rem; color: var(--muted); }
+  .sticky-cta__price .sticky-cta__request { font-size: 0.95rem; }
+  .sticky-cta .sticky-cta__chat { display: grid !important; width: 46px; height: 46px; flex: none; }
+  .sticky-cta__go { min-height: 46px; padding: 10px 20px; white-space: nowrap; }
+  /* Room for the bar at the end of the page; the floating chat button steps aside (the bar has one). */
+  body.has-sticky-cta .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  body.has-sticky-cta .wa-float { display: none; }
+  body.has-sticky-cta .cookie { bottom: calc(86px + env(safe-area-inset-bottom)); }
+}
+@media print { .sticky-cta { display: none !important; } }

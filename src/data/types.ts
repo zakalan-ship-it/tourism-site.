@@ -51,6 +51,12 @@ export interface Offer {
   label?: L;
 }
 
+/** A question and answer. Answers may contain simple links. */
+export interface FaqItem {
+  q: L;
+  a: L;
+}
+
 export interface Tour {
   slug: string;
   title: L;
@@ -85,6 +91,8 @@ export interface Tour {
   stops?: { name: L; text: L; image?: ImageKey }[];
   /** Languages the tour is offered in (default: all). E.g. ['zh'] for Chinese-only products. */
   langs?: Lang[];
+  /** Extra questions specific to this tour (shown first in its FAQ). */
+  faq?: FaqItem[];
 }
 
 export type ActivityCategory =
@@ -119,6 +127,8 @@ export interface Activity {
   image: ImageKey;
   offer?: Offer;
   featured?: boolean;
+  /** Extra questions specific to this experience (shown first in its FAQ). */
+  faq?: FaqItem[];
 }
 
 export interface Vehicle {
@@ -148,12 +158,28 @@ export interface TransferRoute {
   prices: Partial<Record<string, number>>;
 }
 
-export interface Testimonial {
+/** Where a review was originally published. 'direct' = sent to us (e-mail, WhatsApp, WeChat) with permission. */
+export type ReviewSource = 'google' | 'tripadvisor' | 'direct';
+
+/** A genuine guest review. See src/data/reviews.ts. */
+export interface Review {
+  /** Name exactly as the guest agreed to show it, e.g. 'Sarah M.' */
   name: string;
-  country: L;
+  /** Guest's country, only if they agreed to show it. */
+  country?: L;
+  /** ISO date the review was written (YYYY-MM-DD). */
+  date: string;
+  rating: 1 | 2 | 3 | 4 | 5;
+  /** Review text. Translate faithfully; keep the original wording in the guest's language. */
   text: L;
-  tour: string; // tour or activity slug
-  rating: number;
+  source: ReviewSource;
+  /** Link to the review on Google / Tripadvisor. */
+  sourceUrl?: string;
+  /** Tour or activity slugs this review is verifiably about. Empty = a review of the company. */
+  products?: string[];
+  /** Guest photo in src/assets/images, shown only with photoConsent: true. */
+  photo?: ImageKey;
+  photoConsent?: boolean;
 }
 
 export interface Inspiration {

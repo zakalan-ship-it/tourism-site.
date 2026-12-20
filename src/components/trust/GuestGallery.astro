@@ -1,0 +1,101 @@
+---
+/**
+ * "Real Journeys" — genuine guest photos with a lightbox (data: src/data/gallery.ts).
+ * Renders nothing until at least one photo has the guest's consent.
+ */
+import Img from '../Img.astro';
+import Icon from '../Icon.astro';
+import { fmt, pick, useTranslations, type Lang } from '../../i18n';
+import { publishedGuestPhotos } from '../../data/gallery';
+import { getDestination } from '../../data/destinations';
+import { tours } from '../../data/tours';
+import { activities } from '../../data/activities';
+
+interface Props { lang: Lang; limit?: number }
+const { lang, limit = 12 } = Astro.props;
+const t = useTranslations(lang).trust;
+const photos = publishedGuestPhotos().slice(0, limit);
+const meta = photos.map((p) => {
+  const product = p.product ? (tours.find((x) => x.slug === p.product) ?? activities.find((x) => x.slug === p.product)) : undefined;
+  return [p.destination ? pick(getDestination(p.destination)?.name, lang) : '', product ? pick(product.title, lang) : '', p.country ? pick(p.country, lang) : ''].filter(Boolean).join(' · ');
+});
+---
+{photos.length > 0 && (
+  <section class="section guest-gallery" aria-labelledby="gg-title" data-lightbox>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">{t.galleryEyebrow}</span>
+          <h2 id="gg-title">{t.galleryTitle}</h2>
+          <p class="lead">{t.galleryLead}</p>
+        </div>
+      </div>
+      <ul class="guest-gallery__grid" role="list">
+        {photos.map((p, i) => (
+          <li>
+            <button type="button" class="guest-gallery__item" data-lightbox-index={i} aria-label={`${t.galleryOpen}: ${pick(p.alt, lang)}`}>
+              <Img image={p.image} alt={pick(p.alt, lang)} sizes="(max-width: 600px) 50vw, 300px" widths={[300, 600, 900]} />
+              {meta[i] && <span class="guest-gallery__meta">{meta[i]}</span>}
+            </button>
+            <template data-lightbox-full>
+              <figure>
+                <Img image={p.image} alt={pick(p.alt, lang)} sizes="90vw" widths={[900, 1400, 2000]} quality={85} eager />
+                <figcaption>
+                  {meta[i] && <strong>{meta[i]}</strong>}
+                  {p.comment && <span>“{pick(p.comment, lang)}”</span>}
+                </figcaption>
+              </figure>
+            </template>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <dialog class="lightbox" aria-label={t.galleryTitle} data-lightbox-dialog data-count-label={t.galleryCount}>
+      <div class="lightbox__stage" data-lightbox-stage></div>
+      <p class="lightbox__count" data-lightbox-count aria-live="polite"></p>
+      <button type="button" class="lightbox__btn lightbox__close" data-lightbox-close aria-label={t.galleryClose}><Icon name="x" /></button>
+      {photos.length > 1 && (
+        <>
+          <button type="button" class="lightbox__btn lightbox__prev" data-lightbox-prev aria-label={t.galleryPrev}><Icon name="arrow-left" /></button>
+          <button type="button" class="lightbox__btn lightbox__next" data-lightbox-next aria-label={t.galleryNext}><Icon name="arrow-right" /></button>
+        </>
+      )}
+    </dialog>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((root) => {
+    const dialog = root.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
+    const stage = root.querySelector<HTMLElement>('[data-lightbox-stage]');
+    const count = root.querySelector<HTMLElement>('[data-lightbox-count]');
+    const items = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-lightbox-index]'));
+    const tpl = Array.from(root.querySelectorAll<HTMLTemplateElement>('template[data-lightbox-full]'));
+    if (!dialog || !stage || !items.length) return;
+    let index = 0;
+    let opener: HTMLElement | null = null;
+    const show = (i: number) => {
+      index = (i + tpl.length) % tpl.length;
+      stage.replaceChildren(tpl[index].content.cloneNode(true));
+      if (count) count.textContent = (dialog.dataset.countLabel ?? '').replace('{i}', String(index + 1)).replace('{n}', String(tpl.length));
+    };
+    items.forEach((b, i) => b.addEventListener('click', () => { opener = b; show(i); dialog.showModal(); }));
+    root.querySelector('[data-lightbox-close]')?.addEventListener('click', () => dialog.close());
+    root.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => show(index - 1));
+    root.querySelector('[data-lightbox-next]')?.addEventListener('click', () => show(index + 1));
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    let x0: number | null = null;
+    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    dialog.addEventListener('close', () => opener?.focus());
+  });
+</script>

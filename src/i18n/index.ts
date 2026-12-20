@@ -17,7 +17,7 @@ export function fmt(template: string, vars: Record<string, string | number> = {}
 }
 
 /** Base path the site is served from ('' at a domain root, '/tourism-site.' on GitHub Pages). */
-export const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+export const base = (import.meta.env?.BASE_URL ?? '/').replace(/\/+$/, '');
 
 /** Prefix a root-relative path with the base path: asset('/favicon-32.png'). */
 export const asset = (path: string) => `${base}${path}`;
@@ -99,4 +99,10 @@ export function minutesLabel(lang: Lang, m: number) {
   const h = Math.floor(m / 60), r = m % 60;
   if (lang === 'zh') return h ? `${h}小时${r ? `${r}分钟` : ''}` : `${m}分钟`;
   return h ? `${h} h${r ? ` ${r} min` : ''}` : `${m} min`;
+}
+
+/** Pre-filled WhatsApp message: names the tour or service and the page the visitor is on. */
+export function waMessage(lang: Lang, name?: string, pageUrl?: string) {
+  const t = useTranslations(lang).trust;
+  return [name ? fmt(t.waTour, { name }) : t.waGeneral, pageUrl ? fmt(t.waPage, { url: pageUrl }) : ''].filter(Boolean).join('\n');
 }

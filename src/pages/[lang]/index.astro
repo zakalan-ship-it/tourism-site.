@@ -13,7 +13,12 @@ import { destinations } from '../../data/destinations';
 import { tours, toursFor } from '../../data/tours';
 import { activities } from '../../data/activities';
 import { vehicles } from '../../data/transfers';
-import { testimonials, inspiration } from '../../data/content';
+import { inspiration } from '../../data/content';
+import BookingSteps from '../../components/trust/BookingSteps.astro';
+import ReviewsSection from '../../components/trust/ReviewsSection.astro';
+import GuestGallery from '../../components/trust/GuestGallery.astro';
+import Faq from '../../components/trust/Faq.astro';
+import { generalFaqFor } from '../../data/faq';
 import { guides } from '../../data/guides';
 import GuideCard from '../../components/GuideCard.astro';
 
@@ -42,8 +47,14 @@ const trustIcons = ['award', 'bag', 'users', 'route'];
 // Chinese visitors meet their Chinese-speaking guide first.
 const orderedGuides = lang === 'zh' ? [...guides].reverse() : guides;
 const whyIcons = ['pin', 'globe', 'route', 'briefcase'];
+const faqItems = generalFaqFor(lang);
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
+};
 ---
-<BaseLayout lang={lang} title={t.meta.homeTitle} description={t.meta.homeDescription} overlayHeader>
+<BaseLayout lang={lang} title={t.meta.homeTitle} description={t.meta.homeDescription} overlayHeader jsonLd={faqLd}>
   <!-- Hero slider -->
   <section class="hero" data-slider aria-roledescription="carousel" aria-label={h.heroEyebrow}>
     <div class="hero__slides">
@@ -293,34 +304,15 @@ const whyIcons = ['pin', 'globe', 'route', 'briefcase'];
     </div>
   </section>
 
-  <!-- Testimonials (shown only when real reviews are added in src/data/content.ts) -->
-  {testimonials.length > 0 && (
-  <section class="section section--paper" aria-labelledby="test-title">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">{h.testimonialsEyebrow}</span>
-          <h2 id="test-title">{h.testimonialsTitle}</h2>
-        </div>
-      </div>
-      <div class="grid grid--3">
-        {testimonials.map((q) => {
-          const tour = tours.find((x) => x.slug === q.tour);
-          return (
-            <figure class="quote-card reveal" style="margin:0">
-              <div class="quote-card__stars" aria-label={`${q.rating}/5`}>{'★'.repeat(q.rating)}</div>
-              <blockquote>“{pick(q.text, lang)}”</blockquote>
-              <footer>
-                <span class="quote-card__avatar" aria-hidden="true">{q.name.charAt(0)}</span>
-                <figcaption><strong>{q.name}</strong><span>{pick(q.country, lang)}{tour && <> · {pick(tour.title, lang)}</>}</span></figcaption>
-              </footer>
-            </figure>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-  )}
+  <!-- Booking process -->
+  <BookingSteps lang={lang} />
+
+  <!-- Reviews and guest photos: hidden until genuine content is added (src/data/reviews.ts, src/data/gallery.ts) -->
+  <ReviewsSection lang={lang} />
+  <GuestGallery lang={lang} />
+
+  <!-- FAQ -->
+  <Faq items={faqItems} title={t.trust.faqTitle} eyebrow={t.trust.faqEyebrow} id="faq" />
 
   <!-- Inspiration -->
   <section class="section" aria-labelledby="insp-title">

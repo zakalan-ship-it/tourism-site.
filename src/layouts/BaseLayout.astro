@@ -12,7 +12,7 @@ import '@fontsource/cormorant-garamond/500-italic.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { asset, languages, langs, switchLangPath, url, useTranslations, type Lang } from '../i18n';
+import { asset, languages, langs, switchLangPath, url, useTranslations, type Lang, waMessage } from '../i18n';
 import { site } from '../config/site';
 import { getImage } from '../data/images';
 import { getImage as getAstroImage } from 'astro:assets';
@@ -27,8 +27,10 @@ interface Props {
   noindex?: boolean;
   /** Languages this page exists in (default: all). Used for hreflang and the language switcher. */
   availableLangs?: Lang[];
+  /** Product or service name for the floating WhatsApp button's pre-filled message. */
+  chatName?: string;
 }
-const { lang, title, description, image, overlayHeader = false, jsonLd, noindex = false, availableLangs = langs } = Astro.props;
+const { lang, title, description, image, overlayHeader = false, jsonLd, noindex = false, availableLangs = langs, chatName } = Astro.props;
 const t = useTranslations(lang);
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site ?? site.url).href;
@@ -123,7 +125,7 @@ const clientI18n = {
     </main>
     <Footer lang={lang} availableLangs={availableLangs} />
 
-    <ChatButton lang={lang} variant="float" />
+    <ChatButton lang={lang} variant="float" text={waMessage(lang, chatName, canonical)} />
     {lang === 'zh' && <WeChatDialog lang={lang} />}
 
     <div class="cookie" role="dialog" aria-live="polite" aria-label={t.footer.cookieSettings} data-cookie hidden>

@@ -1,13 +1,4 @@
-import type { Inspiration, Testimonial } from './types';
-
-/**
- * Real guest reviews only (with the guest's permission). Each review shows on the homepage;
- * the section is hidden while this list is empty.
- * Example:
- * { name: 'Sarah M.', country: { en: 'United Kingdom', zh: '英国' }, tour: 'grand-turkiye-11-days', rating: 5,
- *   text: { en: '…', zh: '…' } },
- */
-export const testimonials: Testimonial[] = [];
+import type { Inspiration } from './types';
 
 export const inspiration: Inspiration[] = [
   {

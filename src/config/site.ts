@@ -31,6 +31,32 @@ export const site = {
   /** TÜRSAB travel-agency licence, e.g. 'A-0000'. Shown in the footer and on Our Story when filled in. */
   licence: '18365',
   /**
+   * Company credentials for the "Credentials" section on Our Story. Empty = not shown.
+   * Only fill in values that appear on your official documents.
+   */
+  company: {
+    /** Registered trade title, e.g. '… Turizm Seyahat Acentası Ltd. Şti.' */
+    tradeTitle: '',
+    taxOffice: '',
+    taxNumber: '',
+    mersis: '',
+    /** TÜRSAB licence group, e.g. 'A'. Shown next to the licence number when filled in. */
+    tursabGroup: '',
+    /** Where visitors can check the licence. TÜRSAB's agency search lives on this site. */
+    tursabVerifyUrl: 'https://www.tursab.org.tr/',
+  },
+
+  /**
+   * Review platforms. Rating and count are shown ONLY when all three of profileUrl, rating and count
+   * are filled in, and must be copied from the live platform page (update them when they change).
+   * Individual reviews live in src/data/reviews.ts.
+   */
+  reviews: {
+    google: { profileUrl: '', rating: null as number | null, count: null as number | null },
+    tripadvisor: { profileUrl: '', rating: null as number | null, count: null as number | null },
+  },
+
+  /**
    * Search engine verification codes: paste only the content="…" value of the meta tag
    * that Google Search Console / Bing Webmaster Tools gives you (HTML tag method).
    */
