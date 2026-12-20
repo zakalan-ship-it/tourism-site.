@@ -175,6 +175,7 @@ export const photoTours: Tour[] = [
       { en: '40+ edited photos, delivered online', zh: '40张以上精修照片，在线交付' },
     ],
     excluded: [{ en: 'Makeup and hair (about $60, optional)', zh: '化妆造型（约60美元，自选）' }, { en: 'Hotel transfer (we can add it)', zh: '酒店接送（可另加）' }, 'guideTips'],
+    // VERIFY-PROMISE: free rescheduling in rain not yet confirmed with the photographer. See docs/05-cancellation-policy-draft.md.
     important: [delivery, { en: 'Price for up to 4 people in the photos. In rain we move the shoot to another day at no cost.', zh: '价格含最多4人出镜。如遇下雨可免费改期。' }],
   },
   {

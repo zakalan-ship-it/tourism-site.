@@ -26,6 +26,7 @@ export const pamukkaleAntalyaActivities: Activity[] = [
     includes: ['hotelPickup', 'flightCertificate', 'insurance', { en: 'Light breakfast and a celebration drink', zh: '简单早餐与庆祝饮品' }],
     meetingPoint: pam,
     goodToKnow: [
+      // VERIFY-BALLOON-REFUND: refund/rebooking promise not yet confirmed with balloon suppliers. Do not copy or extend; see docs/05-cancellation-policy-draft.md.
       { en: 'Flights depend on the weather and are confirmed the evening before. Cancelled flights are fully refunded.', zh: '飞行视天气而定，于前一晚确认。航班取消将全额退款。' },
       { en: 'Not suitable for children under 6 or during pregnancy.', zh: '不适合6岁以下儿童或孕妇。' },
     ],

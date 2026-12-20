@@ -163,6 +163,7 @@ export const hubs: Record<string, Hub> = {
     ],
     tips: [
       { en: 'Book the balloon for your first morning. If it is cancelled, you can try again the next day.', zh: '把热气球订在第一天清晨。若被取消，第二天还能再试。' },
+      // VERIFY-BALLOON-REFUND: refund/rebooking promise not yet confirmed with balloon suppliers. Do not copy or extend; see docs/05-cancellation-policy-draft.md.
       { en: 'Flights are confirmed the evening before, and cancelled flights are fully refunded.', zh: '是否起飞于前一晚确认，航班取消将全额退款。' },
       { en: 'The Red Tour covers the north (Göreme, Uçhisar, Paşabağ, Avanos); the Green Tour covers the south (an underground city, Ihlara Valley, Selime).', zh: '红线游览北部（格雷梅、乌奇希萨、帕夏巴、阿瓦诺斯）；绿线游览南部（地下城、伊赫拉拉山谷、塞利梅）。' },
       { en: 'Wear shoes with grip: valley paths are dusty and the underground cities have low, steep passages.', zh: '请穿防滑鞋：山谷小路尘土多，地下城通道低矮陡峭。' },
@@ -170,6 +171,7 @@ export const hubs: Record<string, Hub> = {
     faq: [
       { q: { en: 'Red Tour or Green Tour: which is better?', zh: '红线和绿线哪个更好？' }, a: { en: 'Do both if you can. With only one day, choose the Red Tour for the classic fairy chimneys, or the Green Tour for the underground city and the Ihlara Valley walk.', zh: '有时间最好两条都去。如果只有一天，想看经典精灵烟囱选红线，想看地下城和伊赫拉拉峡谷徒步选绿线。' } },
       { q: { en: 'Should I fly to Kayseri or Nevşehir?', zh: '应该飞开塞利还是内夫谢希尔？' }, a: { en: 'Kayseri has more flights; Nevşehir is a little closer. Choose by flight time, then book the matching airport transfer.', zh: '开塞利航班更多，内夫谢希尔稍近一些。按航班时间选择，再预订对应的机场接送。' } },
+      // VERIFY-BALLOON-REFUND: refund/rebooking promise not yet confirmed with balloon suppliers. Do not copy or extend; see docs/05-cancellation-policy-draft.md.
       { q: { en: 'What happens if my balloon flight is cancelled?', zh: '热气球取消了怎么办？' }, a: { en: 'You get a full refund, or we move you to the next morning if you are still here. That is why we recommend two or more nights.', zh: '全额退款；如果您还在当地，我们会改到第二天清晨。所以我们建议至少住两晚。' } },
       { q: { en: 'How many days do you need in Cappadocia?', zh: '卡帕多奇亚需要玩几天？' }, a: { en: 'Two nights is the minimum for a balloon and both tours; three nights gives a spare balloon morning.', zh: '至少两晚才能安排热气球和两条线路；三晚则多出一个备用的热气球清晨。' } },
       { q: { en: 'Can I visit Cappadocia from Istanbul?', zh: '可以从伊斯坦布尔去卡帕多奇亚吗？' }, a: { en: 'Yes. Our fly-in tours include the flights from Istanbul, airport transfers, hotels and guided days.', zh: '可以。我们的飞机往返行程包含伊斯坦布尔往返航班、机场接送、酒店和导游游览。' } },

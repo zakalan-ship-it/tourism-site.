@@ -13,6 +13,25 @@ Until then, product pages only say: "Cancellation conditions depend on the servi
 They are written in your personal offer, so you can read them before you confirm anything."
 This matches the current Terms & Conditions.
 
+**Complete review document (decision sheet, supplier checks, flagged live statements, full EN + ZH text):**
+`docs/review/WellXplore_Cancellation_Policy_Draft_for_Review.pdf` (and `.docx` for notes).
+Regenerate it after editing the draft:
+
+```bash
+npx esbuild src/i18n/pages/cancellation.ts --bundle --platform=node --format=esm --outfile=/tmp/c.mjs
+node -e "import('/tmp/c.mjs').then(m=>require('fs').writeFileSync('/tmp/c.json',JSON.stringify({c:m.cancellation,s:m.cancelSummary})))"
+python3 scripts/build-policy-review.py /tmp/c.json docs/review/WellXplore_Cancellation_Policy_Draft_for_Review.docx
+soffice --headless --convert-to pdf --outdir docs/review docs/review/WellXplore_Cancellation_Policy_Draft_for_Review.docx
+```
+
+## Balloon refund statements already live (flagged, wording unchanged)
+
+Statements promising a full refund for weather-cancelled balloon flights were on the site before this
+policy work. They are **not changed and not extended** until the balloon suppliers confirm their terms.
+Each is marked in the code with `VERIFY-BALLOON-REFUND` (the photo-tour rain promise with `VERIFY-PROMISE`).
+List them with `npm run list:verify`. After supplier confirmation, update them all in one change
+(both languages) and remove the markers.
+
 ## Short summaries shown on product pages
 
 | Kind | Proposed line |
