@@ -14,7 +14,7 @@ starts from here.
 | JavaScript | Small vanilla TypeScript modules in `src/scripts/`; no framework on the client. |
 | Forms | Web3Forms (`site.forms.web3formsKey`), sent to mesutercan88@hotmail.com. No payment on the site. |
 | Live address | https://zakalan-ship-it.github.io/tourism-site./ (GitHub Pages, `gh-pages` branch). |
-| Production domain | www.wellxplore.com, prepared but **not switched** (see `docs/04-domain-launch.md`). |
+| Production domain | Future: `https://wellxplore.com` (no www; www redirects to it). Not activated; the site is still in development (see `docs/04-domain-launch.md`). |
 | Source | Branch `wellxplore-website`; every commit is also pushed to `main`. |
 
 ## 2. Folder map
