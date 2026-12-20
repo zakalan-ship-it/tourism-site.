@@ -43,6 +43,7 @@ for t in d.tables:
     if n == 3 and head[0] in ('No', 'No.'): w = [1.3, 9.6, 6.5]
     elif n == 2: w = [6.4, 11.0] if head[0] else [5, 12.4]
     elif n == 6: w = [4.4, 2.4, 3.2, 3.0, 2.2, 2.2]
+    elif n == 4 and head[0] in ('No', 'No.'): w = [1.1, 6.4, 4.2, 5.7]
     elif n == 4 and head[0] == 'Question': w = [5.6, 3.9, 3.9, 4.0]
     elif n == 3: w = [3.6, 6.9, 6.9]
     elif n == 4: w = [4.4, 4.4, 4.3, 4.3]
