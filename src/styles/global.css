@@ -726,7 +726,7 @@ textarea.input { min-height: 120px; resize: vertical; }
 .wa-float { position: fixed; z-index: 90; right: 20px; bottom: 84px; /* clears Netlify's 64px corner badge */ width: 58px; height: 58px; border-radius: 50%; background: #137a3d; color: #fff; display: grid; place-items: center; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.4); transition: transform 0.25s var(--ease); }
 .wa-float:hover { transform: scale(1.05); }
 .wa-float svg { width: 30px; height: 30px; flex: none; }
-.wa-float:has(.wa-float__label) { width: auto; display: flex; gap: 10px; padding: 0 22px 0 16px; border-radius: 999px; }
+.wa-float:has(.wa-float__label) { width: auto; display: flex; text-decoration: none; gap: 10px; padding: 0 22px 0 16px; border-radius: 999px; }
 .wa-float__label { font-weight: 600; font-size: 0.98rem; white-space: nowrap; }
 .cookie { position: fixed; z-index: 120; left: 20px; bottom: 20px; max-width: 440px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow); font-size: 0.88rem; }
 .cookie[hidden] { display: none; }
