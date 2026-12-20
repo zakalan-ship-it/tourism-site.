@@ -70,6 +70,7 @@ const en = {
     whatsapp: 'WhatsApp',
     chatWhatsapp: 'Chat on WhatsApp',
     chatWechat: 'Chat on WeChat',
+    talkToGuide: 'Talk to your guide',
     callUs: 'Call us',
     emailUs: 'E-mail us',
     save: 'Save {n}%',

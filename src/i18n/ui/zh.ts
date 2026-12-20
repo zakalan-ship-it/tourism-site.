@@ -72,6 +72,7 @@ const zh: UI = {
     whatsapp: 'WhatsApp',
     chatWhatsapp: '通过 WhatsApp 咨询',
     chatWechat: '微信咨询',
+    talkToGuide: '和您的导游聊聊',
     callUs: '致电我们',
     emailUs: '发送邮件',
     save: '立省{n}%',

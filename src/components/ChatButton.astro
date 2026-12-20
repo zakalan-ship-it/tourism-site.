@@ -26,13 +26,14 @@ const cls = {
   link: extra,
 }[variant];
 const showLabel = variant === 'button' || variant === 'link';
+const floatLabel = variant === 'float' ? t.common.talkToGuide : '';
 ---
 {wechat ? (
-  <button type="button" class={cls} data-wechat-open aria-haspopup="dialog" aria-label={showLabel ? undefined : label}>
-    <Icon name={icon} />{showLabel && label}
+  <button type="button" class={cls} data-wechat-open aria-haspopup="dialog" aria-label={showLabel ? undefined : floatLabel ? `${floatLabel} – ${label}` : label}>
+    <Icon name={icon} />{showLabel && label}{floatLabel && <span class="wa-float__label" aria-hidden="true">{floatLabel}</span>}
   </button>
 ) : (
-  <a class={cls} href={whatsappLink(text)} target="_blank" rel="noopener" aria-label={showLabel ? undefined : label}>
-    <Icon name={icon} />{showLabel && label}
+  <a class={cls} href={whatsappLink(text)} target="_blank" rel="noopener" aria-label={showLabel ? undefined : floatLabel ? `${floatLabel} – ${label}` : label}>
+    <Icon name={icon} />{showLabel && label}{floatLabel && <span class="wa-float__label" aria-hidden="true">{floatLabel}</span>}
   </a>
 )}
