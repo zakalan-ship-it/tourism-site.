@@ -15,7 +15,7 @@ subtitle: "WellXplore · Phase 2, Wave 1 · December 2026 · for your review · 
 | Tours priced "per group" | 78 (73 for up to 6 guests, 5 photo shoots for up to 4) |
 | …of which include hotels in a per-group price | 5 |
 | "Guaranteed departures" statements | 115 tour pages + the homepage |
-| Discounted offers advertised on unconfirmed prices | 3 |
+| Discounted offers advertised on unconfirmed prices | 4 (3 tours, 1 experience) |
 | Other commercial claims to confirm | 30 (14 × P1, 13 × P2, 3 × P3) |
 
 All details, with a yellow column for your answers, are in
@@ -23,7 +23,7 @@ All details, with a yellow column for your answers, are in
 
 # 2. Suggested review order
 
-1. **Offers sheet (3 rows).** These are the most sensitive, because a "was / now" saving is shown on an unconfirmed price.
+1. **Offers sheet (4 rows).** These are the most sensitive, because a "was / now" saving is shown on an unconfirmed price.
 2. **Tours sheet, P1 rows (34).** These are featured on the homepage, discounted, or WellXplore rates to re-confirm.
 3. **Claims sheet, P1 (14).**
 4. **Departures sheet.** Answer the 16 small-group tours and the homepage line first. The 97 private tours probably share one answer.
@@ -37,13 +37,13 @@ You don't need to price everything at once. Any product you mark **Custom quotat
 | No. | Claim (as shown today) | Where | Why it needs your confirmation |
 | --- | --- | --- | --- |
 | 1 | All "from" prices | 158 product pages, transfers, cards, search | None confirmed; most are placeholders. |
-| 2 | Discounts: −10% Istanbul highlights 4 days, −12% Grand Türkiye 11 days ("Early booking"), −15% Cappadocia escape 3 days ("Winter special") | Tour pages, cards, offers page, homepage | The saving is calculated from an unconfirmed original price. |
+| 2 | Discounts: −10% Istanbul highlights 4 days, −12% Grand Türkiye 11 days ("Early booking"), −15% Cappadocia escape 3 days ("Winter special"), −20% Bosphorus sunset cruise (experience) | Tour pages, cards, offers page, homepage | The saving is calculated from an unconfirmed original price. |
 | 3 | "Clear 'from' prices, written inclusions and no forced shopping" | Homepage | True only once prices are confirmed. |
 | 4 | "Guaranteed departures from 8 December 2026 to 31 December 2027" + homepage "Guaranteed departures with hand-picked hotels, licensed guides and transfers included" | All 115 tour pages, homepage | 97 tours are private (available on request); 16 small-group tours depend on a minimum number of guests. The homepage line also implies every tour includes hotels and transfers. |
 | 5 | Balloon "fully refunded" / "full refund" / "refund or rebook" | 17 tours, 5 experiences, Cappadocia guide | Already flagged; waiting for the operators' written answers. |
 | 6 | Photo shoot "In rain we move the shoot to another day at no cost" | 1 tour | Already flagged; waiting for the photographer's answer. |
 | 7 | "Private and small-group tours across Türkiye … led by us in person" | Site description in search results, footer, homepage | 76 of 115 tours say partner guides, drivers or photographers run them. |
-| 8 | "Led in person by Mesut or Özlem … Both guide in English and 中文" | 39 Istanbul-based tours (automatic default text) | Includes day trips (Bursa, Edirne, Gallipoli), Gallipoli & Troy 2 days, and **Istanbul & Cappadocia 6 days and Cappadocia Escape 3 days, which include Cappadocia days**. Please confirm that you personally lead each one. |
+| 8 | "Led in person by Mesut or Özlem … Both guide in English and 中文" | 39 tours without their own guide note (automatic default text) | 9 of them go outside Istanbul, including **Grand Türkiye 11 days, Aegean History 7 days, Antalya & the Turquoise Coast 5 days, Istanbul & Cappadocia 6 days and Cappadocia Escape 3 days**. Please confirm that you personally lead each one. |
 | 9 | "Entrance fees for sites in the itinerary" included | 26 tours, 2 experiences | Low prices that include tickets (Red Tour $60, Hagia Sophia walk $60, Topkapı $80) may not cover current ticket costs. |
 | 10 | Domestic flights included | 20 tours | Airfares change by date, so a fixed "from" price needs a rule. |
 | 11 | Per-group price for tours that include hotels | 5 tours | Hotel cost depends on the number of guests. |
