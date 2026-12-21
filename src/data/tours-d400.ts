@@ -8,8 +8,8 @@ import type { Tour } from './types';
  */
 const year = { from: '2026-12-08', to: '2027-12-31' };
 const ledBy: L = {
-  en: 'Run with our trusted partner drivers and licensed guides on the Antalya coast, chosen and briefed by Mesut and Özlem. Chinese-speaking guides on request.',
-  zh: '由我们在安塔利亚海岸信赖的合作司机与持证导游执行，由Mesut和Özlem亲自挑选并交代行程。可按需安排中文导游。',
+  en: 'Designed by Mesut and Özlem. Depending on their availability, they guide this tour themselves; otherwise a licensed WellXplore guide does. All guide in English and 中文. Driving on the Antalya coast is with our trusted partner drivers.',
+  zh: '行程由 Özlem 和 Mesut 亲自设计。视档期而定，由他们亲自带团，否则由 WellXplore 持证导游带领。所有导游都能用中文和英语讲解。安塔利亚海岸段由我们信赖的合作司机驾驶。',
 };
 const d400: L = {
   en: 'About the D400: the road between Antalya and Fethiye runs along cliffs above the sea for more than 200 km and is often called one of the most beautiful coastal drives in the world. We stop wherever you want a photo — that is the point of a private car.',

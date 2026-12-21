@@ -85,7 +85,7 @@ export interface Tour {
   gallery?: ImageKey[];
   offer?: Offer;
   featured?: boolean;
-  /** Who guides this tour, if not Mesut or Özlem in person (e.g. partner guides in Cappadocia). */
+  /** Who guides this tour, when it differs from the default founders / WellXplore guide line. */
   ledBy?: L;
   /** Named stops shown as picture cards (e.g. the photo tour). image only where we have a real photo of that place. */
   stops?: { name: L; text: L; image?: ImageKey }[];

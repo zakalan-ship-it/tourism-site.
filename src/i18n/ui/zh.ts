@@ -182,7 +182,7 @@ const zh: UI = {
     offersText: '精选团期限时优惠。',
     cappadociaEyebrow: '卡帕多奇亚',
     cappadociaTitle: '精灵烟囱、岩洞教堂与漫天热气球',
-    cappadociaText: '小团红线、绿线一日游，专属导游私人行程，以及日出热气球飞行——与常驻卡帕多奇亚的持证合作伙伴共同运营。',
+    cappadociaText: '小团红线、绿线一日游，专属导游私人行程，以及日出热气球飞行。线路由 WellXplore 持证导游带领，热气球由持证热气球公司运营。',
     cappadociaCta: '全部卡帕多奇亚线路',
     istanbulEyebrow: '伊斯坦布尔体验',
     istanbulTitle: '一座城，两大洲，说不完的故事',

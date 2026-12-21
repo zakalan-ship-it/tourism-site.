@@ -180,7 +180,7 @@ const en = {
     offersText: 'Limited-time savings on selected departures.',
     cappadociaEyebrow: 'Cappadocia',
     cappadociaTitle: 'Fairy chimneys, cave churches and a sky full of balloons',
-    cappadociaText: 'Small-group Red and Green tours, a private day with your own guide, and sunrise balloon flights — run with trusted licensed partners who live in Cappadocia.',
+    cappadociaText: 'Small-group Red and Green tours, a private day with your own guide, and sunrise balloon flights. Tours are guided by licensed WellXplore guides; balloon flights are run by licensed balloon companies.',
     cappadociaCta: 'All Cappadocia tours',
     istanbulEyebrow: 'Istanbul experiences',
     istanbulTitle: 'One city, two continents, endless stories',

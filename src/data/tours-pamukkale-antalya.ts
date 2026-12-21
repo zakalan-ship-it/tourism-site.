@@ -2,19 +2,11 @@ import type { L } from '../i18n/languages';
 import type { Tour } from './types';
 
 /**
- * Pamukkale and Antalya (Turquoise Coast) tours, run with licensed partner guides in the region.
+ * Pamukkale and Antalya (Turquoise Coast) tours.
  * PRICES ARE PLACEHOLDERS based on 2026 market rates — private tours are for the whole party (up to 6),
  * small-group and fly-in tours are per person. Replace them with your partners' rates.
  */
 const year = { from: '2026-12-08', to: '2027-12-31' };
-const pamLed: L = {
-  en: 'Guided by our licensed partner guides in Pamukkale and Denizli, chosen and briefed by Mesut and Özlem.',
-  zh: '由我们在棉花堡和代尼兹利的持证合作导游带领，导游由Mesut和Özlem亲自挑选并交代行程。',
-};
-const antLed: L = {
-  en: 'Guided by our licensed partner guides on the Antalya coast, chosen and briefed by Mesut and Özlem.',
-  zh: '由我们在安塔利亚海岸的持证合作导游带领，导游由Mesut和Özlem亲自挑选并交代行程。',
-};
 const pamPickup: L = { en: 'Pickup from hotels in Pamukkale, Karahayıt and Denizli', zh: '棉花堡、卡拉哈耶特和代尼兹利酒店接送' };
 const antPickup: L = { en: 'Pickup from hotels in Antalya city, Lara and Konyaaltı', zh: '安塔利亚市区、拉拉和科尼亚阿尔特酒店接送' };
 const resortPickup: L = {
@@ -54,7 +46,6 @@ export const pamukkaleTours: Tour[] = [
     departures: year,
     image: 'hierapolis-theatre-aerial',
     gallery: ['hierapolis'],
-    ledBy: pamLed,
     title: { en: 'Pamukkale & Hierapolis Private Day Tour', zh: '棉花堡与希拉波利斯古城私人一日游' },
     summary: {
       en: 'The white travertine terraces of Pamukkale and the Roman spa city of Hierapolis above them, with your own guide and car — at your pace, away from the coach crowds.',
@@ -96,7 +87,6 @@ export const pamukkaleTours: Tour[] = [
     departures: year,
     image: 'laodicea-colonnaded-street',
     gallery: ['pamukkale'],
-    ledBy: pamLed,
     title: { en: 'Pamukkale & Laodicea Private Day Tour', zh: '棉花堡与老底嘉古城私人一日游' },
     summary: {
       en: 'Pamukkale and Hierapolis plus Laodicea, one of the Seven Churches of Revelation — a full day with your own guide and car.',
@@ -137,7 +127,6 @@ export const pamukkaleTours: Tour[] = [
     departures: year,
     image: 'pamukkale-balloons-terraces',
     gallery: ['hierapolis'],
-    ledBy: pamLed,
     title: { en: 'Pamukkale Hot Air Balloon Flight & Hierapolis Tour', zh: '棉花堡日出热气球与希拉波利斯古城游' },
     summary: {
       en: 'Fly over the white terraces at sunrise, then a guided walk through Hierapolis and down the travertines — the best of Pamukkale in one morning.',
@@ -178,7 +167,6 @@ export const pamukkaleTours: Tour[] = [
     destinations: ['pamukkale'],
     departures: year,
     image: 'pamukkale-travertine-walkers',
-    ledBy: pamLed,
     title: { en: 'Pamukkale & Hierapolis Small-Group Tour with Lunch', zh: '棉花堡与希拉波利斯小团游（含午餐）' },
     summary: {
       en: 'A guided small-group day at the travertines and Hierapolis for travellers on a budget — lunch included, at most 14 people.',
@@ -219,7 +207,6 @@ export const pamukkaleTours: Tour[] = [
     destinations: ['pamukkale'],
     departures: year,
     image: 'pamukkale-sunset-terraces',
-    ledBy: pamLed,
     title: { en: 'Pamukkale Sunset Tour: Travertines & Hierapolis at Golden Hour', zh: '棉花堡日落之旅：黄金时刻的梯田与古城' },
     summary: {
       en: 'Visit in the late afternoon when the day-trippers have left and watch the sun set over the white terraces — the best light for photos.',
@@ -260,7 +247,6 @@ export const pamukkaleTours: Tour[] = [
     departures: year,
     image: 'aphrodisias-tetrapylon',
     gallery: ['pamukkale'],
-    ledBy: pamLed,
     title: { en: 'Aphrodisias & Pamukkale Private Day Tour', zh: '阿佛洛狄西亚与棉花堡私人一日游' },
     summary: {
       en: 'The marble city of Aphrodite, a UNESCO site with one of the finest stadiums of the ancient world, combined with Pamukkale.',
@@ -301,7 +287,6 @@ export const pamukkaleTours: Tour[] = [
     destinations: ['pamukkale'],
     departures: year,
     image: 'salda-lake',
-    ledBy: pamLed,
     title: { en: 'Salda Lake & Kaklık Cave Private Tour from Pamukkale', zh: '从棉花堡出发：萨尔达湖与卡克勒克溶洞私人游' },
     summary: {
       en: 'The “Maldives of Türkiye” — a turquoise crater lake with white beaches — and Kaklık Cave, an underground Pamukkale, in one day.',
@@ -343,7 +328,6 @@ export const pamukkaleTours: Tour[] = [
     departures: year,
     image: 'pamukkale-travertine-pools',
     gallery: ['hierapolis'],
-    ledBy: pamLed,
     title: { en: 'Pamukkale Day Trip from Istanbul by Plane', zh: '从伊斯坦布尔乘飞机棉花堡一日游' },
     summary: {
       en: 'Morning flight to Denizli, a private tour of Pamukkale and Hierapolis, and the evening flight back to Istanbul — return flights included.',
@@ -386,7 +370,6 @@ export const pamukkaleTours: Tour[] = [
     departures: year,
     image: 'pamukkale-balloons-sunrise',
     gallery: ['hierapolis'],
-    ledBy: pamLed,
     title: { en: 'Pamukkale 2-Day Tour from Istanbul by Plane, with a Thermal Hotel', zh: '从伊斯坦布尔乘飞机棉花堡两日游（含温泉酒店）' },
     summary: {
       en: 'Fly to Denizli, see Pamukkale at sunset and again in the quiet morning, with a night in a thermal spa hotel and Laodicea on day two.',
@@ -438,7 +421,6 @@ export const pamukkaleTours: Tour[] = [
     departures: year,
     image: 'pamukkale-terraces-walkers',
     gallery: ['hierapolis'],
-    ledBy: antLed,
     title: { en: 'Full-Day Private Pamukkale Tour from Antalya', zh: '从安塔利亚出发棉花堡私人一日游' },
     summary: {
       en: 'Leave the beach for a day: a private car over the Taurus Mountains to Pamukkale and Hierapolis, and back to your Antalya hotel in the evening.',
@@ -478,7 +460,6 @@ export const pamukkaleTours: Tour[] = [
     destinations: ['izmir', 'pamukkale'],
     departures: year,
     image: 'hierapolis-theatre-stage',
-    ledBy: pamLed,
     title: { en: 'Private Pamukkale Day Tour from İzmir, Kuşadası or Selçuk', zh: '从伊兹密尔、库沙达斯或塞尔丘克出发棉花堡私人一日游' },
     summary: {
       en: 'Pamukkale and Hierapolis by private car from your hotel in İzmir, Kuşadası or Selçuk — about 3 hours each way.',
@@ -520,7 +501,6 @@ export const pamukkaleTours: Tour[] = [
     departures: year,
     image: 'ephesus',
     gallery: ['pamukkale', 'hierapolis'],
-    ledBy: pamLed,
     title: { en: 'Ephesus & Pamukkale 2-Day Private Tour', zh: '以弗所与棉花堡两日私人游' },
     summary: {
       en: 'The two great sights of the Aegean in two days: Ephesus and the House of the Virgin Mary, then a night at a thermal hotel and Pamukkale.',
@@ -572,7 +552,6 @@ export const pamukkaleTours: Tour[] = [
     departures: year,
     image: 'antalya',
     gallery: ['pamukkale', 'aspendos'],
-    ledBy: antLed,
     title: { en: 'Pamukkale & Antalya 3-Day Private Tour', zh: '棉花堡与安塔利亚三日私人游' },
     summary: {
       en: 'From the white terraces of Pamukkale over the Taurus Mountains to the Mediterranean: Hierapolis, Aspendos, Perge and old Antalya.',
@@ -637,7 +616,6 @@ export const antalyaTours: Tour[] = [
     destinations: ['antalya'],
     departures: year,
     image: 'antalya',
-    ledBy: antLed,
     title: { en: 'Private Antalya Old Town (Kaleiçi) Walking Tour', zh: '安塔利亚老城（卡莱伊奇）私人徒步游' },
     summary: {
       en: 'Hadrian’s Gate, the Fluted Minaret, Ottoman mansions and the Roman harbour — the old town of Antalya on foot with a local guide.',
@@ -680,7 +658,6 @@ export const antalyaTours: Tour[] = [
     departures: year,
     image: 'duden',
     gallery: ['antalya'],
-    ledBy: antLed,
     title: { en: 'Antalya City Tour: Old Town, Düden Waterfalls, Boat Trip & Cable Car', zh: '安塔利亚城市游：老城、杜顿瀑布、乘船与缆车' },
     summary: {
       en: 'The full Antalya day: the Kaleiçi old town, a boat trip to the Lower Düden Waterfall, the Upper Düden falls and the Tünektepe cable car at sunset.',
@@ -723,7 +700,6 @@ export const antalyaTours: Tour[] = [
     departures: year,
     image: 'aspendos',
     gallery: ['antalya'],
-    ledBy: antLed,
     title: { en: 'Perge, Aspendos & Side Private Tour with Manavgat Waterfall', zh: '佩尔格、阿斯潘多斯与锡德私人游（含马纳夫加特瀑布）' },
     summary: {
       en: 'The best-preserved Roman theatre in the world at Aspendos, the colonnaded streets of Perge and the Temple of Apollo by the sea at Side.',
@@ -766,7 +742,6 @@ export const antalyaTours: Tour[] = [
     departures: year,
     image: 'kekova',
     gallery: ['kas-beach'],
-    ledBy: antLed,
     title: { en: 'Private Demre, Myra & Kekova Sunken City Tour', zh: '德姆雷、米拉与凯科瓦沉没之城私人游' },
     summary: {
       en: 'The Church of St Nicholas — the real Santa Claus — the rock tombs of Myra, and a boat over the sunken Lycian city of Kekova to the castle of Kaleköy.',
@@ -808,7 +783,6 @@ export const antalyaTours: Tour[] = [
     destinations: ['antalya'],
     departures: year,
     image: 'sagalassos-antonine-fountain',
-    ledBy: antLed,
     title: { en: 'Sagalassos Ancient City Tour from Antalya', zh: '从安塔利亚出发萨加拉索斯古城游' },
     summary: {
       en: 'A Roman city at 1,500 metres in the Taurus Mountains, with the Antonine Fountain flowing again — one of the most impressive and least visited sites in Türkiye.',
@@ -848,7 +822,6 @@ export const antalyaTours: Tour[] = [
     destinations: ['antalya'],
     departures: year,
     image: 'termessos-theatre',
-    ledBy: antLed,
     title: { en: 'Termessos Private Tour: the Eagle’s Nest City', zh: '特尔梅索斯私人游：鹰巢之城' },
     summary: {
       en: 'The mountain city that even Alexander the Great could not take, high in a national park 35 km from Antalya — a half-day hike among tombs and a cliff-top theatre.',
@@ -888,7 +861,6 @@ export const antalyaTours: Tour[] = [
     destinations: ['antalya'],
     departures: year,
     image: 'kas-beach',
-    ledBy: antLed,
     title: { en: 'Olympos & Chimaera Eternal Flames Evening Tour', zh: '奥林波斯与喀迈拉永恒之火傍晚游' },
     summary: {
       en: 'Ruins in a river valley, a swim on Olympos beach, and after dark the flames of Chimaera burning out of the mountainside as they have for thousands of years.',
@@ -929,7 +901,6 @@ export const antalyaTours: Tour[] = [
     destinations: ['antalya'],
     departures: year,
     image: 'saklikent-gorge-hikers',
-    ledBy: antLed,
     title: { en: 'Saklıkent Gorge, Tlos & Xanthos Private Tour', zh: '萨克勒肯特峡谷、特洛斯与桑索斯私人游' },
     summary: {
       en: 'Wade into the icy Saklıkent Gorge, see the rock tombs of Tlos and the UNESCO Lycian capital of Xanthos — from Kaş, Kalkan, Fethiye or Antalya.',
@@ -971,7 +942,6 @@ export const antalyaTours: Tour[] = [
     destinations: ['antalya'],
     departures: year,
     image: 'side-temple-apollo-sunset',
-    ledBy: antLed,
     title: { en: 'Side Old Town & Manavgat Waterfall Private Tour', zh: '锡德老城与马纳夫加特瀑布私人游' },
     summary: {
       en: 'A half day for beach-hotel guests in Side and Belek: the Manavgat Waterfall, the Manavgat river and the ancient harbour town of Side with its Temple of Apollo.',
@@ -1011,7 +981,6 @@ export const antalyaTours: Tour[] = [
     destinations: ['antalya'],
     departures: year,
     image: 'antalya',
-    ledBy: antLed,
     title: { en: 'Alanya Day Trip: Castle, Red Tower, Boat Trip & Damlataş Cave', zh: '阿拉尼亚一日游：城堡、红塔、乘船与达姆拉塔什洞穴' },
     summary: {
       en: 'The Seljuk castle on its rock, the Red Tower and shipyard, a boat round the peninsula to the sea caves, and Cleopatra Beach.',
@@ -1053,7 +1022,6 @@ export const antalyaTours: Tour[] = [
     departures: year,
     image: 'aspendos',
     gallery: ['antalya', 'duden'],
-    ledBy: antLed,
     title: { en: 'Antalya Shore Excursion: Perge, Aspendos & Old Town from the Cruise Port', zh: '安塔利亚邮轮岸上游：从邮轮港出发游览佩尔格、阿斯潘多斯与老城' },
     summary: {
       en: 'For cruise passengers at Port Akdeniz: the theatre of Aspendos, Perge and a walk in Kaleiçi — private guide and car, back on board in good time.',
@@ -1098,7 +1066,6 @@ export const antalyaTours: Tour[] = [
     departures: year,
     image: 'antalya',
     gallery: ['aspendos', 'kekova', 'duden'],
-    ledBy: antLed,
     title: { en: 'Antalya 3-Day Private Tour: Old Town, Ancient Cities & Kekova', zh: '安塔利亚三日私人游：老城、古城与凯科瓦' },
     summary: {
       en: 'Three days on the Turquoise Coast: Antalya city and the Düden Waterfalls, Perge–Aspendos–Side, and Demre, Myra and the sunken city of Kekova.',

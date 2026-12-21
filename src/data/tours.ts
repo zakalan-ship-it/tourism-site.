@@ -284,7 +284,7 @@ export const tours: Tour[] = [
   ...antalyaTours,
   ...d400Tours,
   ...turkeyD400Tours,
-  // ---- Cappadocia day tours (run with licensed partner guides based in Cappadocia) ----
+  // ---- Cappadocia day tours ----
   {
     slug: 'cappadocia-red-tour',
     category: 'cultural',
@@ -297,7 +297,6 @@ export const tours: Tour[] = [
     departures: { from: '2026-12-02', to: '2027-12-31' },
     image: 'goreme-open-air-group',
     gallery: ['cappadocia-balloons', 'cappadocia'],
-    ledBy: { en: 'Run daily with our trusted licensed partner guides in Cappadocia.', zh: '每日出发，由我们信赖的卡帕多奇亚当地持证合作导游带领。' },
     title: { en: 'Cappadocia Red Tour (North) — Small-Group Day Tour', zh: '卡帕多奇亚红线一日游（北线）· 小团' },
     summary: {
       en: 'Uçhisar Castle, the Göreme Open-Air Museum, Love Valley, Avanos pottery, Imagination Valley and Paşabağ — the classic first day in Cappadocia.',
@@ -339,7 +338,6 @@ export const tours: Tour[] = [
     departures: { from: '2026-12-02', to: '2027-12-31' },
     image: 'ihlara-valley-walk',
     gallery: ['goreme', 'cappadocia-balloons'],
-    ledBy: { en: 'Run daily with our trusted licensed partner guides in Cappadocia.', zh: '每日出发，由我们信赖的卡帕多奇亚当地持证合作导游带领。' },
     title: { en: 'Cappadocia Green Tour (South) — Underground City & Ihlara Valley', zh: '卡帕多奇亚绿线一日游（南线）· 地下城与厄赫拉热峡谷' },
     summary: {
       en: 'Göreme Panorama, an underground city, a 4 km walk through Ihlara Valley, lunch by the river, Selime Monastery and Pigeon Valley.',
@@ -382,7 +380,6 @@ export const tours: Tour[] = [
     departures: { from: '2026-12-02', to: '2027-12-31' },
     image: 'cappadocia-private-van',
     gallery: ['goreme', 'cappadocia'],
-    ledBy: { en: 'A licensed partner guide based in Cappadocia; Mesut or Özlem can travel with you from Istanbul on request (travel costs extra).', zh: '由卡帕多奇亚当地持证合作导游带领；如需 Mesut 或 Özlem 从伊斯坦布尔陪同，可另行报价（差旅费另计）。' },
     title: { en: 'Private Cappadocia Day — Your Own Guide and Car', zh: '卡帕多奇亚私人一日游 · 专属导游+专车' },
     summary: {
       en: 'Design your own day: the Red and Green tour highlights, hidden valleys or photo spots — with a private guide and car, just for your party.',

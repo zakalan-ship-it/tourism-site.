@@ -8,10 +8,6 @@ import type { Tour } from './types';
  * Private day tours are priced for the whole party (up to 6); trips with flights are per person
  * based on two travelling together.
  */
-const partner: L = {
-  en: 'Run with our trusted licensed partner guides based in Cappadocia.',
-  zh: '由我们信赖的卡帕多奇亚当地持证合作导游带领。',
-};
 const year = { from: '2026-12-08', to: '2027-12-31' };
 
 const flightsIncl: L = { en: 'Domestic flights in economy class, with checked bag', zh: '国内段经济舱机票（含托运行李）' };
@@ -41,7 +37,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'pasabag-fairy-chimneys',
     gallery: ['cappadocia', 'cappadocia-balloons'],
-    ledBy: partner,
     title: {
       en: 'Private Cappadocia Red Tour (North) — Göreme Open-Air Museum & Fairy Chimneys',
       zh: '卡帕多奇亚私人红线一日游（北线）· 格雷梅露天博物馆与精灵烟囱',
@@ -86,7 +81,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'selime-monastery',
     gallery: ['cap-hiking', 'goreme'],
-    ledBy: partner,
     title: {
       en: 'Private Cappadocia Green Tour (South) — Derinkuyu Underground City, Ihlara Valley & Selime',
       zh: '卡帕多奇亚私人绿线一日游（南线）· 代林库尤地下城、厄赫拉热峡谷与塞利梅',
@@ -131,7 +125,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'soganli-village',
     gallery: ['cappadocia', 'goreme'],
-    ledBy: partner,
     title: {
       en: 'Private Hidden Cappadocia Tour — Soğanlı Valley, Mustafapaşa & Derinkuyu',
       zh: '隐秘卡帕多奇亚私人一日游 · 索安勒山谷、穆斯塔法帕夏村与代林库尤',
@@ -176,7 +169,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'cappadocia-valley-hikers',
     gallery: ['cap-rose-valley', 'cappadocia-balloons'],
-    ledBy: partner,
     title: {
       en: 'Private Cappadocia Hiking Day — Rose, Red, Love & Pigeon Valleys',
       zh: '卡帕多奇亚私人徒步一日游 · 玫瑰谷、红谷、爱情谷与鸽子谷',
@@ -221,7 +213,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'salt-lake-tuz-golu',
     gallery: ['goreme', 'cap-rose-valley'],
-    ledBy: partner,
     title: {
       en: 'Private Salt Lake (Tuz Gölü) & Kayaşehir Underground City Day Tour from Cappadocia',
       zh: '从卡帕多奇亚出发 · 盐湖（图兹湖）与卡亚谢希尔地下城私人一日游',
@@ -889,7 +880,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'cappadocia-sunrise-balloons',
     gallery: ['cappadocia-balloons', 'goreme'],
-    ledBy: partner,
     title: {
       en: 'Cappadocia Balloon Flight & Red Tour Combo — Sunrise Flight plus Full-Day Tour',
       zh: '卡帕多奇亚热气球+红线一日游套餐 · 日出飞行与全天游览',
@@ -935,7 +925,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'goreme-dark-church-frescoes',
     gallery: ['cappadocia', 'cap-rose-valley'],
-    ledBy: partner,
     title: {
       en: '2 Day Cappadocia Small Group Tour with Private Airport Transfers — Kayseri or Nevşehir',
       zh: '卡帕多奇亚两日小团游 · 含开塞利或内夫谢希尔机场私人接送',
@@ -989,7 +978,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'sema-ceremony-konya',
     gallery: ['cappadocia', 'goreme'],
-    ledBy: partner,
     title: {
       en: 'Private Konya Day Trip from Cappadocia — Mevlana Museum & Sultanhanı Caravanserai',
       zh: '从卡帕多奇亚出发 · 科尼亚私人一日游 · 梅夫拉纳博物馆与苏丹哈尼商队驿站',
@@ -1034,7 +1022,6 @@ export const cappadociaTours: Tour[] = [
     departures: { ...year, weekdays: [1, 2, 3, 4, 5, 6] },
     image: 'hattusa-lion-gate',
     gallery: ['cappadocia', 'istanbul-mosque-dusk'],
-    ledBy: partner,
     title: {
       en: '2 Day Hattusa & Ankara Private Tour from Cappadocia — Hittite Capital & Museum of Anatolian Civilizations',
       zh: '从卡帕多奇亚出发 · 哈图沙与安卡拉私人两日游 · 赫梯古都与安纳托利亚文明博物馆',
@@ -1089,7 +1076,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'gobeklitepe-enclosures',
     gallery: ['cappadocia', 'spice-piles'],
-    ledBy: partner,
     title: {
       en: '2 Day Göbeklitepe, Karahantepe & Şanlıurfa Private Tour from Cappadocia',
       zh: '从卡帕多奇亚出发 · 哥贝克力石阵、卡拉罕石阵与尚勒乌尔法私人两日游',
@@ -1144,7 +1130,6 @@ export const cappadociaTours: Tour[] = [
     departures: { from: '2027-04-15', to: '2027-10-31' },
     image: 'mount-nemrut-heads-sunset',
     gallery: ['cappadocia-balloons', 'spice-piles'],
-    ledBy: partner,
     title: {
       en: '3 Day Mount Nemrut & Göbeklitepe Private Tour from Cappadocia — Sunset Among the Giant Statues',
       zh: '从卡帕多奇亚出发 · 内姆鲁特山与哥贝克力石阵私人三日游 · 巨像间的日落',

@@ -2,15 +2,11 @@ import type { L } from '../i18n/languages';
 import type { Tour } from './types';
 
 /**
- * Shore excursions for cruise passengers at Kuşadası port (and İzmir port), run with licensed
- * partner guides in Ephesus. PRICES ARE PLACEHOLDERS for the whole private party (up to 6),
+ * Shore excursions for cruise passengers at Kuşadası port (and İzmir port).
+ * PRICES ARE PLACEHOLDERS for the whole private party (up to 6),
  * based on 2026 market rates — entrance tickets are paid on site unless stated.
  */
 const year = { from: '2026-12-08', to: '2027-12-31' };
-const ledBy: L = {
-  en: 'Guided by our licensed partner guides in Ephesus, who meet every ship at Kuşadası port.',
-  zh: '由我们在以弗所的持证合作导游带领，在库沙达斯港迎接每一艘邮轮。',
-};
 const portPickup: L = { en: 'Pickup and drop-off at the Kuşadası cruise terminal gate', zh: '库沙达斯邮轮码头出口接送' };
 const onTime: L = {
   en: 'On-time return guaranteed: we follow your ship’s schedule and have you back at the port at least 45 minutes before all-aboard.',
@@ -44,7 +40,6 @@ export const kusadasiTours: Tour[] = [
     departures: year,
     image: 'selcuk-st-john-basilica-castle',
     gallery: ['ephesus-virgin-mary-house', 'selcuk-st-john-basilica'],
-    ledBy,
     title: {
       en: 'Kuşadası Shore Excursion: Private Ephesus, House of the Virgin Mary & Basilica of St John',
       zh: '库沙达斯邮轮岸上游：以弗所、圣母玛利亚故居与圣约翰大教堂私人游',
@@ -89,7 +84,6 @@ export const kusadasiTours: Tour[] = [
     departures: year,
     image: 'ephesus-curetes-street',
     gallery: ['selcuk-st-john-basilica', 'izmir'],
-    ledBy,
     title: {
       en: 'Ephesus & Terrace Houses Private Shore Excursion from Kuşadası Port — Half Day',
       zh: '库沙达斯港出发 · 以弗所与山坡住宅半日私人岸上游',
@@ -133,7 +127,6 @@ export const kusadasiTours: Tour[] = [
     departures: year,
     image: 'house-of-virgin-mary',
     gallery: ['ephesus-virgin-mary-house', 'ephesus'],
-    ledBy,
     title: {
       en: 'Biblical Ephesus Shore Excursion from Kuşadası — St Paul, St John & the Virgin Mary',
       zh: '库沙达斯港出发 · 圣经以弗所岸上游 · 圣保罗、圣约翰与圣母玛利亚',
@@ -179,7 +172,6 @@ export const kusadasiTours: Tour[] = [
     departures: year,
     image: 'sirince-wine-tasting',
     gallery: ['ephesus', 'ephesus-virgin-mary-house'],
-    ledBy,
     title: {
       en: 'Ephesus & Şirince Village Shore Excursion from Kuşadası — with Wine Tasting',
       zh: '库沙达斯港出发 · 以弗所与希林杰村岸上游（含品酒）',
@@ -225,7 +217,6 @@ export const kusadasiTours: Tour[] = [
     departures: year,
     image: 'kusadasi-port-van',
     gallery: ['ephesus-virgin-mary-house', 'selcuk-st-john-basilica'],
-    ledBy,
     title: {
       en: 'Easy Ephesus Shore Excursion from Kuşadası — For Limited Mobility & Seniors',
       zh: '库沙达斯港出发 · 轻松版以弗所岸上游 · 适合行动不便者与长者',
@@ -269,7 +260,6 @@ export const kusadasiTours: Tour[] = [
     departures: year,
     image: 'ephesus-celsus-library-visitors',
     gallery: ['ephesus-virgin-mary-house'],
-    ledBy,
     title: {
       en: 'Ephesus Small-Group Shore Excursion from Kuşadası Port — House of the Virgin Mary Included',
       zh: '库沙达斯港出发 · 以弗所小团岸上游（含圣母玛利亚故居）',
@@ -313,7 +303,6 @@ export const kusadasiTours: Tour[] = [
     departures: year,
     image: 'pamukkale-cleopatra-pool',
     gallery: ['ephesus'],
-    ledBy,
     title: {
       en: 'Pamukkale & Hierapolis Private Shore Excursion from Kuşadası Port',
       zh: '库沙达斯港出发 · 棉花堡与希拉波利斯私人岸上游',
@@ -358,7 +347,6 @@ export const kusadasiTours: Tour[] = [
     departures: year,
     image: 'didyma-temple-apollo',
     gallery: ['priene', 'ephesus'],
-    ledBy,
     title: {
       en: 'Priene, Miletus & Didyma Private Shore Excursion from Kuşadası — Beyond Ephesus',
       zh: '库沙达斯港出发 · 普里耶内、米利都与迪迪马私人岸上游 · 以弗所之外',
@@ -404,7 +392,6 @@ export const kusadasiTours: Tour[] = [
     departures: year,
     image: 'pergamon-theatre',
     gallery: ['troy-ruins', 'ephesus'],
-    ledBy,
     title: {
       en: 'Pergamon Acropolis & Asclepion Private Shore Excursion from Kuşadası Port',
       zh: '库沙达斯港出发 · 帕加马卫城与阿斯克勒庇俄斯神殿私人岸上游',
@@ -450,7 +437,6 @@ export const kusadasiTours: Tour[] = [
     departures: year,
     image: 'ephesus-celsus-library-night',
     gallery: ['ephesus-virgin-mary-house', 'izmir'],
-    ledBy,
     title: {
       en: 'Ephesus Private Shore Excursion from İzmir Cruise Port — Virgin Mary & St John',
       zh: '伊兹密尔邮轮港出发 · 以弗所私人岸上游 · 圣母玛利亚与圣约翰',
