@@ -27,19 +27,19 @@ subtitle: "Document 8 of 8 · Deliverables F and G · 21 December 2026 · Fill i
 
 | ID | Question | Options | Recommendation | Decision |
 | --- | --- | --- | --- | --- |
-| O-11 | Commission a **Turkish lawyer** to review points L1–L10, especially L4 (package cancellation ≥30 days) and L5 (minimum participants)? | Yes / no | **Yes, before any policy is published** | |
+| O-11 | Commission a **Turkish lawyer** to confirm how points L1–L12 apply to each product (the official texts are now quoted in Doc 2), especially USD pricing (L6) and borderline package classification (L2)? | Yes / no | **Yes, before any policy is published** | |
 | O-12 | Day tours and experiences guided by WellXplore: free-cancellation deadline | 24 h / 48 h | 24 h (market standard) | |
 | O-13 | Private tours guided by WellXplore | 48 h with a 50 % band to 24 h / 24 h flat / 72 h | 48 h + 50 % band | |
 | O-14 | Transfers: deadline and no-show waiting time | 12 h / 24 h; 60 min | 24 h; 60 min (after partner confirmation) | |
-| O-15 | Package scale under 30 days (X %, Y %) | e.g. 29–15 days 30 %, 14–7 days 50 %, under 7 days 100 % | Decide **after** the lawyer's answer on L4 | |
-| O-16 | Drop the earlier draft's "loss of deposit at more than 30 days"? | Drop / keep (if the lawyer confirms) | Drop unless confirmed | |
+| O-15 | Package scale under 30 days (X %, Y %), which must be written in each contract (Art. 16(3)) | e.g. 29–15 days 30 %, 14–7 days 50 %, under 7 days 100 % | Decide with the lawyer | |
+| O-16 | Drop the earlier draft's "loss of deposit at more than 30 days"? | Drop | **Drop.** Package Tour Reg. Art. 16(2) requires a full refund (less legal charges) 30 days or more before departure | |
 | O-17 | Which channels count for a written cancellation? | E-mail / WhatsApp / WeChat / form | List only channels you monitor (email delivery is still to be tested before launch) | |
 | O-18 | Free date changes: how many per booking? | One / unlimited | One | |
-| O-19 | Minimum participants for small-group tours, and the latest notice date | Per tour | Needed before keeping "Guaranteed departures" | |
+| O-19 | Minimum participants for small-group tours | Per tour | For packages, the notice must be in writing at least 20 days before the start (Art. 14(1)(d)). Needed before keeping "Guaranteed departures" | |
 | O-20 | WellXplore's own arrangement fee for flights and tickets | Refundable / non-refundable | State it in each offer | |
 | O-21 | Refund deadline | 14 days / other | 14 days (matches the indicated package rule) | |
 | O-22 | Bank fees charged by the guest's own bank | Not refundable / absorbed | Not refundable | |
-| O-23 | Reserve a price-change right (exchange rate, fuel, taxes)? | No / yes, within limits | Lawyer to advise (L6) | |
+| O-23 | Reserve a price-change right for packages? | No / yes, within Art. 9 limits | Art. 9 allows max 5 %, 20 days' notice, fuel/taxes only; exchange rate only for packages **abroad**. Recommend no price-change clause for domestic packages | |
 
 ## F3. Product information and claims (Documents 5–6)
 

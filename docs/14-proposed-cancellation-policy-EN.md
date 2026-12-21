@@ -7,7 +7,8 @@ subtitle: "Document 3 of 8 · Deliverables C and D · APPROVED: FALSE · DRAFT �
 > wording. The live pages still say: "Cancellation conditions depend on the service and your travel dates. They
 > are written in your personal offer." Values in **[brackets]** are proposals awaiting your decision.
 > **PENDING SUPPLIER CONFIRMATION** marks terms that depend on a partner's written conditions.
-> **LEGAL REVIEW** marks points a Turkish lawyer must confirm (see Document 2, section 3).
+> **LEGAL REVIEW** marks points a Turkish lawyer must confirm (see Document 2, section 3). Article references are to the
+> official consolidated texts read on 21 December 2026 (VERIFIED). Applying them to each product still needs legal review.
 > The flagged balloon statements on the live site (VERIFY-BALLOON-REFUND) are not changed by this draft.
 
 # Part C — Recommended structure by service category
@@ -29,7 +30,7 @@ Each category answers the ten questions in the brief:
 | 7 | Tours run in most weather. If we cancel for safety: another date or a full refund. |
 | 8 | Normally none. Prepaid tastings or tickets are part of the price and are not deducted before the deadline. |
 | 9 | Original payment method, within [14] days of the agreed cancellation. |
-| 10 | Probably no statutory withdrawal right for a dated leisure service (LEGAL REVIEW L8). Market practice is 24 h. |
+| 10 | No statutory withdrawal right for a dated leisure service unless agreed otherwise (Distance Contracts Reg. Art. 15(1)(g), VERIFIED; per-product LEGAL REVIEW L9). Market practice is 24 h. |
 
 ## C2. Private tours guided by WellXplore (Istanbul private day tours, multi-day Istanbul private guiding)
 
@@ -79,7 +80,7 @@ Each category answers the ten questions in the brief:
 | 7 | Not normally weather-dependent; road closures are handled as in 6. |
 | 8 | None expected. |
 | 9 | Original payment method, within [14] days. |
-| 10 | PENDING SUPPLIER CONFIRMATION of partner drivers' terms. Passenger transport may fall outside withdrawal rules (LEGAL REVIEW L8). |
+| 10 | PENDING SUPPLIER CONFIRMATION of partner drivers' terms. Passenger transport is outside the Distance Contracts Regulation except for information duties (Art. 2(2)(h), VERIFIED; LEGAL REVIEW L10). |
 
 ## C6. Accommodation (within an offer, or booked separately)
 
@@ -96,14 +97,14 @@ Each category answers the ten questions in the brief:
 
 | # | Proposal |
 | --- | --- |
-| 1–3 | **Subject to LEGAL REVIEW (L4).** Suggested structure, to be confirmed by a lawyer: **[30 days or more]** before departure: full refund less mandatory legal charges only. [29–15 days]: [X %]. [14–7 days]: [Y %]. [Under 7 days]: [100 %]. The percentages must be written in each contract. (The earlier internal draft's "loss of deposit at more than 30 days" should **not** be used unless the lawyer confirms it.) |
+| 1–3 | **30 days or more** before departure: full refund, less only mandatory taxes and legal charges. This is required by Package Tour Reg. Art. 16(2) (VERIFIED). Under 30 days: a scale **written in each contract** (Art. 16(3)), e.g. [29–15 days: X %; 14–7 days: Y %; under 7 days: 100 %]. The earlier internal draft's "loss of deposit at more than 30 days" **is not compatible with Art. 16(2) and must not be used.** |
 | 4 | No-show: [100 %]. |
-| 5 | Changes: free up to [30 days] before, subject to availability; after that, supplier costs (airline change fees, hotel conditions) are passed on at documented cost. Transfer of the booking to another person allowed with reasonable notice; costs passed on (LEGAL REVIEW L7). |
-| 6 | If a supplier cancels one component: a replacement of equal or higher standard at no extra cost; if none is possible, a fair price reduction or a refund of that component. If an **essential** component fails (e.g. the flight in a fly-in package), the guest may cancel the whole package with a full refund (LEGAL REVIEW). |
+| 5 | Changes: free up to [30 days] before, subject to availability; after that, supplier costs (airline change fees, hotel conditions) are passed on at documented cost. Transfer of the booking to another person with written notice **at least 7 days** before the start; reasonable actual costs passed on (Art. 15, VERIFIED). |
+| 6 | Before departure, an essential change or cancellation by WellXplore or a supplier gives the guest the Art. 10(3) choices: an equal or higher-value package at no extra cost; a lower-value package with the difference refunded; or withdrawal with **everything refunded within 14 days, without deduction** (Arts. 10–11, VERIFIED). During the trip: an equivalent alternative at no extra cost plus compensation for the difference; if refused, withdrawal under Art. 12. WellXplore is liable to the guest for partners' failures (Art. 13). Minimum-participant cancellations must be notified in writing **at least 20 days** before the start (Art. 14(1)(d)). |
 | 7 | Weather changes to individual activities (e.g. balloon, boat) follow C3 or C4 for that activity. The rest of the package continues. |
-| 8 | Documented non-refundable third-party costs (issued flight tickets, non-refundable hotel rates, event tickets) are listed in the written offer before booking. They may be deducted **only where the law allows** (LEGAL REVIEW L4). |
-| 9 | Within **14 days** of the cancellation notice (as indicated for packages; LEGAL REVIEW). |
-| 10 | Package tours: no 14-day withdrawal right; organiser cancellation, price changes and transfer rules (L3–L7). Package insurance obligation to be checked (L9). **The 21 supplier-dependent tours stay quotation-based.** Their cancellation terms are written in each personal offer and PENDING SUPPLIER CONFIRMATION. |
+| 8 | Documented non-refundable third-party costs (issued flight tickets, non-refundable hotel rates, event tickets) are listed in the written offer. **They cannot be deducted 30 days or more before departure** (Art. 16(2)). Under 30 days they are covered by the contract scale, or deducted under Art. 16(4) in force-majeure cases. |
+| 9 | Within **14 days** of the cancellation notice reaching WellXplore (Art. 16(5), VERIFIED). |
+| 10 | Packages are outside the Distance Contracts Regulation (Art. 2(2)(f)). Price changes only as Art. 9 allows (max 5 %, 20 days' notice, limited grounds). Clauses waiving these rights are void (Art. 18). Compulsory insurance to be checked (LEGAL REVIEW L11). **The 21 supplier-dependent tours stay quotation-based.** Their cancellation terms are written in each personal offer and PENDING SUPPLIER CONFIRMATION. |
 
 ## C8. Customised (tailor-made) packages
 
@@ -122,7 +123,7 @@ the offer before booking. WellXplore's own service fee for the arrangement is [r
 | --- | --- |
 | Guest drops **one activity** (e.g. the balloon) before departure | The package stays valid. The guest receives back the part of that activity's price WellXplore can recover from the supplier, under that activity's terms. The package price is recalculated. |
 | Guest drops **one destination** (e.g. Cappadocia days) | This is treated as a change to the package. Recoverable amounts are refunded; hotel and flight conditions for that part apply. WellXplore may re-quote the remaining trip. |
-| A **supplier** cancels one component | A replacement of equal standard at no extra cost, otherwise a price reduction or a refund of that part. If the component is essential, the guest may cancel the whole package with a full refund. |
+| A **supplier** cancels one component | A replacement of equal standard at no extra cost, otherwise a price reduction or a refund of that part. If the component is essential, the guest may withdraw from the whole package with a full refund within 14 days (Arts. 10–12). |
 | Guest **does not use** a service during the trip | No refund for unused services (market standard), unless the supplier refunds WellXplore. |
 | **Weather** cancels one activity | That activity's own rule (C3/C4); the rest of the package continues. |
 
@@ -158,11 +159,13 @@ point and cannot be reached [60 minutes] after landing or after the pickup time,
 
 **8. Hotels.** The hotel's own rate conditions apply. Non-refundable rates are marked as such in your offer.
 
-**9. Multi-day tours and packages.** If you cancel [30 days or more] before departure, we refund the
-amount paid, less only mandatory legal charges. Closer to departure, the charges written in your package
-contract apply: [29–15 days: X %; 14–7 days: Y %; under 7 days and no-show: 100 %]. [LEGAL REVIEW] You may
-transfer your booking to another person with reasonable notice; any extra costs (such as airline
-name-change fees) are passed on.
+**9. Multi-day tours and packages.** If you cancel 30 days or more before departure, we refund the
+amount paid in full, less only mandatory taxes and legal charges. Closer to departure, the charges written in your package
+contract apply: [29–15 days: X %; 14–7 days: Y %; under 7 days and no-show: 100 %]. If you have to cancel less than 30 days
+before departure because of force majeure or circumstances you could not foresee or prevent, we refund everything except
+legal charges and documented amounts that third parties will not refund. You may transfer your booking to another person by
+telling us in writing at least 7 days before the start; reasonable extra costs (such as airline name-change fees) are passed on.
+Refunds are made within 14 days of your notice reaching us.
 
 **10. Changing your booking.** We change dates whenever we can, subject to availability. Free up to
 [24 hours] (day tours), [48 hours] (private tours) or [30 days] (packages) before the start. After that,
@@ -170,8 +173,9 @@ documented supplier costs are passed on.
 
 **11. If we or a supplier must cancel.** We tell you as soon as we know. We offer an alternative of an
 equal or higher standard at no extra cost, another date, or a full refund of the affected service, as you
-choose. If a minimum number of participants applies, it is stated in your offer, together with the latest
-date by which we will tell you. [LEGAL REVIEW]
+choose. For packages, if we make an essential change or cancel before departure, you may also choose a package of lower value
+with the difference refunded, and any withdrawal is refunded in full within 14 days. If a minimum number of participants
+applies, it is stated in your offer, and we will tell you in writing at least 20 days before the start if it is not reached.
 
 **12. Weather and safety.** Guides and operators may change the order of visits, routes or times for
 safety, weather or site closures, keeping the content of the programme as far as possible. If an activity
@@ -182,7 +186,7 @@ cannot take place at all, section 11 applies.
 allows, and only at the documented cost.
 
 **14. Refunds.** Refunds are made to the original payment method within [14 days] of the agreed
-cancellation. For packages, the legal deadline applies [LEGAL REVIEW]. Bank or card fees charged by your
+cancellation; for packages, within 14 days of your notice reaching us. Bank or card fees charged by your
 own bank are not refundable [OWNER APPROVAL].
 
 **15. Exceptional circumstances.** In the case of natural disasters, official travel warnings, border

@@ -12,10 +12,9 @@ subtitle: "Document 2 of 8 · Deliverables A and B · Research accessed 21 Decem
 - **Not found:** no published cancellation policy could be found for **Seyba Travel** or **Travel Agency Türkiye**.
   Several searches returned only other businesses. If you have their web addresses, send them and they can be
   added. Nothing has been assumed about them.
-- **Turkish legislation:** the official texts (mevzuat.gov.tr, resmigazete.gov.tr, tursab.org.tr, lexpera.com.tr,
-  tuketici.ticaret.gov.tr) **could not be reached** from this environment. The legal section relies on law-firm
-  and TÜRSAB summaries found by search. **Every legal point is marked LEGAL REVIEW** and must be checked by a
-  Turkish lawyer against the current official text before any policy is published.
+- **Turkish legislation:** mevzuat.gov.tr and resmigazete.gov.tr could not be reached. The **official consolidated texts** of the
+  Package Tour Contracts Regulation and the Distance Contracts Regulation were read on Lexpera (section 3, marked VERIFIED).
+  Applying them to each product remains a matter for a Turkish lawyer (LEGAL REVIEW).
 
 # 2. Deliverable A — Competitor comparison
 
@@ -54,28 +53,38 @@ subtitle: "Document 2 of 8 · Deliverables A and B · Research accessed 21 Decem
    Contradictions like these are exactly what WellXplore must avoid. Use one policy, with one short summary per product type
    taken from it.
 
-# 3. Deliverable B — Turkish legal framework (LEGAL REVIEW REQUIRED)
+# 3. Deliverable B — Turkish legal framework
 
-The points below summarise **secondary sources** (TÜRSAB announcement, Turkish law-firm articles). They are
-**not legal advice**. They show which questions a Turkish lawyer must confirm against the official, current text.
+**Update, 21 December 2026:** the official consolidated texts were obtained from Lexpera after network access was
+allowed. Points marked **VERIFIED (primary text)** are quoted from:
 
-| # | Topic | What the secondary sources say | Practical implication for WellXplore | Status |
+- the **Package Tour Contracts Regulation** (Paket Tur Sözleşmeleri Yönetmeliği), RG 14.01.2015 No. 29236, last amended RG 15.05.2020 No. 31128;
+- the **Distance Contracts Regulation** (Mesafeli Sözleşmeler Yönetmeliği), RG 27.11.2014 No. 29188, consolidated version in force from 01.01.2026.
+
+The Package Tour Regulation states (Art. 3) that it is based on Arts. 51 and 84 of **Law No. 6502**. The full text of Law 6502 Art. 51
+could not be opened (subscription page). This is **not legal advice**. A Turkish lawyer must still confirm how
+each rule applies to each WellXplore product.
+
+| # | Topic | What the official text says | Practical implication for WellXplore | Status |
 | --- | --- | --- | --- | --- |
-| L1 | **Law No. 6502, Art. 51** | Package tour contracts are regulated by Art. 51 of the Consumer Protection Law, with details in the **Package Tour Contracts Regulation** (Paket Tur Sözleşmeleri Yönetmeliği). Secondary sources give **RG 14.01.2015 No. 29236**, amended **RG 15.05.2020 No. 31128**. | WellXplore's multi-day products are likely to be package tours under this regime. | LEGAL REVIEW: confirm current consolidated text and article numbers. |
-| L2 | **What is a package tour** | At least two of: transport, accommodation, other tourist services, combined in advance and sold at an inclusive price, lasting more than 24 hours or including an overnight stay. | Multi-day tours with hotel + transport/guide: **likely package tours**. Same-day tours (even "Cappadocia by plane" day trips): **likely not**, because there is no overnight stay. | LEGAL REVIEW: classify each product type, especially same-day flight trips and transfer + activity combinations. |
-| L3 | **No 14-day withdrawal for package tours** | Package tours are said to have no general 14-day withdrawal right. They are also said to be excluded from the scope of the Distance Contracts Regulation (Mesafeli Sözleşmeler Yönetmeliği, Art. 2). | The draft policy should not offer or deny a "14-day withdrawal" for packages without legal confirmation. | LEGAL REVIEW |
-| L4 | **Consumer cancels a package before departure** | Notice 30 days or more before departure: **full refund, less only mandatory taxes, fees and similar legal charges**. Under 30 days: a deduction is allowed **only if the amount or percentage is written in the contract**. If force majeure or circumstances beyond the consumer's control cause a cancellation under 30 days, the payment is refunded less legal charges and **non-refundable amounts already paid to third parties**. Refund within **14 days** of notice. (Sources disagree whether this is Art. 13 or Art. 16.) | **Important:** the current internal draft (docs/05) proposes "more than 30 days: loss of the deposit". This **may not be lawful** for package tours. If L4 is confirmed, a cancellation 30 days or more ahead must be refunded in full, apart from mandatory legal charges. Whether issued flight tickets can be deducted outside force majeure is unclear. | **LEGAL REVIEW – high priority** |
-| L5 | **Organiser cancels** (minimum participants, force majeure) | Allowed if the contract states a minimum and the consumer is told in writing within set notice periods. One source gives 20 days; periods may depend on trip length. Otherwise: full refund within 14 days, possibly with compensation. | The 16 small-group tours show "Guaranteed departures" while 15 of them state **no minimum**. A minimum-participant rule and its notice period would need to appear in the contract. | LEGAL REVIEW + OWNER APPROVAL |
-| L6 | **Price changes after booking** | Only if the contract allows it, within limits; if the increase is significant, the consumer may terminate with a full refund. Bella Turca uses 5 % absorbed and 10 % right to cancel. | Decide whether WellXplore reserves any price-change right (exchange rates, fuel, taxes). | LEGAL REVIEW + OWNER APPROVAL |
-| L7 | **Transfer of the booking to another person** | Package regulations normally let the consumer transfer the booking to another person, with reasonable notice. Costs are passed on. | Add a clause; airline name-change rules may make this costly. | LEGAL REVIEW |
-| L8 | **Distance Contracts Regulation, Art. 15 exceptions** | The consolidated text lists contracts for "accommodation, goods transport, car rental, food and beverage supply and leisure activities that must be performed on a specific date or within a set period" as **exceptions to the 14-day withdrawal right**. Sources give the letter as (g), (ğ) or (h). A 2022 amendment added other exceptions. **The amendment effective in 2025 mentioned earlier could not be confirmed.** | Dated day tours, activities and accommodation sold at a distance probably carry **no statutory 14-day withdrawal right**. Cancellation is then a matter of WellXplore's contractual policy. | LEGAL REVIEW: confirm current letter and wording; confirm the status of passenger transport (transfers). |
-| L9 | **Package-holiday insurance / guarantee (Law 1618)** | Turkish Airlines Holidays refers to package-holiday insurance under Law No. 1618, Art. 12. | Check whether WellXplore, as a TÜRSAB agency selling packages, must hold such insurance and mention it. | LEGAL REVIEW |
-| L10 | **Foreign consumers** | The current Terms say rights under the guest's home law "remain unaffected where applicable". | Wording is acceptable as a safety net; a lawyer should confirm it. | LEGAL REVIEW |
+| L1 | **Legal basis** | Package Tour Regulation Art. 3: based on Law 6502, Arts. 51 and 84. Art. 18: any clause in which the participant waives rights under the Regulation, or that limits the organiser's obligations, **is void**. | WellXplore's terms cannot contract out of these rules. | VERIFIED (primary text) |
+| L2 | **What is a package tour** | Art. 4(1)(f): at least two of transport, accommodation and "other tourism services" sold together at an all-inclusive price, where the service **lasts more than 24 hours or includes an overnight stay**. "Other tourism services" includes guiding and tours of cultural/historical sites (Art. 4(1)(b)). | Multi-day tours with hotel + transport/guide **are package tours**. Same-day tours, even fly-in day trips, are not (no overnight, under 24 h). | VERIFIED; LEGAL REVIEW for borderline products |
+| L3 | **No distance withdrawal right for packages** | Distance Contracts Regulation Art. 2(2)(f): the Regulation **does not apply to package tours**. | Packages follow the Package Tour Regulation only. | VERIFIED (primary text) |
+| L4 | **Consumer cancels a package** | Art. 16(1) cancellation in writing or on a durable medium. (2) **30 days or more before:** the amount paid is refunded **without any deduction**, except mandatory taxes, duties and similar legal charges. (3) Under 30 days: a set amount or percentage may be deducted **if stated in the package contract**. (4) Under 30 days because of force majeure or circumstances the participant could not foresee or prevent: full refund, except legal charges and **documented, non-refundable amounts paid to third parties**. (5) Refund within **14 days** of the notice reaching the organiser. | **Important:** the earlier internal draft's "more than 30 days: loss of the deposit", and competitor clauses such as "deposit non-refundable" or "10 % from booking", **are not compatible with Art. 16(2)** for package tours. Issued flight tickets can be deducted only under Art. 16(4), or within an agreed under-30-day scale. | VERIFIED (primary text) |
+| L5 | **Organiser cancels or changes essential terms** | Art. 10: essential changes must be notified at once. The participant may accept, or choose: (a) another package of equal or higher value at no extra cost; (b) a lower-value package with the difference refunded; (c) withdraw without compensation and receive **everything paid back without deduction within 14 days**. Art. 11: the same rights apply when the organiser cancels for reasons not caused by the participant. Art. 14(1)(d): no liability for damages if the tour is cancelled for lack of the minimum participants **and the participant was told in writing, within the period in the contract, at least 20 days before the start**. | Small-group packages need a stated minimum and a notice at least 20 days ahead. "Guaranteed departures" plus no minimum is the opposite of this mechanism. | VERIFIED (primary text) |
+| L6 | **Price changes** | Art. 9: only if the contract allows it, notified at least **20 days** before departure, **up to 5 %** of the price, and only for: (a) exchange-rate changes **on packages abroad** priced in foreign currency; (b) unusual fuel cost changes; (c) taxes and charges at ports and airports. Other price changes are essential changes (Art. 10). | WellXplore's domestic packages are priced in USD, but the exchange-rate ground applies only to packages **abroad**. A currency clause for domestic packages appears not to be available. | VERIFIED; LEGAL REVIEW for USD pricing |
+| L7 | **Transfer to another person** | Art. 15: allowed with written notice at least **7 days** before the start. Transferor and transferee are jointly liable for the balance and the reasonable extra costs, which must not exceed the actual cost. | Add to the package terms. | VERIFIED (primary text) |
+| L8 | **Problems during the trip** | Art. 12: if an important service cannot be provided, an equivalent alternative is offered at no extra cost, plus compensation for the difference. If refused, the participant may withdraw: refund within 14 days, less a fair amount for services used, plus free return transport. Art. 13: the organiser is liable for losses, **including those caused by independent suppliers**, and "wasted holiday time" may be compensated. | Partner failures inside a package are WellXplore's legal responsibility towards the guest, which is why supplier terms matter. | VERIFIED (primary text) |
+| L9 | **Day tours, activities, hotels: distance withdrawal exception** | Distance Contracts Regulation Art. 15(1)(g): **unless the parties agree otherwise**, there is no withdrawal right for contracts for accommodation, goods transport, car rental, food and drink, and leisure activities that must be performed **on a specific date or period**. | Dated day tours, experiences and hotel nights booked at a distance carry **no statutory 14-day withdrawal right**. Cancellation is governed by WellXplore's contractual policy. | VERIFIED (primary text); LEGAL REVIEW per product |
+| L10 | **Transfers** | Distance Contracts Regulation Art. 2(2)(h): passenger transport services are outside the Regulation, apart from some information duties (Art. 5(1)(a), (b), (d)) and Arts. 18–19. | Airport and intercity transfers: cancellation is contractual. Pre-contract information duties still apply. | VERIFIED; LEGAL REVIEW (is a private transfer "passenger transport"?) |
+| L11 | **Insurance** | Art. 13 reserves "the compulsory insurance provisions of the Travel Agencies Law" (Law 1618). | Check WellXplore's compulsory insurance obligations as a TÜRSAB agency selling packages. | LEGAL REVIEW |
+| L12 | **Foreign consumers** | Terms say rights under home law "remain unaffected where applicable". | Acceptable safety net; a lawyer should confirm. | LEGAL REVIEW |
 
-**Conclusion for the draft policy:** day tours, experiences, transfers and balloons can follow a commercial
-policy, because no statutory withdrawal right applies to them (subject to L8). **Multi-day packages must follow the
-package-tour rules (L4–L7).** WellXplore cannot simply copy competitors' "deposit non-refundable" or "10 % from
-booking" clauses for packages until a lawyer confirms them.
+**Conclusion for the draft policy:** day tours, experiences, hotels and transfers can follow a commercial
+cancellation policy (L9, L10). **Multi-day packages must follow the Package Tour Regulation.** That means a full refund
+30 days or more before departure (except legal charges); a deduction scale under 30 days only if written in the contract;
+organiser cancellation with the Art. 10 options; a minimum-participant notice at least 20 days ahead; transfer with 7 days'
+notice; refunds within 14 days; and no clause that waives these rights.
 
 # 4. Sources (accessed 21 December 2026)
 
@@ -100,14 +109,18 @@ Search summaries only:
 - https://www.travelocity.com/things-to-do/cappadocia-hot-air-balloons-by-butterfly-balloons.a2773604.activity-details
 - https://magpie.travel/things-to-do/cappadocia-hot-air-balloons-by-butterfly-balloons/2ceb16d7-128d-4aaf-b745-93805e56ecaa
 
-Legal (secondary):
+Legal (primary — consolidated official texts, read directly):
+
+- https://www.lexpera.com.tr/mevzuat/yonetmelikler/paket-tur-sozlesmeleri-yonetmeligi
+- https://www.lexpera.com.tr/mevzuat/yonetmelikler/mesafeli-sozlesmeler-yonetmeligi
+- https://www.tursab.org.tr/assets/assets/uploads/yonetmelikler/paket-tur-sozlesmeleri.pdf (TÜRSAB copy of the Regulation)
+
+Legal (secondary, used before the primary texts were reached):
 
 - https://www.tursab.org.tr/haberler/paket-tur-sozlesmeleri-yonetmeligi-hakkinda-onemli-duyuru_12073
 - https://muhammetcoban.com/tuketici-hukuku/paket-tur-sozlesmesi/
 - https://cimensurerhukuk.com/tuketici-hukuku/paket-tur-sozlesmesi-iptal-iade/
 - https://hukukcularevi.com/mesafeli-sozlesme-cayma-hakki-istisnalari/
 - https://cimensurerhukuk.com/mesafeli-sozlesme-ve-cayma-hakki/
-- https://www.lexpera.com.tr/mevzuat/yonetmelikler/paket-tur-sozlesmeleri-yonetmeligi (consolidated text; not opened)
-- https://www.lexpera.com.tr/mevzuat/yonetmelikler/mesafeli-sozlesmeler-yonetmeligi (consolidated text; not opened)
 
 Not found: Seyba Travel, Travel Agency Türkiye.
