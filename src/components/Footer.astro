@@ -19,6 +19,7 @@ const channelSets = {
 const socials = channelSets[lang].filter(([k]) => site.social[k]);
 const iconFor: Record<string, string> = { instagram: 'instagram', facebook: 'facebook', youtube: 'youtube' };
 import { cancellationApproved } from '../i18n/pages/cancellation';
+import { articleUi } from '../data/articles';
 ---
 <footer class="site-footer">
   <div class="container">
@@ -59,6 +60,7 @@ import { cancellationApproved } from '../i18n/pages/cancellation';
         <ul>
           {destinations.slice(0, 6).map((d) => (<li><a href={url(lang, `destinations/${d.slug}`)}>{pick(d.name, lang)}</a></li>))}
           <li><a href={url(lang, 'destinations')}>{t.nav.allDestinations} →</a></li>
+          <li><a href={url(lang, 'guides')}>{pick(articleUi.title, lang)}</a></li>
         </ul>
       </div>
 

@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Img from '../../../components/Img.astro';
+import Icon from '../../../components/Icon.astro';
+import TourCard from '../../../components/TourCard.astro';
+import ActivityCard from '../../../components/ActivityCard.astro';
+import { formatDate, langs, pick, url, type Lang } from '../../../i18n';
+import { articles, articleUi as u, type Article } from '../../../data/articles';
+import { tours } from '../../../data/tours';
+import { activities } from '../../../data/activities';
+import { getImage } from '../../../data/images';
+import { getImage as getAstroImage } from 'astro:assets';
+import { site } from '../../../config/site';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) => articles.map((article) => ({ params: { lang, slug: article.slug }, props: { article } })));
+}
+const { article: a } = Astro.props as { article: Article };
+const lang = Astro.params.lang as Lang;
+const title = pick(a.title, lang);
+const description = pick(a.description, lang);
+const base = Astro.site ?? site.url;
+
+// Related tours and activities; an unknown slug fails the build so links never break.
+const related = (a.related ?? []).map((path) => {
+  const [kind, slug] = path.split('/');
+  if (kind === 'tours') {
+    const tour = tours.find((x) => x.slug === slug);
+    if (!tour) throw new Error(`Guide ${a.slug}: unknown tour ${slug}`);
+    return tour.langs && !tour.langs.includes(lang) ? null : { tour };
+  }
+  const activity = activities.find((x) => x.slug === slug);
+  if (kind !== 'activities' || !activity) throw new Error(`Guide ${a.slug}: unknown link ${path}`);
+  return { activity };
+}).filter((x): x is NonNullable<typeof x> => !!x);
+
+const more = articles.filter((x) => x.slug !== a.slug).sort((x, y) => (x.destination === a.destination ? -1 : 0) - (y.destination === a.destination ? -1 : 0)).slice(0, 3);
+
+const img = getImage(a.image);
+const imgUrl = img ? new URL((await getAstroImage({ src: img, width: 1200, format: 'jpg' })).src, base).href : undefined;
+const pageUrl = new URL(Astro.url.pathname, base).href;
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    image: imgUrl ? [imgUrl] : undefined,
+    datePublished: a.published,
+    dateModified: a.updated,
+    inLanguage: lang === 'zh' ? 'zh-Hans' : 'en',
+    mainEntityOfPage: pageUrl,
+    author: { '@type': 'Organization', name: site.name, url: site.url },
+    publisher: { '@type': 'Organization', name: site.name, url: site.url },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: a.faq.map((f) => ({ '@type': 'Question', name: pick(f.q, lang), acceptedAnswer: { '@type': 'Answer', text: pick(f.a, lang) } })),
+  },
+];
+---
+<BaseLayout lang={lang} title={pick(a.metaTitle ?? a.title, lang)} description={description} image={a.image} jsonLd={ld}>
+  <PageHero lang={lang} title={title} eyebrow={pick(u.dest[a.destination], lang)} image={a.image} crumbs={[{ label: pick(u.eyebrow, lang), href: url(lang, 'guides') }, { label: title }]} vivid />
+
+  <section class="section">
+    <div class="container">
+      <article class="prose guide">
+        <p class="hint">{pick(u.by, lang)} · {pick(u.updated, lang)} {formatDate(a.updated, lang)}</p>
+        <div class="guide-answer">
+          <span class="eyebrow">{pick(u.inShort, lang)}</span>
+          <p class="lead">{pick(a.lead, lang)}</p>
+        </div>
+
+        {a.sections.map((s) => (
+          <>
+            <h2>{pick(s.h, lang)}</h2>
+            {s.p?.map((p) => <p>{pick(p, lang)}</p>)}
+            {s.items && (s.ordered ? (
+              <ol class="guide-list">{s.items.map((it) => <li><h3>{pick(it.name, lang)}</h3><p>{pick(it.text, lang)}</p></li>)}</ol>
+            ) : (
+              <ul class="guide-list">{s.items.map((it) => <li><strong>{pick(it.name, lang)}:</strong> {pick(it.text, lang)}</li>)}</ul>
+            ))}
+          </>
+        ))}
+
+        <div class="guide-ask">
+          <p>{pick(u.ask, lang)}</p>
+          <a class="btn btn--primary" href={url(lang, 'inquiry')}>{pick(u.askCta, lang)} <Icon name="arrow-right" /></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section section--sand" aria-labelledby="h-related">
+      <div class="container">
+        <div class="section-head"><div><h2 id="h-related">{pick(u.related, lang)}</h2></div></div>
+        <div class="grid grid--3">
+          {related.map((r) => ('tour' in r ? <TourCard tour={r.tour!} lang={lang} /> : <ActivityCard activity={r.activity!} lang={lang} />))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--paper" id="faq" aria-labelledby="h-faq">
+    <div class="container hub-faq">
+      <div class="section-head"><div><span class="eyebrow">FAQ</span><h2 id="h-faq">{pick(u.faq, lang)}</h2></div></div>
+      {a.faq.map((f) => (
+        <details>
+          <summary><h3>{pick(f.q, lang)}</h3><Icon name="chevron-down" /></summary>
+          <p>{pick(f.a, lang)}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-more">
+    <div class="container">
+      <div class="section-head"><div><h2 id="h-more">{pick(u.more, lang)}</h2></div><a class="link-arrow" href={url(lang, 'guides')}>{pick(u.title, lang)} <Icon name="arrow-right" /></a></div>
+      <div class="grid grid--3">
+        {more.map((m) => (
+          <a class="dest-card reveal" href={url(lang, `guides/${m.slug}`)}>
+            <Img image={m.image} alt={pick(m.title, lang)} sizes="(max-width: 640px) 100vw, 33vw" widths={[360, 600, 900]} />
+            <div class="dest-card__body">
+              <span class="dest-card__region">{pick(u.dest[m.destination], lang)}</span>
+              <h3>{pick(m.title, lang)}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

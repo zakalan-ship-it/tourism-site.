@@ -12,6 +12,7 @@ import { reviews } from '../src/data/reviews';
 import { guestPhotos } from '../src/data/gallery';
 import { generalFaq } from '../src/data/faq';
 import { cancellation, cancelSummary } from '../src/i18n/pages/cancellation';
+import { articles, articleUi } from '../src/data/articles';
 import { phrases } from '../src/data/phrases';
 import { about } from '../src/i18n/pages/about';
 import { legal } from '../src/i18n/pages/legal';
@@ -55,7 +56,7 @@ function walk(o: any, path: string) {
   if (Array.isArray(o)) o.forEach((v, i) => walk(v, `${path}[${i}]`));
   else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) walk(v, `${path}.${k}`);
 }
-walk({ destinations, regions, tours, activities, vehicles, routes, locationSuggestions, reviews, guestPhotos, generalFaq, inspiration, phrases, about, legal, cancellation, cancelSummary }, 'data');
+walk({ destinations, regions, tours, activities, vehicles, routes, locationSuggestions, reviews, guestPhotos, generalFaq, inspiration, phrases, about, legal, cancellation, cancelSummary, articles, articleUi }, 'data');
 
 // 3. Phrase keys used by tours/activities exist.
 const usedKeys = [...tours.flatMap((t) => [...t.included, ...t.excluded, ...(t.important ?? [])]), ...activities.flatMap((a) => a.includes)].filter((x): x is string => typeof x === 'string');

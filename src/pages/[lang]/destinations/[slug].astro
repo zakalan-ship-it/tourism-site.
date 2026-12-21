@@ -11,6 +11,7 @@ import { pageIdFor, pageRoutes, routes } from '../../../data/transfers';
 import { fmt, formatPrice, langs, minutesLabel, pick, url, useTranslations, type Lang } from '../../../i18n';
 import { destinations, regions } from '../../../data/destinations';
 import { getHub, type HubItem } from '../../../data/hubs';
+import { articles, articleUi } from '../../../data/articles';
 import { dayTourPageFor } from '../../../data/day-tours';
 import { experiencePageFor, transferPageFor } from '../../../data/city-pages';
 import { offerPrice, tours, toursFor } from '../../../data/tours';
@@ -41,6 +42,7 @@ const minPrice = perPerson.length ? Math.min(...perPerson) : null;
 const dActs = activities.filter((a) => a.destination === d.slug);
 const dRoutes = pageRoutes.filter((r) => r.destination === d.slug);
 const others = destinations.filter((x) => x.slug !== d.slug && x.region === d.region).concat(destinations.filter((x) => x.region !== d.region)).slice(0, 4);
+const dGuides = articles.filter((x) => x.destination === d.slug);
 const gallery = d.gallery?.length ? d.gallery.slice(0, 2) : [];
 
 /** A tour or activity linked from the hub text: 'tours/<slug>' or 'activities/<slug>'. Null if not offered in this language. */
@@ -277,6 +279,21 @@ const description = hub ? pick(hub.description, lang) : pick(d.intro, lang);
     </section>
   )}
 
+  {dGuides.length > 0 && (
+    <section class="section" aria-labelledby="h-guides">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">{pick(articleUi.eyebrow, lang)}</span><h2 id="h-guides">{pick(articleUi.title, lang)}</h2></div><a class="link-arrow" href={url(lang, 'guides')}>{pick(articleUi.more, lang)} <Icon name="arrow-right" /></a></div>
+        <div class="grid grid--3">
+          {dGuides.map((g) => (
+            <a class="dest-card reveal" href={url(lang, `guides/${g.slug}`)}>
+              <Img image={g.image} alt={pick(g.title, lang)} sizes="(max-width: 640px) 100vw, 33vw" widths={[360, 600, 900]} />
+              <div class="dest-card__body"><h3>{pick(g.title, lang)}</h3></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
   {hub ? (
     <section class="section section--paper" id="faq" aria-labelledby="h-faq">
       <div class="container hub-faq">

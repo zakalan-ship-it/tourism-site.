@@ -1027,3 +1027,13 @@ h1, h2, .hero__title { text-wrap: balance; }
   body.has-sticky-cta .cookie { bottom: calc(86px + env(safe-area-inset-bottom)); }
 }
 @media print { .sticky-cta { display: none !important; } }
+
+/* Travel guide articles */
+.guide-answer { background: var(--sand, #f6f0e6); border-left: 4px solid var(--gold, #b08d4f); border-radius: 12px; padding: 20px 24px; margin: 18px 0 8px; }
+.guide-answer .lead { margin: 6px 0 0; color: var(--ink); }
+.prose ol.guide-list { padding-left: 24px; }
+.guide-list li { margin-bottom: 14px; }
+.guide-list h3 { font-size: 1.15rem; margin: 0 0 4px; }
+.guide-list p { margin: 0; }
+.guide-ask { margin-top: 40px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 12px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+.guide-ask p { margin: 0; }
