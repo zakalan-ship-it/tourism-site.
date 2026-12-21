@@ -55,7 +55,7 @@ Pamukkale 7 · Bursa 1.
 | 18 | What to bring / prepare | 158 of 158 | DATA REQUIRED |
 | 19 | Who should contact us first (mobility, health, pregnancy) | 158 of 158 | DATA REQUIRED; partner-dependent for balloons, jeep, ATV, boats |
 | 20 | Product FAQs | 0 of 158 have their own FAQ | Proposed in Doc 5 |
-| 21 | Team-guide languages | not recorded | DATA REQUIRED (Doc 1, section 3) |
+| 21 | Team-guide languages | Chinese and English (owner-confirmed 21 Dec 2026) | Resolved |
 
 # 3. The ten questions — summary by area
 

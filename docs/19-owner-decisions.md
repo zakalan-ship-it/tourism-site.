@@ -14,7 +14,7 @@ subtitle: "Document 8 of 8 · Deliverables F and G · 21 December 2026 · Fill i
 | --- | --- | --- | --- | --- |
 | O-01 | Who are the WellXplore team guides? How many, and are they licensed professional guides? | List names / number | Required before G-01, G-08 and G-12 | |
 | O-02 | Can "exclusive" be documented (a written agreement, or working only for WellXplore)? | Keep "exclusive" / use "carefully selected" | Use "carefully selected" unless documented | |
-| O-03 | Do team guides guide in **Mandarin**? | Yes, all / some (who) / no | If no, the Chinese pages need a clear language notice | |
+| O-03 | Do team guides guide in **Mandarin**? | Yes, all / some (who) / no | — | **Yes (owner, 21 Dec 2026)** |
 | O-04 | When is the guest told who their guide is? | Before booking / in the confirmation / X days before | In the written confirmation | |
 | O-05 | Who guides the day trips from Istanbul (Gallipoli, Bursa, Edirne, İznik, Sapanca, Şile, Princes' Islands)? | Founders / team / partner, per trip | Per trip | |
 | O-06 | Who guides each leg of the 9 tours outside Istanbul that show the founder line? | Per tour | Per tour | |

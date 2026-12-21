@@ -58,7 +58,7 @@ Before it is published, please confirm:
 
 1. **Who are the WellXplore team guides?** How many are there, and are all of them licensed professional tour guides (kokartlı / ruhsatlı)?
 2. **What does "exclusive" mean?** For example, do they work only for WellXplore, or under a written agreement? If it cannot be documented, we recommend leaving out the word "exclusive" ("carefully selected WellXplore guides").
-3. **Languages.** Do the team guides guide in **Chinese (Mandarin)**? The site currently promises English **and Chinese** on every Istanbul tour. If a team guide speaks English only, Chinese guests could get an English-only guide.
+3. **Languages.** ✔ **Confirmed by the owner (21 Dec 2026): the team guides also guide in Chinese.** The English-and-Chinese promise on Istanbul tours therefore holds whoever guides.
 4. **Notice.** When will a guest learn who their guide is? The current text promises "we always tell you before you book". Options: before booking; in the written confirmation; or a set number of days before the tour.
 5. **Day trips from Istanbul.** Who guides Gallipoli, Bursa, Edirne, İznik, Sapanca/Kartepe, Şile/Ağva and the Princes' Islands: the founders, team guides or local partners?
 6. **The 9 tours outside Istanbul** (finding 4). Who guides each part?

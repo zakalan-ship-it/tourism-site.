@@ -48,7 +48,7 @@ Source today: **Field** = the data model already has it. **Partial** = present o
 | 16 | Transportation | Partial (inclusion lines) | Type of transport; vehicle model and capacity only if confirmed. |
 | 17 | Pickup and drop-off | Partial (99 tours mention pickup or airport; experiences have "meeting point") | Areas covered, time window. **16 tours state no pickup or meeting point.** |
 | 18 | Group size / private | Partial (maxGroup on per-group tours; 15 of 16 small-group tours have **no minimum** and no maximum) | Private: "your party only, up to N". Small group: "max N, min N". DATA REQUIRED for small groups. |
-| 19 | Guide language | Partial ("English or Chinese") | Founders: EN + ZH. Team guides: DATA REQUIRED. Partners: "Chinese-speaking guide on request" (PENDING SUPPLIER CONFIRMATION, 21 tours). |
+| 19 | Guide language | Partial ("English or Chinese") | Founders and WellXplore team guides: EN + ZH (owner-confirmed). Partners: "Chinese-speaking guide on request" (PENDING SUPPLIER CONFIRMATION, 21 tours). |
 | 20 | Guide and delivery model | Partial (ledBy on 76 tours; default line on 39) | One of the three service types (Document 1, section 4). |
 | 21 | Seasonal and weather notes | Partial | Balloons, boats, Pamukkale sunset, snow (Erciyes). |
 | 22 | Important information | Field | Keep (closing days, dress codes, prayer times). |

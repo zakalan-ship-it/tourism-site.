@@ -62,7 +62,7 @@ existing page.
 | Existing ZH | 正文："……我们只接小团，这样每一次旅行都能由我们亲自带领。" · 说明："根据您的出行日期，由 Özlem 或 Mesut 亲自为您导游。旺季时可能由我们信赖的持证合作导游带团——我们一定会在预订前告知您。" |
 | Proposed ZH | 正文："……我们只接小团，每一段行程都由我们亲自策划。" · 说明："在伊斯坦布尔，只要时间允许，Özlem 或 Mesut 会亲自为您导游；如两位都无法出行，将由我们精心挑选的 WellXplore 团队导游陪同您，服务标准、专业水准和细致关怀始终如一。【导游姓名会在预订确认中告知您。】" |
 | Reason | The founders' clarification; backup guides are WellXplore team guides, not partners "in busiest weeks". |
-| Verification | DATA REQUIRED: team guides (licensed? "exclusive"?), languages, and when the guest is told (Doc 1 §3). |
+| Verification | Languages confirmed (team guides speak Chinese, owner, 21 Dec 2026). Still DATA REQUIRED: team guides licensed? "exclusive" documented? When is the guest told (Doc 1 §3)? |
 | Commercial impact | Keeps founder appeal; adds reliability. |
 | Operational impact | You must be able to tell guests their guide's name by the promised time. |
 | Status | NOT APPROVED · DATA REQUIRED |
@@ -122,10 +122,10 @@ existing page.
 | Field | Text |
 | --- | --- |
 | Existing EN | "Yes. Our founders Mesut and Özlem are licensed guides who both guide in Mandarin and English. In our busiest weeks a trusted, licensed partner guide may lead a tour — we always tell you before you book." |
-| Proposed EN | "Yes. Our founders Mesut and Özlem both guide in Mandarin and English, and guide our Istanbul tours whenever their schedule allows. [If neither is available, a WellXplore guide who speaks Mandarin accompanies you.] Outside Istanbul, Chinese-speaking partner guides can be arranged on request, subject to availability." |
+| Proposed EN | "Yes. Our founders Mesut and Özlem both guide in Mandarin and English, and guide our Istanbul tours whenever their schedule allows. If neither is available, a WellXplore guide who also speaks Mandarin accompanies you. Outside Istanbul, Chinese-speaking partner guides can be arranged on request, subject to availability." |
 | Existing ZH | "有。创始人 Mesut 和 Özlem 都是持证导游，中文、英文都能讲解。在最繁忙的几周，可能由我们信任的持证合作导游带团——我们一定会在您预订前告知。" |
-| Proposed ZH | "有。创始人 Mesut 和 Özlem 都能用中文和英语讲解，只要时间允许，伊斯坦布尔的行程都由他们亲自带领。【如两位无法出行，将由会讲中文的 WellXplore 团队导游陪同。】伊斯坦布尔以外，可按需安排会讲中文的合作导游，视导游档期而定。" |
-| Verification | **DATA REQUIRED:** do team guides speak Mandarin? If not, the bracketed sentence must change to "an English-speaking WellXplore guide", and the Chinese pages need a clear notice. SUPPLIER: Chinese-speaking partner guides. |
+| Proposed ZH | "有。创始人 Mesut 和 Özlem 都能用中文和英语讲解，只要时间允许，伊斯坦布尔的行程都由他们亲自带领。如两位无法出行，将由同样会讲中文的 WellXplore 团队导游陪同。伊斯坦布尔以外，可按需安排会讲中文的合作导游，视导游档期而定。" |
+| Verification | Team guides speak Mandarin: **confirmed by the owner, 21 Dec 2026**. SUPPLIER: Chinese-speaking partner guides. |
 | Commercial impact | Critical for the Chinese market: the language promise is the main reason Chinese guests choose WellXplore. |
 | Status | NOT APPROVED · DATA REQUIRED |
 
@@ -156,9 +156,9 @@ existing page.
 | Field | Text |
 | --- | --- |
 | Existing EN | "Led in person by Mesut or Özlem, depending on your dates. Both guide in English and 中文." |
-| Proposed EN | "Guided personally by Mesut or Özlem whenever their schedule allows; otherwise by one of our carefully selected WellXplore guides. Mesut and Özlem guide in English and 中文 [team guides: languages DATA REQUIRED]." |
+| Proposed EN | "Guided personally by Mesut or Özlem whenever their schedule allows; otherwise by one of our carefully selected WellXplore guides. All our Istanbul guides guide in English and 中文." |
 | Existing ZH | "根据您的出行日期，由 Özlem 或 Mesut 亲自带团——两位都能用中文和英语讲解。" |
-| Proposed ZH | "只要时间允许，由 Özlem 或 Mesut 亲自带团；如两位无法出行，将由我们精心挑选的 WellXplore 团队导游带领。Özlem 和 Mesut 都能用中文和英语讲解【团队导游语言：待确认】。" |
+| Proposed ZH | "只要时间允许，由 Özlem 或 Mesut 亲自带团；如两位无法出行，将由我们精心挑选的 WellXplore 团队导游带领。所有伊斯坦布尔导游都能用中文和英语讲解。" |
 | Reason | One string controls 30 pages; today it promises a founder on every date. |
 | Verification | DATA REQUIRED (Doc 1 §3). |
 | Operational impact | None, but must match how guides are actually assigned. |
@@ -187,7 +187,7 @@ antalya-turquoise-coast-5-days.
 | Proposed EN | "Your private licensed guide in English or Chinese, about 8 hours — Mesut or Özlem whenever available, otherwise a WellXplore guide" |
 | Existing ZH | e.g. "专属持证导游（Mesut 或 Özlem），中英文讲解，约8小时" |
 | Proposed ZH | "专属持证导游，中英文讲解，约8小时——时间允许时由 Mesut 或 Özlem 亲自带领，否则由 WellXplore 团队导游带领" |
-| Verification | DATA REQUIRED: "in English or Chinese" holds only if team guides speak Chinese. |
+| Verification | "In English or Chinese" holds for team guides too (confirmed by the owner, 21 Dec 2026). |
 | Commercial impact | Inclusion text becomes longer. Alternative: "Your private licensed WellXplore guide …" and rely on the guide line (G-01). |
 | Status | NOT APPROVED · DATA REQUIRED |
 
