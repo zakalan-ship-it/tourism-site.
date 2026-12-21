@@ -17,8 +17,8 @@ subtitle: "Document 8 of 8 · Deliverables F and G · 21 December 2026 · Fill i
 | O-03 | Do team guides guide in **Mandarin**? | Yes, all / some (who) / no | — | **Yes (owner, 21 Dec 2026)** |
 | O-04 | When is the guest told who their guide is? | Before booking / in the confirmation / X days before | — | **The day before the tour (owner, 21 Dec 2026)** |
 | O-05 | Who guides the day trips from Istanbul (Gallipoli, Bursa, Edirne, İznik, Sapanca, Şile, Princes' Islands)? | Founders / team / partner, per trip | Per trip | |
-| O-06 | Who guides each leg of the 9 tours outside Istanbul that show the founder line? | Per tour | Per tour | |
-| O-07 | Who delivers the 4 shared Istanbul experiences (Hagia Sophia walk, Topkapı & Cistern, food tour, Grand Bazaar)? | WellXplore guide / partner | — | |
+| O-06 | The 9 tours that show the founder line: who guides the parts **outside Istanbul**? (Istanbul parts follow the confirmed Istanbul model.) | Per tour | Per tour | |
+| O-07 | Who delivers the 4 shared Istanbul experiences (Hagia Sophia walk, Topkapı & Cistern, food tour, Grand Bazaar)? | WellXplore guide / partner | — | **WellXplore: Mesut or Özlem depending on availability, otherwise a team guide (owner, 21 Dec 2026)** |
 | O-08 | Description sentences "with Mesut or Özlem" | A keep / B "your WellXplore guide" | B | |
 | O-09 | Is "chosen and briefed by Mesut and Özlem" true for every partner? | Yes / list exceptions | — | |
 | O-10 | Approve the core positioning sentence (Doc 1 §4), EN and ZH? | Approve / amend | Approve, adding "In Istanbul" | |

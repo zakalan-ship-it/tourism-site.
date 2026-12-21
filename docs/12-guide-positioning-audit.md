@@ -61,7 +61,9 @@ Status of the facts needed before publication:
 3. **Languages.** ✔ **Confirmed by the owner (21 Dec 2026): the team guides also guide in Chinese.** The English-and-Chinese promise on Istanbul tours therefore holds whoever guides.
 4. **Notice.** ✔ **The guest is told the guide's name the day before the tour** (owner, 21 Dec 2026). This replaces the current "we always tell you before you book".
 5. **Day trips from Istanbul.** Who guides Gallipoli, Bursa, Edirne, İznik, Sapanca/Kartepe, Şile/Ağva and the Princes' Islands: the founders, team guides or local partners?
-6. **The 9 tours outside Istanbul** (finding 4). Who guides each part?
+6. **The 9 tours outside Istanbul** (finding 4). Istanbul parts follow the Istanbul model. Who guides the parts outside Istanbul?
+
+**Owner clarification (21 Dec 2026):** Mesut and Özlem guide **most** Istanbul tours, depending on their availability. They do not promise to guide every one. When neither is available, a licensed, Chinese-speaking WellXplore team guide leads the tour. This is exactly what the proposed wording says: "whenever their schedule allows". It is also why the current wording ("led by us in person", "全程亲自带团") has to change.
 
 # 4. Recommended positioning framework
 

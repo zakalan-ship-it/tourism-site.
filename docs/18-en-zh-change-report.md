@@ -176,7 +176,7 @@ antalya-turquoise-coast-5-days.
 | Proposed EN (template) | "In Istanbul: Mesut or Özlem whenever their schedule allows, otherwise a WellXplore guide. In [destination]: [licensed local partner guide / DATA REQUIRED]." |
 | Proposed ZH (template) | "伊斯坦布尔段：只要时间允许由 Özlem 或 Mesut 亲自带领，否则由 WellXplore 团队导游带领。[目的地]段：[当地持证合作导游 / 待确认]。" |
 | Reason | The founder promise must not be extended outside Istanbul without evidence. |
-| Verification | **DATA REQUIRED for each tour**: who guides each leg? For the Gallipoli and Bursa day trips from Istanbul, do the founders or a team guide travel along? |
+| Verification | Istanbul part: confirmed by the owner (21 Dec 2026). **Still DATA REQUIRED, only for the parts outside Istanbul**: who guides in Gallipoli, Bursa, Cappadocia, the Aegean and Antalya on these tours? |
 | Status | NOT APPROVED · DATA REQUIRED |
 
 ## G-03 · Inclusion lines naming the founders (34 tours)
@@ -218,12 +218,12 @@ antalya-turquoise-coast-5-days.
 | Field | Text |
 | --- | --- |
 | Existing EN | Hagia Sophia walk, Topkapı & Cistern, Istanbul food tour, Grand Bazaar tour: "Professional licensed guide". Private guide experience: "Mesut or Özlem as your own guide, in English or Mandarin …" |
-| Proposed EN | If WellXplore guides them: "Your licensed WellXplore guide — Mesut or Özlem whenever available". If a partner runs them: "Licensed guide from our partner [name]". Private guide: as G-03. |
+| Proposed EN | "Your licensed WellXplore guide, in English or Chinese — Mesut or Özlem whenever their schedule allows". Private guide: as G-03. |
 | Existing ZH | "专业持证导游" · "由 Mesut 或 Özlem 担任您的专属导游，中英文均可……" |
-| Proposed ZH | "WellXplore 持证导游——时间允许时由 Mesut 或 Özlem 亲自带领" / "合作方【名称】的持证导游" |
-| Verification | **DATA REQUIRED:** who delivers each of these experiences? The shared ones are priced per person ($45–$100). |
-| Commercial impact | Positive if WellXplore guides them, because that is a differentiator not shown today. |
-| Status | NOT APPROVED · DATA REQUIRED |
+| Proposed ZH | "WellXplore 持证导游，中英文讲解——时间允许时由 Mesut 或 Özlem 亲自带领" |
+| Verification | Owner (21 Dec 2026): Istanbul tours are guided by Mesut or Özlem depending on availability (most of the time), otherwise by WellXplore team guides. This applies to these Istanbul experiences too. |
+| Commercial impact | Positive: shows WellXplore's own guiding, a differentiator these pages do not mention today. |
+| Status | NOT APPROVED |
 
 ## G-17 · Istanbul hub FAQ (Mandarin guides)
 
