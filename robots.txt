@@ -1,5 +1,2 @@
 User-agent: *
 Allow: /
-Disallow: /tourism-site./preview/
-
-Sitemap: https://zakalan-ship-it.github.io/tourism-site./sitemap-index.xml
