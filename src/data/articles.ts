@@ -1,6 +1,7 @@
 import type { L } from '../i18n/languages';
 import { istanbulArticles } from './articles-istanbul';
 import { moreArticles } from './articles-more';
+import { questionArticles } from './articles-questions';
 
 /**
  * Travel guide articles (/guides/). Written for search: each opens with a short direct answer
@@ -29,7 +30,7 @@ export interface Article {
   related?: string[];
 }
 
-export const articles: Article[] = [...istanbulArticles, ...moreArticles];
+export const articles: Article[] = [...istanbulArticles, ...moreArticles, ...questionArticles];
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
 
 export const articleUi = {
