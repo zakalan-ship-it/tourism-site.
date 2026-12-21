@@ -36,6 +36,8 @@ const related = activities.filter((x) => x.slug !== a.slug && (x.category === a.
 const finalPrice = a.priceFrom !== null ? (a.offer ? offerPrice(a.priceFrom, a.offer.discount) : a.priceFrom) : null;
 const pageUrl = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const waText = waMessage(lang, title, pageUrl);
+// Balloon watching is in the balloon category but has no flight, so it takes the standard cancellation line.
+const isBalloonFlight = a.category === 'balloon' && a.slug !== 'cappadocia-balloon-watching';
 const kinds = a.category === 'balloon' ? (['supplier'] as const) : a.category === 'private' ? (['private'] as const) : ([] as const);
 const unitText = a.priceUnit === 'group' ? t.common.perGroup : a.priceUnit === 'boat' ? t.common.perBoat : t.common.perPerson;
 // A bookable experience, so TouristTrip with its starting price (the place itself is the destination page).
@@ -100,7 +102,7 @@ const ld = {
           </>
         )}
       </section>
-      <CancellationInfo lang={lang} kind={a.category === 'balloon' ? 'balloon' : 'standard'} />
+      <CancellationInfo lang={lang} kind={isBalloonFlight ? 'balloon' : 'standard'} />
       <Faq variant="detail" items={activityFaq(a, lang)} title={t.trust.activityFaqTitle} />
       <ReviewsSection lang={lang} variant="product" slug={a.slug} kind="activity" />
       <section id="inquiry" aria-label={t.activity.inquireTitle}>
