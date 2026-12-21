@@ -37,8 +37,8 @@ export const tours: Tour[] = [
       zh: '蓝色清真寺、古竞技场、圣索菲亚、地下水宫、大巴扎和托普卡帕宫——由专属持证导游带您步行深度游览。',
     },
     overview: {
-      en: 'All the great sights of the historic peninsula are within walking distance, so this day is on foot with Mesut or Özlem as your private guide, in English or Chinese. You buy your own tickets (we help you book them online in advance) and choose where to eat. No shopping stops, no group restaurants.',
-      zh: '历史半岛的主要景点都在步行范围内，这一天由 Mesut 或 Özlem 担任您的私人导游，中英文讲解，全程步行。门票由您自行购买（我们协助提前在线预订），餐厅自由选择。不进购物店，不吃团餐。',
+      en: 'All the great sights of the historic peninsula are within walking distance, so this day is on foot with your private guide, in English or Chinese. You buy your own tickets (we help you book them online in advance) and choose where to eat. No shopping stops, no group restaurants.',
+      zh: '历史半岛的主要景点都在步行范围内，这一天由您的私人导游中英文讲解，全程步行。门票由您自行购买（我们协助提前在线预订），餐厅自由选择。不进购物店，不吃团餐。',
     },
     highlights: [
       { en: 'Blue Mosque and the ancient Hippodrome', zh: '蓝色清真寺与古竞技场' },
@@ -80,8 +80,8 @@ export const tours: Tour[] = [
       zh: '多尔玛巴赫切宫、横跨欧亚的博斯普鲁斯游船、奥塔科伊午餐，再从塔克西姆漫步独立大街——专属导游+私人专车。',
     },
     overview: {
-      en: 'Istanbul beyond the old city, without the hassle of getting around: a private car and driver take you along the Bosphorus while Mesut or Özlem guides you in English or Chinese. The sultans’ waterside palace, a cruise between two continents, the mosque under the bridge in Ortaköy and the busy heart of modern Istanbul.',
-      zh: '老城之外的伊斯坦布尔，交通全程无忧：私人专车沿博斯普鲁斯海峡接送，由 Mesut 或 Özlem 中英文讲解。苏丹的水岸宫殿、横跨两大洲的游船、奥塔科伊大桥下的清真寺，以及现代伊斯坦布尔最热闹的中心。',
+      en: 'Istanbul beyond the old city, without the hassle of getting around: a private car and driver take you along the Bosphorus while your guide explains it all in English or Chinese. The sultans’ waterside palace, a cruise between two continents, the mosque under the bridge in Ortaköy and the busy heart of modern Istanbul.',
+      zh: '老城之外的伊斯坦布尔，交通全程无忧：私人专车沿博斯普鲁斯海峡接送，由导游中英文讲解。苏丹的水岸宫殿、横跨两大洲的游船、奥塔科伊大桥下的清真寺，以及现代伊斯坦布尔最热闹的中心。',
     },
     highlights: [
       { en: 'Dolmabahçe Palace and its gardens on the Bosphorus', zh: '博斯普鲁斯海峡畔的多尔玛巴赫切宫及花园' },
@@ -123,8 +123,8 @@ export const tours: Tour[] = [
       zh: '只有一天时间？圣索菲亚、地下水宫、多尔玛巴赫切宫、博斯普鲁斯游船和香料市场——专属导游+私人专车，一天看遍精华。',
     },
     overview: {
-      en: 'Made for travellers with a single day, a stopover or a cruise-ship visit. Your private car saves time between the old city and the Bosphorus, and Mesut or Özlem plans the order to avoid queues — guiding you in English or Chinese.',
-      zh: '专为只有一天、转机停留或邮轮靠港的旅客设计。私人专车在老城与海峡之间节省时间，Mesut 或 Özlem 合理安排顺序避开排队，中英文讲解。',
+      en: 'Made for travellers with a single day, a stopover or a cruise-ship visit. Your private car saves time between the old city and the Bosphorus, and your guide plans the order to avoid queues — guiding you in English or Chinese.',
+      zh: '专为只有一天、转机停留或邮轮靠港的旅客设计。私人专车在老城与海峡之间节省时间，导游合理安排顺序避开排队，中英文讲解。',
     },
     highlights: [
       { en: 'Hagia Sophia and the Basilica Cistern', zh: '圣索菲亚与地下水宫' },
@@ -164,8 +164,8 @@ export const tours: Tour[] = [
       zh: '在伊斯坦布尔最具代表性的地方尽情拍照，留下美好回忆：屋顶露台美景、奥塔科伊、独立大街电车、加拉塔、阿尔纳武特柯伊码头和彩色的巴拉特。',
     },
     overview: {
-      en: 'A day planned around the camera, not the clock. Your private car takes you from one photo spot to the next and Mesut or Özlem knows the best angles, the best light and the quiet corners — and takes the photos of your whole group, so nobody is left out. Stay as long as you want at each stop. Guided in English or Chinese.',
-      zh: '以镜头而非时间为中心安排的一天。私人专车带您从一个机位到下一个机位，Mesut 或 Özlem 熟知最佳角度、最美光线和安静角落——还会为全团拍合影，谁都不落下。每个地方想停多久就停多久。中英文讲解。',
+      en: 'A day planned around the camera, not the clock. Your private car takes you from one photo spot to the next and your guide knows the best angles, the best light and the quiet corners — and takes the photos of your whole group, so nobody is left out. Stay as long as you want at each stop. Guided in English or Chinese.',
+      zh: '以镜头而非时间为中心安排的一天。私人专车带您从一个机位到下一个机位，导游熟知最佳角度、最美光线和安静角落——还会为全团拍合影，谁都不落下。每个地方想停多久就停多久。中英文讲解。',
     },
     highlights: [
       { en: 'Rooftop views over Hagia Sophia and the Blue Mosque from Seven Hills Restaurant', zh: '在七丘餐厅（Seven Hills）屋顶远眺圣索菲亚和蓝色清真寺' },
@@ -221,8 +221,8 @@ export const tours: Tour[] = [
       zh: '从塔克西姆一路走到卡拉柯伊，一个下午尝遍伊斯坦布尔十大街头美味：芝麻圈、湿汉堡、米饭酿青口、烤羊肠卷、土耳其咖啡、马拉什拉丝冰淇淋、石窑肉末薄饼与船形披萨、辣味碎麦团，以及 Güllüoğlu 的开心果千层蜜饼。',
     },
     overview: {
-      en: 'Istanbul tells its story through food. On this walk Mesut or Özlem takes you from the hilltop at Taksim, along İstiklal Street and through the old fish market, past Galata Tower and down to the Karaköy waterfront — stopping at historic food shops, stone ovens and the street carts locals queue at. Every stop is a small tasting, not a full meal, so you can try ten specialities and still enjoy each one. Your guide explains what is in each dish, how it is made and the story behind it, in Mandarin or English, and helps with photos along the way. The route is all downhill, with two sit-down rests. No shopping stops.',
-      zh: '伊斯坦布尔的故事，藏在它的美食里。Mesut 或 Özlem 将带您从山顶的塔克西姆出发，沿独立大街穿过老鱼市，经过加拉塔塔，一路走到卡拉柯伊海边——沿途探访百年老店、石窑烤炉和本地人排队的街头小摊。每一站都是小份品尝而不是正餐，十种美味都能尝到、每一口都能好好享受。导游用中文讲解每道菜的食材、做法和背后的故事，并沿途帮您拍照。全程下坡，中途两次坐下休息，全程无购物店。',
+      en: 'Istanbul tells its story through food. On this walk your guide takes you from the hilltop at Taksim, along İstiklal Street and through the old fish market, past Galata Tower and down to the Karaköy waterfront — stopping at historic food shops, stone ovens and the street carts locals queue at. Every stop is a small tasting, not a full meal, so you can try ten specialities and still enjoy each one. Your guide explains what is in each dish, how it is made and the story behind it, in Mandarin or English, and helps with photos along the way. The route is all downhill, with two sit-down rests. No shopping stops.',
+      zh: '伊斯坦布尔的故事，藏在它的美食里。导游将带您从山顶的塔克西姆出发，沿独立大街穿过老鱼市，经过加拉塔塔，一路走到卡拉柯伊海边——沿途探访百年老店、石窑烤炉和本地人排队的街头小摊。每一站都是小份品尝而不是正餐，十种美味都能尝到、每一口都能好好享受。导游用中文讲解每道菜的食材、做法和背后的故事，并沿途帮您拍照。全程下坡，中途两次坐下休息，全程无购物店。',
     },
     highlights: [
       { en: '10 tastings: from simit and wet burger to kokoreç, mussels and pistachio baklava', zh: '十道品尝：从芝麻圈、湿汉堡到烤羊肠卷、酿青口和开心果千层蜜饼' },
@@ -256,7 +256,7 @@ export const tours: Tour[] = [
       },
     ],
     included: [
-      { en: 'Your licensed guide (Mesut or Özlem) in Mandarin or English, about 5.5 hours', zh: '持证导游（Mesut 或 Özlem）中文或英文讲解，约5.5小时' },
+      { en: 'Your licensed guide in Mandarin or English, about 5.5 hours', zh: '持证导游中文或英文讲解，约5.5小时' },
       { en: 'All 10 food tastings listed above (small, shared portions)', zh: '上述全部十道美食品尝（小份、分享式）' },
       { en: 'Drinks with the tastings: Turkish tea, Turkish coffee, ayran and bottled water', zh: '品尝配饮：土耳其红茶、土耳其咖啡、土耳其咸酸奶和瓶装水' },
       { en: 'A Chinese / English food card to keep, with names and allergens', zh: '中英文美食卡（含菜名和过敏原），可带走留念' },
@@ -432,8 +432,8 @@ export const tours: Tour[] = [
       zh: '第一天：托普卡帕宫、圣索菲亚、古竞技场、蓝色清真寺和地下水宫；第二天：大巴扎、博斯普鲁斯海峡游船、多尔玛巴赫切宫、独立大街和加拉塔——专属持证中文导游全程陪同。',
     },
     overview: {
-      en: 'The two days most of our guests ask for. Mesut or Özlem guides you privately in English or Chinese, you buy your own tickets (we help you book them in advance) and eat where you like. We move by tram, ferry and on foot — the way locals do — and keep the pace comfortable. $480 for both days instead of $500.',
-      zh: '我们的中文客人最常预订的两日行程。Mesut 或 Özlem 全程中文私人讲解，门票自行购买（我们协助提前预订），餐厅自由选择。我们像本地人一样乘电车、渡轮并步行游览，节奏舒适。两天合计480美元（原价500美元）。',
+      en: 'The two days most of our guests ask for. A private guide shows you the city in English or Chinese, you buy your own tickets (we help you book them in advance) and eat where you like. We move by tram, ferry and on foot — the way locals do — and keep the pace comfortable. $480 for both days instead of $500.',
+      zh: '我们的中文客人最常预订的两日行程。私人导游全程中文讲解，门票自行购买（我们协助提前预订），餐厅自由选择。我们像本地人一样乘电车、渡轮并步行游览，节奏舒适。两天合计480美元（原价500美元）。',
     },
     highlights: [
       { en: 'Topkapı Palace, Hagia Sophia and the Basilica Cistern', zh: '托普卡帕宫、圣索菲亚与地下水宫' },

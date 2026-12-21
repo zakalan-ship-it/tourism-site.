@@ -14,13 +14,13 @@ export interface AboutContent {
 
 export const about: L<AboutContent> = {
   en: {
-    lead: 'WellXplore was founded by Mesut and Özlem, two licensed tour guides based in Istanbul. We both guide in English and Chinese — and we lead our tours ourselves.',
+    lead: 'WellXplore was founded by Mesut and Özlem, two licensed tour guides based in Istanbul. We design every itinerary ourselves, and depending on our availability, we guide our guests ourselves.',
     story: {
-      title: 'Your guides are the company',
+      title: 'Founded by two licensed guides',
       paragraphs: [
-        'We are a husband-and-wife team of licensed professional guides, and we both guide in English and Mandarin — so whichever of us leads your trip speaks your language.',
-        'We started WellXplore because we wanted to offer the kind of trip we would choose ourselves: small groups, honest prices, no forced shopping stops, and the same guide from the airport welcome to the last goodbye.',
-        'We deliberately keep our numbers low. That way, depending on your dates, one of us can lead your trip in person. In our busiest weeks a trusted, licensed partner guide may lead a tour — and we always tell you before you book.',
+        'We are a husband-and-wife team of licensed professional guides, and we both guide in English and Mandarin.',
+        'We started WellXplore because we wanted to offer the kind of trip we would choose ourselves: small groups, honest prices, and no forced shopping stops.',
+        'We design every itinerary ourselves, and depending on our availability, we guide our guests ourselves. When we are not available, a licensed WellXplore guide who also speaks English and Mandarin leads your tour — and we let you know your guide’s name the day before.',
         'Travelling as a larger group that mixes English and Chinese speakers? We can guide together.',
       ],
     },
@@ -28,7 +28,7 @@ export const about: L<AboutContent> = {
       { title: 'Licensed guides, not drivers', text: 'Every tour is led by a licensed professional guide — never a driver who translates.' },
       { title: 'No forced shopping', text: 'No commission shops and no shopping stops you didn’t ask for.' },
       { title: 'Small and private', text: 'Private tours for your party, or small groups of like-minded travellers.' },
-      { title: 'One guide, start to finish', text: 'The guide who meets you at the airport is the guide who sees you off.' },
+      { title: 'Designed by us', text: 'Every itinerary is designed by Mesut and Özlem.' },
     ],
     services: {
       title: 'What we offer',
@@ -42,13 +42,13 @@ export const about: L<AboutContent> = {
     },
   },
   zh: {
-    lead: 'WellXplore 由常驻伊斯坦布尔的两位持证导游 Özlem 和 Mesut 创立。我们都能用中文和英语带团——每一次旅行都由我们亲自带领。',
+    lead: 'WellXplore 由常驻伊斯坦布尔的两位持证导游 Özlem 和 Mesut 创立。所有行程都由我们亲自设计；视档期而定，我们也会亲自为客人导游。',
     story: {
-      title: '导游就是我们自己',
+      title: '由两位持证导游创立',
       paragraphs: [
-        '我们是一对夫妻，都是持证专业导游，中文、英语都流利——无论由谁带您，都讲您的语言。',
-        '创办 WellXplore，是想提供我们自己也愿意选择的旅行：小团出行、价格诚实、没有强制购物，从接机到送机都是同一位导游。',
-        '我们有意只接少量团队，这样根据您的出行日期，我们之中总有一人能亲自带您。旺季时可能由我们信赖的持证合作导游带团——我们一定会在预订前告知您。',
+        '我们是一对夫妻，都是持证专业导游，中文、英语都流利。',
+        '创办 WellXplore，是想提供我们自己也愿意选择的旅行：小团出行、价格诚实、没有强制购物。',
+        '所有行程都由我们亲自设计；视档期而定，我们也会亲自为客人导游。如我们无法出行，将由同样能用中英文讲解的 WellXplore 持证导游带团——我们会在行程前一天告知您导游的姓名。',
         '人数较多、中英文混合的团队？我们两人可以一起带领。',
       ],
     },
@@ -56,7 +56,7 @@ export const about: L<AboutContent> = {
       { title: '持证导游，不是司机兼翻译', text: '每条线路都由持证专业导游带领，绝不是“会说中文的司机”。' },
       { title: '无强制购物', text: '不进佣金店，不安排您不想要的购物点。' },
       { title: '私人小团', text: '只有您一行人的私人团，或少数志趣相投旅客的小团。' },
-      { title: '同一位导游全程陪同', text: '从机场迎接到最后送别，都是同一位导游。' },
+      { title: '亲自设计', text: '每条行程都由 Özlem 和 Mesut 亲自设计。' },
     ],
     services: {
       title: '我们的服务',

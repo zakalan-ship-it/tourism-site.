@@ -391,8 +391,8 @@ export const turkeyD400Tours: Tour[] = [
     image: 'd400-kaputas',
     gallery: ['istanbul-skyline', 'cappadocia-balloons', 'pamukkale', 'kas-beach'],
     ledBy: {
-      en: 'Istanbul with Mesut or Özlem; Cappadocia, Pamukkale and the D400 with our licensed partner guides.',
-      zh: '伊斯坦布尔由Mesut或Özlem亲自带领；卡帕多奇亚、棉花堡和D400由我们的持证合作导游带领。',
+      en: 'Istanbul: Mesut or Özlem depending on their availability, otherwise a licensed WellXplore guide; Cappadocia, Pamukkale and the D400 with our licensed partner guides.',
+      zh: '伊斯坦布尔视档期由 Mesut 或 Özlem 亲自带领，否则由 WellXplore 持证导游带领；卡帕多奇亚、棉花堡和D400由我们的持证合作导游带领。',
     },
     title: {
       en: 'Türkiye in 8 Days: Istanbul, Cappadocia, Pamukkale & the D400 Coastal Road',
@@ -414,7 +414,7 @@ export const turkeyD400Tours: Tour[] = [
     ],
     itinerary: it([
       { t: { en: 'Day 1 — Arrival in Istanbul', zh: '第1天 — 抵达伊斯坦布尔' }, x: { en: 'Private airport transfer to your hotel in the old city. Evening walk to Sultanahmet Square.', zh: '专车接机送往老城酒店。傍晚漫步苏丹艾哈迈德广场。' } },
-      { t: { en: 'Day 2 — Istanbul old city and the Bosphorus', zh: '第2天 — 伊斯坦布尔老城与博斯普鲁斯' }, x: { en: 'Hagia Sophia, the Blue Mosque, the Basilica Cistern and the Grand Bazaar with Mesut or Özlem; Bosphorus cruise in the late afternoon.', zh: '由Mesut或Özlem带领参观圣索菲亚、蓝色清真寺、地下水宫和大巴扎；傍晚乘博斯普鲁斯游船。' }, meals: ['B'] },
+      { t: { en: 'Day 2 — Istanbul old city and the Bosphorus', zh: '第2天 — 伊斯坦布尔老城与博斯普鲁斯' }, x: { en: 'Hagia Sophia, the Blue Mosque, the Basilica Cistern and the Grand Bazaar with your guide; Bosphorus cruise in the late afternoon.', zh: '由导游带领参观圣索菲亚、蓝色清真寺、地下水宫和大巴扎；傍晚乘博斯普鲁斯游船。' }, meals: ['B'] },
       { t: { en: 'Day 3 — Fly to Cappadocia', zh: '第3天 — 飞往卡帕多奇亚' }, x: { en: 'Morning flight to Kayseri or Nevşehir. Afternoon in Göreme and Uçhisar, sunset over the valleys. Night in a cave hotel.', zh: '早班机飞往开塞利或内夫谢希尔。下午游览格雷梅和乌奇希萨，在山谷看日落。入住洞穴酒店。' }, meals: ['B'] },
       { t: { en: 'Day 4 — Cappadocia', zh: '第4天 — 卡帕多奇亚' }, x: { en: 'Optional sunrise balloon flight. Göreme Open-Air Museum, an underground city and the fairy chimneys of Paşabağ.', zh: '可选日出热气球。参观格雷梅露天博物馆、地下城和帕夏巴格仙女烟囱。' }, meals: ['B', 'L'] },
       { t: { en: 'Day 5 — Fly to Pamukkale', zh: '第5天 — 飞往棉花堡' }, x: { en: 'Flight to Denizli via Istanbul, or a full-day drive through Konya. Sunset on the travertines. Night in a thermal hotel.', zh: '经伊斯坦布尔飞往代尼兹利，或经科尼亚全天驱车前往。在钙华梯田看日落。入住温泉酒店。' }, meals: ['B', 'D'] },
@@ -446,8 +446,8 @@ export const turkeyD400Tours: Tour[] = [
     image: 'd400-kaputas-bay',
     gallery: ['istanbul-skyline', 'cappadocia-balloons', 'ephesus', 'pamukkale', 'kekova'],
     ledBy: {
-      en: 'Istanbul with Mesut or Özlem; the rest of the country with our licensed partner guides.',
-      zh: '伊斯坦布尔由Mesut或Özlem亲自带领；其他地区由我们的持证合作导游带领。',
+      en: 'Istanbul: Mesut or Özlem depending on their availability, otherwise a licensed WellXplore guide; the rest of the country with our licensed partner guides.',
+      zh: '伊斯坦布尔视档期由 Mesut 或 Özlem 亲自带领，否则由 WellXplore 持证导游带领；其他地区由我们的持证合作导游带领。',
     },
     title: {
       en: 'Grand Türkiye 12 Days with the D400: Istanbul, Cappadocia, Ephesus, Pamukkale, Kaş & Antalya',
@@ -468,7 +468,7 @@ export const turkeyD400Tours: Tour[] = [
       { en: 'Ölüdeniz, Kaputaş, Kaş, Kekova and Antalya on the D400', zh: 'D400沿线的厄吕代尼兹、卡普塔什、卡什、凯科瓦与安塔利亚' },
     ],
     itinerary: it([
-      { t: { en: 'Days 1–3 — Istanbul', zh: '第1–3天 — 伊斯坦布尔' }, x: { en: 'Arrival, the old city with Mesut or Özlem, the Bosphorus and Galata.', zh: '抵达，由Mesut或Özlem带领游览老城、博斯普鲁斯海峡和加拉塔。' }, meals: ['B'] },
+      { t: { en: 'Days 1–3 — Istanbul', zh: '第1–3天 — 伊斯坦布尔' }, x: { en: 'Arrival, the old city with your guide, the Bosphorus and Galata.', zh: '抵达，由导游带领游览老城、博斯普鲁斯海峡和加拉塔。' }, meals: ['B'] },
       { t: { en: 'Days 4–5 — Cappadocia', zh: '第4–5天 — 卡帕多奇亚' }, x: { en: 'Fly to Cappadocia: valleys, the Göreme Open-Air Museum, an underground city, an optional balloon flight and a cave hotel.', zh: '飞往卡帕多奇亚：山谷、格雷梅露天博物馆、地下城、可选热气球与洞穴酒店。' }, meals: ['B', 'L'] },
       { t: { en: 'Day 6 — Ephesus', zh: '第6天 — 以弗所' }, x: { en: 'Fly to İzmir. The House of the Virgin Mary, ancient Ephesus and the Basilica of St John. Night in Şirince or Selçuk.', zh: '飞往伊兹密尔。参观圣母玛利亚故居、以弗所古城和圣约翰大教堂。入住希林杰或塞尔丘克。' }, meals: ['B', 'L'] },
       { t: { en: 'Day 7 — Pamukkale', zh: '第7天 — 棉花堡' }, x: { en: 'Drive to Pamukkale for Hierapolis and the travertines at sunset. Night in a thermal hotel.', zh: '驱车前往棉花堡，傍晚游览希拉波利斯和钙华梯田。入住温泉酒店。' }, meals: ['B', 'D'] },

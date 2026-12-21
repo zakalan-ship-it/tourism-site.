@@ -13,8 +13,8 @@ const partner: L = {
   zh: '由我们信赖的卡帕多奇亚当地持证合作导游带领。',
 };
 const partnerFromIstanbul: L = {
-  en: 'Cappadocia days with our licensed partner guides; in Istanbul, Mesut or Özlem guide you in person.',
-  zh: '卡帕多奇亚段由当地持证合作导游带领；伊斯坦布尔段由 Mesut 或 Özlem 亲自带领。',
+  en: 'Cappadocia days with our licensed partner guides; in Istanbul, Mesut or Özlem depending on their availability, otherwise a licensed WellXplore guide.',
+  zh: '卡帕多奇亚段由当地持证合作导游带领；伊斯坦布尔段视档期由 Mesut 或 Özlem 亲自带领，否则由 WellXplore 持证导游带领。',
 };
 const year = { from: '2026-12-08', to: '2027-12-31' };
 
@@ -560,12 +560,12 @@ export const cappadociaTours: Tour[] = [
       zh: '伊斯坦布尔与卡帕多奇亚私人四日游（含机票）',
     },
     summary: {
-      en: 'Istanbul’s old city with Mesut or Özlem, then fly to Cappadocia for two days of valleys, underground cities and a cave hotel.',
-      zh: '由 Mesut 或 Özlem 带您游伊斯坦布尔老城，然后飞往卡帕多奇亚，两天游览山谷、地下城并入住洞穴酒店。',
+      en: 'Istanbul’s old city with your guide, then fly to Cappadocia for two days of valleys, underground cities and a cave hotel.',
+      zh: '由导游带您游伊斯坦布尔老城，然后飞往卡帕多奇亚，两天游览山谷、地下城并入住洞穴酒店。',
     },
     overview: {
-      en: 'Türkiye’s two favourites in four days. In Istanbul your private guide is Mesut or Özlem, in English or Chinese; in Cappadocia a licensed local partner guide and private car take over. Hotels, flights and transfers are all arranged.',
-      zh: '四天游览土耳其最受欢迎的两个目的地。伊斯坦布尔由 Mesut 或 Özlem 担任专属导游（中文或英语）；卡帕多奇亚由当地持证合作导游和私人专车接待。酒店、机票和接送全部安排妥当。',
+      en: 'Türkiye’s two favourites in four days. In Istanbul you have a private guide in English or Chinese; in Cappadocia a licensed local partner guide and private car take over. Hotels, flights and transfers are all arranged.',
+      zh: '四天游览土耳其最受欢迎的两个目的地。伊斯坦布尔由专属导游陪同（中文或英语）；卡帕多奇亚由当地持证合作导游和私人专车接待。酒店、机票和接送全部安排妥当。',
     },
     highlights: [
       { en: 'Hagia Sophia, the Blue Mosque, Topkapı and the Grand Bazaar', zh: '圣索菲亚、蓝色清真寺、托普卡帕宫和大巴扎' },
@@ -577,8 +577,8 @@ export const cappadociaTours: Tour[] = [
       {
         title: { en: 'Istanbul old city', zh: '伊斯坦布尔老城' },
         text: {
-          en: 'Full day on foot with Mesut or Özlem: the Blue Mosque, the Hippodrome, Hagia Sophia, the Basilica Cistern, Topkapı Palace and the Grand Bazaar. Night in Istanbul.',
-          zh: '由 Mesut 或 Özlem 带您步行游览一整天：蓝色清真寺、古竞技场、圣索菲亚、地下水宫、托普卡帕宫和大巴扎。住伊斯坦布尔。',
+          en: 'Full day on foot with your guide: the Blue Mosque, the Hippodrome, Hagia Sophia, the Basilica Cistern, Topkapı Palace and the Grand Bazaar. Night in Istanbul.',
+          zh: '由导游带您步行游览一整天：蓝色清真寺、古竞技场、圣索菲亚、地下水宫、托普卡帕宫和大巴扎。住伊斯坦布尔。',
         },
         meals: ['B'],
       },

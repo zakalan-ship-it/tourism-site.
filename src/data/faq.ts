@@ -59,8 +59,8 @@ export const generalFaq: FaqItem[] = [
   {
     q: { en: 'Do you have Mandarin-speaking guides?', zh: '有中文导游吗？' },
     a: {
-      en: 'Yes. Our founders Mesut and Özlem are licensed guides who both guide in Mandarin and English. In our busiest weeks a trusted, licensed partner guide may lead a tour — we always tell you before you book.',
-      zh: '有。创始人 Mesut 和 Özlem 都是持证导游，中文、英文都能讲解。在最繁忙的几周，可能由我们信任的持证合作导游带团——我们一定会在您预订前告知。',
+      en: 'Yes. Our founders Mesut and Özlem are licensed guides who both guide in Mandarin and English, and depending on their availability, they guide their guests themselves. Otherwise a licensed WellXplore guide who also speaks Mandarin leads your tour. We let you know your guide’s name the day before your tour.',
+      zh: '有。创始人 Mesut 和 Özlem 都是持证导游，中文、英文都能讲解；视档期而定，他们会亲自为客人导游，否则由同样会讲中文的 WellXplore 持证导游带团。我们会在行程前一天告知您导游的姓名。',
     },
   },
   {

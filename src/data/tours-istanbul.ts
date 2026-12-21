@@ -46,8 +46,8 @@ export const istanbulTours: Tour[] = [
     gallery: ['istanbul-hagia-sophia', 'balat', 'bosphorus-ferry'],
     title: { en: 'Best of Istanbul in 3 Days — Private Guided Tour', zh: '伊斯坦布尔精华三日游 · 私人导游' },
     summary: {
-      en: 'Three days with Mesut or Özlem: the great monuments of the old city, the Bosphorus and Dolmabahçe, then the colourful streets of Balat, Fener and the Asian side.',
-      zh: '由 Mesut 或 Özlem 陪同三天：老城宏伟古迹、博斯普鲁斯海峡与多尔玛巴赫切宫，再到色彩缤纷的巴拉特、费内尔和亚洲区。',
+      en: 'Three days with your guide: the great monuments of the old city, the Bosphorus and Dolmabahçe, then the colourful streets of Balat, Fener and the Asian side.',
+      zh: '由导游陪同三天：老城宏伟古迹、博斯普鲁斯海峡与多尔玛巴赫切宫，再到色彩缤纷的巴拉特、费内尔和亚洲区。',
     },
     overview: {
       en: 'Three days is the right length for a first visit to Istanbul. Your own licensed guide plans the days in the best order, helps you book tickets online in advance and takes you by tram, ferry and on foot — the way locals travel. English or Chinese.',
@@ -82,7 +82,7 @@ export const istanbulTours: Tour[] = [
         },
       },
     ],
-    included: [{ en: 'Your private licensed guide (Mesut or Özlem) in English or Chinese for 3 days, about 8 hours a day', zh: '专属持证导游（Mesut 或 Özlem）三天，每天约8小时，中英文讲解' }, 'ticketAdvice', 'transportGuidance', 'restaurantTips'],
+    included: [{ en: 'Your private licensed guide in English or Chinese for 3 days, about 8 hours a day', zh: '专属持证导游三天，每天约8小时，中英文讲解' }, 'ticketAdvice', 'transportGuidance', 'restaurantTips'],
     excluded: ['entranceTickets', 'publicTransport', 'cruiseTicket', 'mealsExcluded', 'guideTips'],
     important: ['closedTopkapi', 'closedDolmabahce', 'hagiaSophiaVisit', 'dressCode', 'bigGroups'],
   },
@@ -105,8 +105,8 @@ export const istanbulTours: Tour[] = [
       zh: '在伊斯坦布尔机场长时间转机？我们接您出机场，游览圣索菲亚、蓝色清真寺和大巴扎，并按时送您回机场。',
     },
     overview: {
-      en: 'Turn a long connection into a day in Istanbul. Mesut or Özlem and a private car meet you at arrivals, and we plan the route around your flight times — always returning you at least three hours before departure.',
-      zh: '把漫长的转机变成伊斯坦布尔一日游。Mesut 或 Özlem 和私人专车在到达口迎接，我们根据您的航班时间安排路线——保证在起飞前至少三小时送您回机场。',
+      en: 'Turn a long connection into a day in Istanbul. Your guide and a private car meet you at arrivals, and we plan the route around your flight times — always returning you at least three hours before departure.',
+      zh: '把漫长的转机变成伊斯坦布尔一日游。导游和私人专车在到达口迎接，我们根据您的航班时间安排路线——保证在起飞前至少三小时送您回机场。',
     },
     highlights: [
       { en: 'Meet and greet at Istanbul Airport (IST) or Sabiha Gökçen (SAW)', zh: '伊斯坦布尔机场（IST）或萨比哈·格克琴机场（SAW）接机' },
@@ -191,8 +191,8 @@ export const istanbulTours: Tour[] = [
       zh: '跨越到亚洲：奥斯曼夏宫贝勒贝伊宫、恰姆勒贾山远眺、于斯屈达尔海滨和卡德柯伊市场街。',
     },
     overview: {
-      en: 'Most visitors never leave the European side. This day shows you where Istanbul lives: quieter waterfronts, the city’s highest viewpoint and its best food market. With Mesut or Özlem and a private car.',
-      zh: '大多数游客从未离开欧洲区。这一天带您看伊斯坦布尔人真正生活的地方：宁静的海滨、全城最高观景点和最好的美食市场。由 Mesut 或 Özlem 陪同，私人专车。',
+      en: 'Most visitors never leave the European side. This day shows you where Istanbul lives: quieter waterfronts, the city’s highest viewpoint and its best food market. With your guide and a private car.',
+      zh: '大多数游客从未离开欧洲区。这一天带您看伊斯坦布尔人真正生活的地方：宁静的海滨、全城最高观景点和最好的美食市场。由导游陪同，私人专车。',
     },
     highlights: [
       { en: 'Beylerbeyi Palace on the Bosphorus shore', zh: '博斯普鲁斯海岸的贝勒贝伊宫' },
@@ -250,7 +250,7 @@ export const istanbulTours: Tour[] = [
         },
       },
     ],
-    included: [{ en: 'Your private licensed guide (Mesut or Özlem) for about 4 hours, in English or Chinese', zh: '专属持证导游（Mesut 或 Özlem）约4小时，中英文讲解' }, 'transportGuidance', 'restaurantTips'],
+    included: [{ en: 'Your private licensed guide for about 4 hours, in English or Chinese', zh: '专属持证导游约4小时，中英文讲解' }, 'transportGuidance', 'restaurantTips'],
     excluded: ['publicTransport', 'mealsExcluded', { en: 'Galata Tower ticket (optional)', zh: '加拉塔塔门票（自选）' }, 'guideTips'],
     important: ['walking', 'bigGroups'],
   },
@@ -336,7 +336,7 @@ export const istanbulTours: Tour[] = [
         },
       },
     ],
-    included: [{ en: 'Your private licensed guide (Mesut or Özlem) for about 5 hours, in English or Chinese', zh: '专属持证导游（Mesut 或 Özlem）约5小时，中英文讲解' }, 'ticketAdvice', 'restaurantTips'],
+    included: [{ en: 'Your private licensed guide for about 5 hours, in English or Chinese', zh: '专属持证导游约5小时，中英文讲解' }, 'ticketAdvice', 'restaurantTips'],
     excluded: ['entranceTickets', 'mealsExcluded', 'guideTips'],
     important: [{ en: 'Most museums are closed on Mondays — this tour runs Tuesday to Sunday.', zh: '大多数博物馆周一闭馆——此行程安排在周二至周日。' }, 'walking', 'bigGroups'],
   },
@@ -359,8 +359,8 @@ export const istanbulTours: Tour[] = [
       zh: '乘渡轮横渡马尔马拉海，前往无汽车的布于克岛：奥斯曼木质宅邸、松林、山顶圣乔治修道院和海边午餐。',
     },
     overview: {
-      en: 'Istanbul’s weekend escape: no cars on the islands, just bicycles, electric buggies and the sound of the sea. A relaxed day with Mesut or Özlem, perfect after a few busy days in the old city.',
-      zh: '伊斯坦布尔人的周末去处：岛上没有汽车，只有自行车、电动观光车和海浪声。由 Mesut 或 Özlem 陪同的悠闲一天，非常适合在老城忙碌几天后放松。',
+      en: 'Istanbul’s weekend escape: no cars on the islands, just bicycles, electric buggies and the sound of the sea. A relaxed day with your guide, perfect after a few busy days in the old city.',
+      zh: '伊斯坦布尔人的周末去处：岛上没有汽车，只有自行车、电动观光车和海浪声。由导游陪同的悠闲一天，非常适合在老城忙碌几天后放松。',
     },
     highlights: [
       { en: 'Ferry ride past the old city skyline', zh: '乘渡轮远眺老城天际线' },
@@ -402,8 +402,8 @@ export const istanbulTours: Tour[] = [
       zh: '建筑大师锡南的杰作塞利米耶清真寺（世界遗产）、老清真寺、巴耶济德二世医院建筑群和埃迪尔内著名的炸肝——伊斯坦布尔之前的奥斯曼都城。',
     },
     overview: {
-      en: 'Edirne was the Ottoman capital for almost a century and is home to what many consider the finest mosque ever built. A full day with Mesut or Özlem and a private car, close to the Greek and Bulgarian borders.',
-      zh: '埃迪尔内曾是奥斯曼帝国近一个世纪的都城，拥有被许多人誉为史上最美的清真寺。由 Mesut 或 Özlem 陪同，私人专车，靠近希腊和保加利亚边境的一整天。',
+      en: 'Edirne was the Ottoman capital for almost a century and is home to what many consider the finest mosque ever built. A full day with your guide and a private car, close to the Greek and Bulgarian borders.',
+      zh: '埃迪尔内曾是奥斯曼帝国近一个世纪的都城，拥有被许多人誉为史上最美的清真寺。由导游陪同，私人专车，靠近希腊和保加利亚边境的一整天。',
     },
     highlights: [
       { en: 'Selimiye Mosque by Mimar Sinan (UNESCO)', zh: '米马尔·锡南设计的塞利米耶清真寺（世界遗产）' },
@@ -443,8 +443,8 @@ export const istanbulTours: Tour[] = [
       zh: '古城尼西亚——公元325年第一次基督教大公会议召开之地：伊兹尼克圣索菲亚、罗马城门与城墙、湖中大教堂遗址，以及著名伊兹尼克瓷砖的作坊。',
     },
     overview: {
-      en: 'A lakeside town with 2,000 years of history, 1,700 years after the Council of Nicaea. Ideal for Christian travellers and anyone who loved the blue tiles of Istanbul’s mosques — they were made here. With Mesut or Özlem and a private car.',
-      zh: '拥有两千年历史的湖畔小城，尼西亚公会议已过去1700年。非常适合基督徒旅客，以及喜爱伊斯坦布尔清真寺蓝色瓷砖的人——那些瓷砖正是在这里烧制的。由 Mesut 或 Özlem 陪同，私人专车。',
+      en: 'A lakeside town with 2,000 years of history, 1,700 years after the Council of Nicaea. Ideal for Christian travellers and anyone who loved the blue tiles of Istanbul’s mosques — they were made here. With your guide and a private car.',
+      zh: '拥有两千年历史的湖畔小城，尼西亚公会议已过去1700年。非常适合基督徒旅客，以及喜爱伊斯坦布尔清真寺蓝色瓷砖的人——那些瓷砖正是在这里烧制的。由导游陪同，私人专车。',
     },
     highlights: [
       { en: 'Hagia Sophia of İznik', zh: '伊兹尼克圣索菲亚' },
@@ -609,11 +609,11 @@ export const istanbulTours: Tour[] = [
     departures: { ...year, weekdays: [1, 3, 4, 5, 6] },
     image: 'cappadocia-balloons',
     gallery: ['istanbul-hagia-sophia', 'ephesus'],
-    ledBy: { en: 'In Istanbul, Mesut or Özlem guide you in person; licensed local partner guides in Ephesus and Cappadocia.', zh: '伊斯坦布尔段由 Mesut 或 Özlem 亲自带领；以弗所和卡帕多奇亚段由当地持证合作导游带领。' },
+    ledBy: { en: 'In Istanbul, Mesut or Özlem depending on their availability, otherwise a licensed WellXplore guide; licensed local partner guides in Ephesus and Cappadocia.', zh: '伊斯坦布尔段视档期由 Mesut 或 Özlem 亲自带领，否则由 WellXplore 持证导游带领；以弗所和卡帕多奇亚段由当地持证合作导游带领。' },
     title: { en: '5 Day Istanbul, Ephesus & Cappadocia Private Tour — Flights Included', zh: '伊斯坦布尔、以弗所与卡帕多奇亚私人五日游（含机票）' },
     summary: {
-      en: 'Türkiye’s top three in five days: Istanbul’s old city with Mesut or Özlem, a flight to Ephesus, a flight on to Cappadocia and a cave hotel.',
-      zh: '五天游遍土耳其三大精华：由 Mesut 或 Özlem 带您游伊斯坦布尔老城，飞往以弗所，再飞往卡帕多奇亚入住洞穴酒店。',
+      en: 'Türkiye’s top three in five days: Istanbul’s old city with your guide, a flight to Ephesus, a flight on to Cappadocia and a cave hotel.',
+      zh: '五天游遍土耳其三大精华：由导游带您游伊斯坦布尔老城，飞往以弗所，再飞往卡帕多奇亚入住洞穴酒店。',
     },
     overview: {
       en: 'The fastest way to see Türkiye’s three most famous places without rushing. You fly between regions — no long bus rides — with a private guide and car in each place and hand-picked hotels.',
@@ -629,8 +629,8 @@ export const istanbulTours: Tour[] = [
       {
         title: { en: 'Istanbul old city', zh: '伊斯坦布尔老城' },
         text: {
-          en: 'Full day with Mesut or Özlem: the Blue Mosque, the Hippodrome, Hagia Sophia, the Basilica Cistern, Topkapı Palace and the Grand Bazaar.',
-          zh: '由 Mesut 或 Özlem 带您游览一整天：蓝色清真寺、古竞技场、圣索菲亚、地下水宫、托普卡帕宫和大巴扎。',
+          en: 'Full day with your guide: the Blue Mosque, the Hippodrome, Hagia Sophia, the Basilica Cistern, Topkapı Palace and the Grand Bazaar.',
+          zh: '由导游带您游览一整天：蓝色清真寺、古竞技场、圣索菲亚、地下水宫、托普卡帕宫和大巴扎。',
         },
         meals: ['B'],
       },
@@ -690,11 +690,11 @@ export const istanbulTours: Tour[] = [
     departures: { ...year, weekdays: [1, 2, 3, 7] },
     image: 'pamukkale',
     gallery: ['istanbul-blue-mosque', 'ephesus'],
-    ledBy: { en: 'In Istanbul, Mesut or Özlem guide you in person; licensed local partner guides in Ephesus and Pamukkale.', zh: '伊斯坦布尔段由 Mesut 或 Özlem 亲自带领；以弗所和棉花堡段由当地持证合作导游带领。' },
+    ledBy: { en: 'In Istanbul, Mesut or Özlem depending on their availability, otherwise a licensed WellXplore guide; licensed local partner guides in Ephesus and Pamukkale.', zh: '伊斯坦布尔段视档期由 Mesut 或 Özlem 亲自带领，否则由 WellXplore 持证导游带领；以弗所和棉花堡段由当地持证合作导游带领。' },
     title: { en: '6 Day Istanbul, Ephesus & Pamukkale Private Tour — Flights Included', zh: '伊斯坦布尔、以弗所与棉花堡私人六日游（含机票）' },
     summary: {
-      en: 'Two days in Istanbul with Mesut or Özlem, then fly to the Aegean for Ephesus, Şirince and the white terraces of Pamukkale.',
-      zh: '由 Mesut 或 Özlem 带您游伊斯坦布尔两天，然后飞往爱琴海游览以弗所、希林杰和棉花堡白色梯田。',
+      en: 'Two days in Istanbul with your guide, then fly to the Aegean for Ephesus, Şirince and the white terraces of Pamukkale.',
+      zh: '由导游带您游伊斯坦布尔两天，然后飞往爱琴海游览以弗所、希林杰和棉花堡白色梯田。',
     },
     overview: {
       en: 'History from the Byzantines and Ottomans to the Romans and Greeks, at an easy pace. Istanbul with your own guide, then the Aegean’s two great sights with a private guide and car, and a thermal hotel in Pamukkale.',
@@ -714,8 +714,8 @@ export const istanbulTours: Tour[] = [
       {
         title: { en: 'Istanbul old city', zh: '伊斯坦布尔老城' },
         text: {
-          en: 'With Mesut or Özlem: the Blue Mosque, the Hippodrome, Hagia Sophia, the Basilica Cistern, Topkapı Palace and the Grand Bazaar.',
-          zh: '由 Mesut 或 Özlem 陪同：蓝色清真寺、古竞技场、圣索菲亚、地下水宫、托普卡帕宫和大巴扎。',
+          en: 'With your guide: the Blue Mosque, the Hippodrome, Hagia Sophia, the Basilica Cistern, Topkapı Palace and the Grand Bazaar.',
+          zh: '由导游陪同：蓝色清真寺、古竞技场、圣索菲亚、地下水宫、托普卡帕宫和大巴扎。',
         },
         meals: ['B'],
       },
@@ -749,7 +749,7 @@ export const istanbulTours: Tour[] = [
         meals: ['B'],
       },
     ],
-    included: [flightsIncl, allTransfers, 'hotelBreakfast', { en: 'Your private licensed guide (Mesut or Özlem) for 2 days in Istanbul', zh: '伊斯坦布尔两天专属持证导游（Mesut 或 Özlem）' }, 'privateGuide', 'privateTransport', 'mealsAsListed', 'support'],
+    included: [flightsIncl, allTransfers, 'hotelBreakfast', { en: 'Your private licensed guide for 2 days in Istanbul', zh: '伊斯坦布尔两天专属持证导游' }, 'privateGuide', 'privateTransport', 'mealsAsListed', 'support'],
     excluded: ['entranceTickets', 'cruiseTicket', 'drinks', 'tips', 'intlFlights'],
     hotels: [
       { city: 'istanbul', hotel: istHotel },
@@ -774,8 +774,8 @@ export const istanbulTours: Tour[] = [
     gallery: ['istanbul-blue-mosque', 'ozlem-group-hippodrome'],
     title: { en: 'Istanbul Half-Day Old City Private Tour — Hagia Sophia, Blue Mosque & Basilica Cistern', zh: '伊斯坦布尔老城半日私人游 · 圣索菲亚、蓝色清真寺与地下水宫' },
     summary: {
-      en: 'Four hours with Mesut or Özlem in Sultanahmet: the Blue Mosque, the Hippodrome, Hagia Sophia and the Basilica Cistern — morning or afternoon.',
-      zh: '由 Mesut 或 Özlem 陪同在苏丹艾哈迈德区游览四小时：蓝色清真寺、古竞技场、圣索菲亚和地下水宫——上午或下午出发。',
+      en: 'Four hours with your guide in Sultanahmet: the Blue Mosque, the Hippodrome, Hagia Sophia and the Basilica Cistern — morning or afternoon.',
+      zh: '由导游陪同在苏丹艾哈迈德区游览四小时：蓝色清真寺、古竞技场、圣索菲亚和地下水宫——上午或下午出发。',
     },
     overview: {
       en: 'The essential Istanbul in half a day, ideal on arrival day, before a flight or between other plans. All four sights are a few minutes’ walk apart; your guide helps you buy tickets online in advance to skip the longest queues.',
@@ -795,7 +795,7 @@ export const istanbulTours: Tour[] = [
         },
       },
     ],
-    included: [{ en: 'Your private licensed guide (Mesut or Özlem) for about 4 hours, in English or Chinese', zh: '专属持证导游（Mesut 或 Özlem）约4小时，中英文讲解' }, 'ticketAdvice', 'restaurantTips'],
+    included: [{ en: 'Your private licensed guide for about 4 hours, in English or Chinese', zh: '专属持证导游约4小时，中英文讲解' }, 'ticketAdvice', 'restaurantTips'],
     excluded: ['entranceTickets', 'mealsExcluded', 'guideTips'],
     important: ['hagiaSophiaVisit', 'dressCode', 'mosqueClosures', 'bigGroups'],
   },
@@ -818,8 +818,8 @@ export const istanbulTours: Tour[] = [
       zh: '苏丹们居住了400年的宫殿：庭院、后宫、帝国珍宝馆和圣物室，以及背后的故事。',
     },
     overview: {
-      en: 'Topkapı is huge and confusing without a guide. Mesut or Özlem take you through it in the right order, including the Harem, where the sultan’s family lived, and the treasury with the Spoonmaker’s Diamond and the Topkapı Dagger.',
-      zh: '托普卡帕宫面积巨大，没有导游很容易迷路。Mesut 或 Özlem 按最佳顺序带您参观，包括苏丹家族居住的后宫，以及收藏“汤匙钻石”和“托普卡帕匕首”的珍宝馆。',
+      en: 'Topkapı is huge and confusing without a guide. Your guide takes you through it in the right order, including the Harem, where the sultan’s family lived, and the treasury with the Spoonmaker’s Diamond and the Topkapı Dagger.',
+      zh: '托普卡帕宫面积巨大，没有导游很容易迷路。导游按最佳顺序带您参观，包括苏丹家族居住的后宫，以及收藏“汤匙钻石”和“托普卡帕匕首”的珍宝馆。',
     },
     highlights: [
       { en: 'The Harem — the private world of the sultan’s family', zh: '后宫——苏丹家族的私密世界' },
@@ -836,7 +836,7 @@ export const istanbulTours: Tour[] = [
         },
       },
     ],
-    included: [{ en: 'Your private licensed guide (Mesut or Özlem) for about 4 hours, in English or Chinese', zh: '专属持证导游（Mesut 或 Özlem）约4小时，中英文讲解' }, 'ticketAdvice'],
+    included: [{ en: 'Your private licensed guide for about 4 hours, in English or Chinese', zh: '专属持证导游约4小时，中英文讲解' }, 'ticketAdvice'],
     excluded: ['entranceTickets', 'mealsExcluded', 'guideTips'],
     important: [{ en: 'Topkapı Palace is closed on Tuesdays.', zh: '托普卡帕宫周二闭馆。' }, 'walking', 'bigGroups'],
   },
@@ -859,8 +859,8 @@ export const istanbulTours: Tour[] = [
       zh: '伊斯坦布尔最上镜的街区：彩虹色房屋、希腊东正教牧首区、保加利亚铁教堂、古董店和老式咖啡馆。',
     },
     overview: {
-      en: 'Greeks, Jews and Armenians lived side by side here for centuries. A half-day walk with Mesut or Özlem along the Golden Horn, with time for photos on the famous steep streets and a coffee in a local café.',
-      zh: '数百年来，希腊人、犹太人和亚美尼亚人在这里比邻而居。由 Mesut 或 Özlem 陪同沿金角湾徒步半天，在著名的陡峭街道拍照，在当地咖啡馆喝杯咖啡。',
+      en: 'Greeks, Jews and Armenians lived side by side here for centuries. A half-day walk with your guide along the Golden Horn, with time for photos on the famous steep streets and a coffee in a local café.',
+      zh: '数百年来，希腊人、犹太人和亚美尼亚人在这里比邻而居。由导游陪同沿金角湾徒步半天，在著名的陡峭街道拍照，在当地咖啡馆喝杯咖啡。',
     },
     highlights: [
       { en: 'The colourful houses of Balat', zh: '巴拉特的彩色房屋' },
@@ -877,7 +877,7 @@ export const istanbulTours: Tour[] = [
         },
       },
     ],
-    included: [{ en: 'Your private licensed guide (Mesut or Özlem) for about 4 hours, in English or Chinese', zh: '专属持证导游（Mesut 或 Özlem）约4小时，中英文讲解' }, 'transportGuidance', 'restaurantTips'],
+    included: [{ en: 'Your private licensed guide for about 4 hours, in English or Chinese', zh: '专属持证导游约4小时，中英文讲解' }, 'transportGuidance', 'restaurantTips'],
     excluded: ['publicTransport', 'mealsExcluded', 'guideTips'],
     important: ['walking', 'bigGroups'],
   },
@@ -900,8 +900,8 @@ export const istanbulTours: Tour[] = [
       zh: '君士坦丁堡的千年历史：圣索菲亚、圣伊琳娜教堂、古竞技场、地下水宫、小圣索菲亚、卡里耶马赛克和狄奥多西城墙。',
     },
     overview: {
-      en: 'For history lovers who want the Roman and Byzantine city, not only the Ottoman one. Mesut or Özlem connect the monuments into the story of the empire, from Constantine to the conquest of 1453.',
-      zh: '适合想了解罗马与拜占庭之城、而不只是奥斯曼之城的历史爱好者。Mesut 或 Özlem 将各处古迹串联成帝国的故事，从君士坦丁大帝讲到1453年城破。',
+      en: 'For history lovers who want the Roman and Byzantine city, not only the Ottoman one. Your guide connects the monuments into the story of the empire, from Constantine to the conquest of 1453.',
+      zh: '适合想了解罗马与拜占庭之城、而不只是奥斯曼之城的历史爱好者。导游将各处古迹串联成帝国的故事，从君士坦丁大帝讲到1453年城破。',
     },
     highlights: [
       { en: 'Hagia Sophia and Hagia Irene', zh: '圣索菲亚与圣伊琳娜教堂' },
@@ -982,8 +982,8 @@ export const istanbulTours: Tour[] = [
       zh: '伊斯坦布尔最神圣的地方：托普卡帕宫圣物室、埃于普苏丹清真寺、供奉先知斗篷的希尔卡谢里夫清真寺、法提赫清真寺，以及在皮埃尔·洛蒂山喝茶。',
     },
     overview: {
-      en: 'Designed for Muslim travellers and families, with halal lunch and time for prayers built into the day. Mesut or Özlem and a private car take you from the old city up the Golden Horn to Eyüp, the most visited shrine in Türkiye.',
-      zh: '专为穆斯林旅客和家庭设计，含清真午餐，并预留礼拜时间。由 Mesut 或 Özlem 陪同，私人专车从老城沿金角湾前往土耳其最受朝拜的圣地埃于普。',
+      en: 'Designed for Muslim travellers and families, with halal lunch and time for prayers built into the day. Your guide and a private car take you from the old city up the Golden Horn to Eyüp, the most visited shrine in Türkiye.',
+      zh: '专为穆斯林旅客和家庭设计，含清真午餐，并预留礼拜时间。由导游陪同，私人专车从老城沿金角湾前往土耳其最受朝拜的圣地埃于普。',
     },
     highlights: [
       { en: 'The Sacred Relics in Topkapı Palace', zh: '托普卡帕宫圣物室' },
@@ -1023,8 +1023,8 @@ export const istanbulTours: Tour[] = [
       zh: '两座宫殿，两个时代：拥有后宫和珍宝馆的中世纪托普卡帕宫，以及博斯普鲁斯海边、拥有巨型水晶吊灯的欧式多尔玛巴赫切宫。',
     },
     overview: {
-      en: 'See how the sultans lived for 600 years — from the courtyards of Topkapı to the marble halls where Atatürk spent his last days. A private car links the two palaces; Mesut or Özlem guide you in English or Chinese.',
-      zh: '看苏丹们600年的生活——从托普卡帕宫的庭院到阿塔图尔克度过最后时光的大理石殿堂。私人专车往返两座宫殿；Mesut 或 Özlem 中英文讲解。',
+      en: 'See how the sultans lived for 600 years — from the courtyards of Topkapı to the marble halls where Atatürk spent his last days. A private car links the two palaces; your guide explains them in English or Chinese.',
+      zh: '看苏丹们600年的生活——从托普卡帕宫的庭院到阿塔图尔克度过最后时光的大理石殿堂。私人专车往返两座宫殿；导游中英文讲解。',
     },
     highlights: [
       { en: 'Topkapı Palace, the Harem and the treasury', zh: '托普卡帕宫、后宫与珍宝馆' },
@@ -1104,8 +1104,8 @@ export const istanbulTours: Tour[] = [
       zh: '按孩子的节奏游伊斯坦布尔：地下水宫、乘渡轮、拉赫米·科奇交通博物馆的潜水艇、迷你土耳其公园和土耳其冰淇淋表演。',
     },
     overview: {
-      en: 'History in short doses, with plenty of breaks, snacks and things to touch. Mesut and Özlem guide many families; the private car means tired legs are never a problem. We adapt the stops to your children’s ages.',
-      zh: '历史讲解简短有趣，充足的休息、零食和动手体验。Mesut 和 Özlem 带过很多家庭；私人专车让小腿累了也不成问题。我们会根据孩子的年龄调整景点。',
+      en: 'History in short doses, with plenty of breaks, snacks and things to touch. Our guides have guided many families; the private car means tired legs are never a problem. We adapt the stops to your children’s ages.',
+      zh: '历史讲解简短有趣，充足的休息、零食和动手体验。我们的导游带过很多家庭；私人专车让小腿累了也不成问题。我们会根据孩子的年龄调整景点。',
     },
     highlights: [
       { en: 'The Basilica Cistern and its Medusa heads', zh: '地下水宫及美杜莎头像' },
@@ -1141,8 +1141,8 @@ export const istanbulTours: Tour[] = [
     gallery: ['bursa', 'balat', 'bosphorus-ferry'],
     title: { en: 'Istanbul in 5 Days — Private Guide, with a Day Trip to Bursa or the Princes’ Islands', zh: '伊斯坦布尔五日游 · 私人导游，含布尔萨或王子群岛一日游' },
     summary: {
-      en: 'Five days with Mesut or Özlem: the old city, the Bosphorus and Dolmabahçe, Balat and the Asian side, the bazaars and a day out to Bursa or the Princes’ Islands.',
-      zh: '由 Mesut 或 Özlem 陪同五天：老城、博斯普鲁斯与多尔玛巴赫切宫、巴拉特与亚洲区、各大巴扎，以及布尔萨或王子群岛一日游。',
+      en: 'Five days with your guide: the old city, the Bosphorus and Dolmabahçe, Balat and the Asian side, the bazaars and a day out to Bursa or the Princes’ Islands.',
+      zh: '由导游陪同五天：老城、博斯普鲁斯与多尔玛巴赫切宫、巴拉特与亚洲区、各大巴扎，以及布尔萨或王子群岛一日游。',
     },
     overview: {
       en: 'For travellers who want to know Istanbul properly. Your own licensed guide for five days, about 8 hours a day, with the pace and route planned around you. Add hotels and transfers and we arrange them too.',
@@ -1161,7 +1161,7 @@ export const istanbulTours: Tour[] = [
       { title: { en: 'Bursa or the Princes’ Islands', zh: '布尔萨或王子群岛' }, text: { en: 'A day out of the city: the first Ottoman capital, Bursa (by car, extra cost), or the car-free Princes’ Islands by ferry.', zh: '出城一日：奥斯曼第一个都城布尔萨（乘车，费用另计），或乘渡轮游无汽车的王子群岛。' } },
       { title: { en: 'Grand Bazaar & your choice', zh: '大巴扎与自选' }, text: { en: 'The Grand Bazaar, then a hammam, a museum you missed or a food walk — your choice.', zh: '大巴扎，然后自选土耳其浴、补看博物馆或美食漫步。' } },
     ],
-    included: [{ en: 'Your private licensed guide (Mesut or Özlem) for 5 days, about 8 hours a day, in English or Chinese', zh: '专属持证导游（Mesut 或 Özlem）五天，每天约8小时，中英文讲解' }, 'ticketAdvice', 'transportGuidance', 'restaurantTips'],
+    included: [{ en: 'Your private licensed guide for 5 days, about 8 hours a day, in English or Chinese', zh: '专属持证导游五天，每天约8小时，中英文讲解' }, 'ticketAdvice', 'transportGuidance', 'restaurantTips'],
     excluded: ['entranceTickets', 'publicTransport', 'cruiseTicket', { en: 'Private car for the Bursa day (about $250)', zh: '布尔萨一日游私人专车（约250美元）' }, 'mealsExcluded', 'guideTips'],
     important: ['closedTopkapi', 'closedDolmabahce', 'hagiaSophiaVisit', 'dressCode', 'bigGroups'],
   },
@@ -1184,8 +1184,8 @@ export const istanbulTours: Tour[] = [
       zh: '在萨比哈·格克琴机场长时间转机？跨过博斯普鲁斯海峡游览圣索菲亚和蓝色清真寺，或登恰姆勒贾山、逛卡德柯伊，并按时返回机场。',
     },
     overview: {
-      en: 'Sabiha Gökçen is on the Asian side, about an hour from the old city. Mesut or Özlem and a private car meet you at arrivals and plan the route around your flights — the old city if you have 8 hours or more, the Asian side for shorter layovers.',
-      zh: '萨比哈·格克琴机场位于亚洲区，距老城约一小时车程。Mesut 或 Özlem 和私人专车在到达口迎接，按您的航班安排路线——转机8小时以上游老城，时间较短则游亚洲区。',
+      en: 'Sabiha Gökçen is on the Asian side, about an hour from the old city. Your guide and a private car meet you at arrivals and plan the route around your flights — the old city if you have 8 hours or more, the Asian side for shorter layovers.',
+      zh: '萨比哈·格克琴机场位于亚洲区，距老城约一小时车程。导游和私人专车在到达口迎接，按您的航班安排路线——转机8小时以上游老城，时间较短则游亚洲区。',
     },
     highlights: [
       { en: 'Meet and greet at Sabiha Gökçen arrivals', zh: '萨比哈·格克琴机场到达口接机' },
@@ -1237,7 +1237,7 @@ export const istanbulTours: Tour[] = [
       { title: { en: 'The old city', zh: '老城' }, text: { en: 'Hagia Sophia, the Blue Mosque, the Hippodrome, the Basilica Cistern, Topkapı Palace and the Grand Bazaar.', zh: '圣索菲亚、蓝色清真寺、古竞技场、地下水宫、托普卡帕宫和大巴扎。' } },
       { title: { en: 'Bosphorus & Dolmabahçe', zh: '博斯普鲁斯与多尔玛巴赫切宫' }, text: { en: 'The Spice Bazaar, a Bosphorus cruise, Dolmabahçe Palace and Ortaköy, back at the ship in good time.', zh: '香料市场、博斯普鲁斯游船、多尔玛巴赫切宫和奥塔科伊，按时返回邮轮。' } },
     ],
-    included: [{ en: 'Your private licensed guide (Mesut or Özlem) for 2 days', zh: '专属持证导游（Mesut 或 Özlem）两天' }, 'carDriver', { en: 'Pickup and drop-off at the cruise terminal', zh: '邮轮码头接送' }, 'ticketAdvice'],
+    included: [{ en: 'Your private licensed guide for 2 days', zh: '专属持证导游两天' }, 'carDriver', { en: 'Pickup and drop-off at the cruise terminal', zh: '邮轮码头接送' }, 'ticketAdvice'],
     excluded: ['entranceTickets', 'cruiseTicket', 'mealsExcluded', 'guideTips'],
     important: ['closedTopkapi', 'closedDolmabahce', 'hagiaSophiaVisit', 'dressCode'],
   },

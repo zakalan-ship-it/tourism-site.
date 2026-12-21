@@ -102,7 +102,7 @@ export const hubs: Record<string, Hub> = {
       { q: { en: 'How many days do you need in Istanbul?', zh: '伊斯坦布尔需要玩几天？' }, a: { en: 'Three days covers the Old City, Topkapı, the bazaars, a Bosphorus cruise and one other district at a comfortable pace. One day is enough for the Old City highlights.', zh: '三天可以从容游览老城、托普卡帕宫、集市、海峡游船和另一个街区。一天足够看完老城精华。' } },
       { q: { en: 'Which airport is better, IST or SAW?', zh: 'IST 和 SAW 哪个机场更好？' }, a: { en: 'Both are about an hour from the Old City. IST has more international flights; SAW is better if you stay on the Asian side.', zh: '两个机场距老城都约一小时。IST 国际航班更多；如果住在亚洲区，SAW 更方便。' } },
       { q: { en: 'Can tourists still visit Hagia Sophia?', zh: '游客还能参观圣索菲亚吗？' }, a: { en: 'Yes. It is a working mosque, so foreign visitors buy a ticket, enter by the visitors’ route to the upper galleries and avoid prayer times.', zh: '可以。它是正在使用的清真寺，外国游客需购票，沿游客通道前往楼上回廊参观，并避开礼拜时间。' } },
-      { q: { en: 'Do you have Mandarin-speaking guides in Istanbul?', zh: '伊斯坦布尔有中文导游吗？' }, a: { en: 'Yes. Mesut, our co-founder, is a licensed guide who guides in English and Mandarin.', zh: '有。我们的联合创始人 Mesut 是持证导游，可用中文和英文讲解。' } },
+      { q: { en: 'Do you have Mandarin-speaking guides in Istanbul?', zh: '伊斯坦布尔有中文导游吗？' }, a: { en: 'Yes. Our founders Mesut and Özlem and our WellXplore guides all guide in English and Mandarin.', zh: '有。我们的创始人 Mesut 和 Özlem 以及 WellXplore 的导游都能用中文和英文讲解。' } },
       { q: { en: 'Can I see Istanbul on a layover?', zh: '转机时能游览伊斯坦布尔吗？' }, a: { en: 'Yes, with at least 7 hours between flights and a visa or e-visa if your nationality needs one. We return you to the airport at least three hours before departure.', zh: '可以，前提是两班飞机之间至少7小时，且如您的国籍需要，持有签证或电子签证。我们保证在起飞前至少三小时送您回机场。' } },
     ],
   },

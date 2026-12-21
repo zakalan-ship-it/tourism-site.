@@ -405,8 +405,8 @@ export const activities: Activity[] = [
       zh: '聘请持证导游半天或全天，可选配车辆。',
     },
     description: {
-      en: 'Mesut or Özlem as your own guide, in English or Mandarin, for exactly the places you want to see. Perfect for photographers, families and repeat visitors.',
-      zh: '由 Mesut 或 Özlem 担任您的专属导游，中英文均可，只带您去想看的地方。非常适合摄影爱好者、家庭和回访游客。',
+      en: 'Your own licensed guide, in English or Mandarin, for exactly the places you want to see. Perfect for photographers, families and repeat visitors.',
+      zh: '由持证导游担任您的专属导游，中英文均可，只带您去想看的地方。非常适合摄影爱好者、家庭和回访游客。',
     },
     includes: ['privateGuide', { en: 'Optional private vehicle and driver', zh: '可选私人车辆及司机' }],
     meetingPoint: { en: 'Your hotel or any address in Istanbul', zh: '您的酒店或伊斯坦布尔任意地址' },
