@@ -58,14 +58,14 @@ existing page.
 | Field | Text |
 | --- | --- |
 | Existing EN | Text: "… We keep our groups small so that one of us can lead your trip in person." · Note: "Depending on your dates, Mesut or Özlem will guide you. In our busiest weeks a trusted licensed partner guide may lead a tour — we always tell you before you book." |
-| Proposed EN | Text: "… We keep our groups small and plan every trip ourselves." · Note: "In Istanbul, Mesut or Özlem will guide you personally whenever their schedule allows. If neither is available, one of our carefully selected WellXplore guides will accompany you, with the same standards of service, knowledge and personal attention. [We tell you who your guide is in your booking confirmation.]" |
+| Proposed EN | Text: "… We keep our groups small and plan every trip ourselves." · Note: "In Istanbul, Mesut or Özlem will guide you personally whenever their schedule allows. If neither is available, one of our carefully selected WellXplore guides will accompany you, with the same standards of service, knowledge and personal attention. We let you know the name of your guide the day before your tour." |
 | Existing ZH | 正文："……我们只接小团，这样每一次旅行都能由我们亲自带领。" · 说明："根据您的出行日期，由 Özlem 或 Mesut 亲自为您导游。旺季时可能由我们信赖的持证合作导游带团——我们一定会在预订前告知您。" |
-| Proposed ZH | 正文："……我们只接小团，每一段行程都由我们亲自策划。" · 说明："在伊斯坦布尔，只要时间允许，Özlem 或 Mesut 会亲自为您导游；如两位都无法出行，将由我们精心挑选的 WellXplore 团队导游陪同您，服务标准、专业水准和细致关怀始终如一。【导游姓名会在预订确认中告知您。】" |
+| Proposed ZH | 正文："……我们只接小团，每一段行程都由我们亲自策划。" · 说明："在伊斯坦布尔，只要时间允许，Özlem 或 Mesut 会亲自为您导游；如两位都无法出行，将由我们精心挑选的 WellXplore 团队导游陪同您，服务标准、专业水准和细致关怀始终如一。我们会在行程前一天告知您导游的姓名。" |
 | Reason | The founders' clarification; backup guides are WellXplore team guides, not partners "in busiest weeks". |
-| Verification | Languages confirmed (team guides speak Chinese, owner, 21 Dec 2026). Still DATA REQUIRED: team guides licensed? "exclusive" documented? When is the guest told (Doc 1 §3)? |
+| Verification | Confirmed by the owner (21 Dec 2026): team guides are all licensed and speak Chinese; wording "carefully selected" (not "exclusive"); guest is told the guide's name the day before the tour. |
 | Commercial impact | Keeps founder appeal; adds reliability. |
-| Operational impact | You must be able to tell guests their guide's name by the promised time. |
-| Status | NOT APPROVED · DATA REQUIRED |
+| Operational impact | Guide assignment must be final by the day before each tour, so the guest can be told that day. |
+| Status | NOT APPROVED |
 
 ## G-09 · "Why travel with us"
 
@@ -114,8 +114,8 @@ existing page.
 | Proposed EN | "We deliberately keep our numbers low, so that we can stay personally involved in every trip. In Istanbul, Mesut or Özlem guide whenever their schedule allows; if neither is available, one of our carefully selected WellXplore guides accompanies you, with the same standards. Outside Istanbul, licensed local partners we have chosen ourselves guide our tours." |
 | Existing ZH | "我们有意只接少量团队，这样根据您的出行日期，我们之中总有一人能亲自带您。旺季时可能由我们信赖的持证合作导游带团——我们一定会在预订前告知您。" |
 | Proposed ZH | "我们有意只接少量团队，以便亲自参与每一段行程。在伊斯坦布尔，只要时间允许，Özlem 或 Mesut 都会亲自带团；如两位无法出行，将由我们精心挑选的 WellXplore 团队导游陪同，服务标准始终如一。伊斯坦布尔以外，由我们亲自挑选的当地持证合作导游带领。" |
-| Verification | DATA REQUIRED (team guides). |
-| Status | NOT APPROVED · DATA REQUIRED |
+| Verification | Team guides: all licensed, Chinese-speaking, described as "carefully selected" (owner, 21 Dec 2026). |
+| Status | NOT APPROVED |
 
 ## G-13 · FAQ "Do you have Chinese-speaking guides?"
 
@@ -127,7 +127,7 @@ existing page.
 | Proposed ZH | "有。创始人 Mesut 和 Özlem 都能用中文和英语讲解，只要时间允许，伊斯坦布尔的行程都由他们亲自带领。如两位无法出行，将由同样会讲中文的 WellXplore 团队导游陪同。伊斯坦布尔以外，可按需安排会讲中文的合作导游，视导游档期而定。" |
 | Verification | Team guides speak Mandarin: **confirmed by the owner, 21 Dec 2026**. SUPPLIER: Chinese-speaking partner guides. |
 | Commercial impact | Critical for the Chinese market: the language promise is the main reason Chinese guests choose WellXplore. |
-| Status | NOT APPROVED · DATA REQUIRED |
+| Status | NOT APPROVED |
 
 ## G-14 · Guide bios (Mesut, Özlem)
 
@@ -162,7 +162,7 @@ existing page.
 | Reason | One string controls 30 pages; today it promises a founder on every date. |
 | Verification | DATA REQUIRED (Doc 1 §3). |
 | Operational impact | None, but must match how guides are actually assigned. |
-| Status | NOT APPROVED · DATA REQUIRED |
+| Status | NOT APPROVED |
 
 ## G-02 · Nine tours outside Istanbul that show the Istanbul line
 
@@ -189,7 +189,7 @@ antalya-turquoise-coast-5-days.
 | Proposed ZH | "专属持证导游，中英文讲解，约8小时——时间允许时由 Mesut 或 Özlem 亲自带领，否则由 WellXplore 团队导游带领" |
 | Verification | "In English or Chinese" holds for team guides too (confirmed by the owner, 21 Dec 2026). |
 | Commercial impact | Inclusion text becomes longer. Alternative: "Your private licensed WellXplore guide …" and rely on the guide line (G-01). |
-| Status | NOT APPROVED · DATA REQUIRED |
+| Status | NOT APPROVED |
 
 ## G-04 · Descriptions and itinerary sentences ("with Mesut or Özlem", about 30)
 

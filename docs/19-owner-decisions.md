@@ -12,10 +12,10 @@ subtitle: "Document 8 of 8 · Deliverables F and G · 21 December 2026 · Fill i
 
 | ID | Question | Options | Recommendation | Decision |
 | --- | --- | --- | --- | --- |
-| O-01 | Who are the WellXplore team guides? How many, and are they licensed professional guides? | List names / number | Required before G-01, G-08 and G-12 | |
-| O-02 | Can "exclusive" be documented (a written agreement, or working only for WellXplore)? | Keep "exclusive" / use "carefully selected" | Use "carefully selected" unless documented | |
+| O-01 | Are the WellXplore team guides licensed professional guides? | Yes / no | — | **Yes, all licensed (owner, 21 Dec 2026)** |
+| O-02 | "Exclusive" or "carefully selected"? | Keep "exclusive" / use "carefully selected" | — | **"Carefully selected" (owner, 21 Dec 2026)** |
 | O-03 | Do team guides guide in **Mandarin**? | Yes, all / some (who) / no | — | **Yes (owner, 21 Dec 2026)** |
-| O-04 | When is the guest told who their guide is? | Before booking / in the confirmation / X days before | In the written confirmation | |
+| O-04 | When is the guest told who their guide is? | Before booking / in the confirmation / X days before | — | **The day before the tour (owner, 21 Dec 2026)** |
 | O-05 | Who guides the day trips from Istanbul (Gallipoli, Bursa, Edirne, İznik, Sapanca, Şile, Princes' Islands)? | Founders / team / partner, per trip | Per trip | |
 | O-06 | Who guides each leg of the 9 tours outside Istanbul that show the founder line? | Per tour | Per tour | |
 | O-07 | Who delivers the 4 shared Istanbul experiences (Hagia Sophia walk, Topkapı & Cistern, food tour, Grand Bazaar)? | WellXplore guide / partner | — | |

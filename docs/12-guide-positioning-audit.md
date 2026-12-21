@@ -53,13 +53,13 @@ corrected first.
 
 # 3. Facts needed before any change (DATA REQUIRED)
 
-The proposed wording introduces a **new fact**: WellXplore has its own team of exclusive professional guides.
-Before it is published, please confirm:
+The proposed wording introduces a **new fact**: WellXplore has its own team of professional guides.
+Status of the facts needed before publication:
 
-1. **Who are the WellXplore team guides?** How many are there, and are all of them licensed professional tour guides (kokartlı / ruhsatlı)?
-2. **What does "exclusive" mean?** For example, do they work only for WellXplore, or under a written agreement? If it cannot be documented, we recommend leaving out the word "exclusive" ("carefully selected WellXplore guides").
+1. **Licensed?** ✔ **All team guides are licensed professional guides** (owner, 21 Dec 2026).
+2. **"Exclusive"?** ✔ **Use "carefully selected"**; the word "exclusive" is not used (owner, 21 Dec 2026).
 3. **Languages.** ✔ **Confirmed by the owner (21 Dec 2026): the team guides also guide in Chinese.** The English-and-Chinese promise on Istanbul tours therefore holds whoever guides.
-4. **Notice.** When will a guest learn who their guide is? The current text promises "we always tell you before you book". Options: before booking; in the written confirmation; or a set number of days before the tour.
+4. **Notice.** ✔ **The guest is told the guide's name the day before the tour** (owner, 21 Dec 2026). This replaces the current "we always tell you before you book".
 5. **Day trips from Istanbul.** Who guides Gallipoli, Bursa, Edirne, İznik, Sapanca/Kartepe, Şile/Ağva and the Princes' Islands: the founders, team guides or local partners?
 6. **The 9 tours outside Istanbul** (finding 4). Who guides each part?
 
