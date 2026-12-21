@@ -19,10 +19,6 @@ const perPersonTwo: L = {
   en: 'Price per person for two travelling together, with a shared room. Larger groups pay less per person; we confirm the price when you inquire.',
   zh: '价格按两人同行、同住一间房计算的每人价格。人数越多每人越便宜，咨询时确认价格。',
 };
-const localPartner: L = {
-  en: 'Guided by a licensed local partner guide at the destination; Mesut or Özlem can travel with you on request.',
-  zh: '由目的地当地持证合作导游带领；如需 Mesut 或 Özlem 全程陪同可另行安排。',
-};
 const longDrive: L = { en: 'A long day: about 2.5–3 hours’ drive each way in a comfortable private car.', zh: '行程较长：单程车程约2.5–3小时，乘坐舒适的私人专车。' };
 const caveHotel: L = { en: 'Cave hotel in Göreme or Uçhisar, or similar', zh: '格雷梅或乌奇希萨洞穴酒店或同级' };
 const istHotel: L = { en: 'Boutique hotel in Sultanahmet, or similar', zh: '苏丹艾哈迈德区精品酒店或同级' };
@@ -521,7 +517,6 @@ export const istanbulTours: Tour[] = [
     departures: year,
     image: 'ephesus-great-theatre-view',
     gallery: ['izmir', 'pamukkale'],
-    ledBy: localPartner,
     title: { en: 'Private Ephesus Day Trip from Istanbul by Plane — Flights Included', zh: '从伊斯坦布尔乘飞机 · 以弗所私人一日游（含机票）' },
     summary: {
       en: 'Fly to İzmir in the morning, walk the marble streets of Ephesus, visit the House of the Virgin Mary and fly back to Istanbul the same evening.',
@@ -564,7 +559,6 @@ export const istanbulTours: Tour[] = [
     departures: year,
     image: 'whirling-dervishes-konya',
     gallery: ['istanbul-mosque-dusk', 'spice-piles'],
-    ledBy: localPartner,
     title: { en: 'Private Konya Day Trip from Istanbul by Plane — Mevlana Museum & Whirling Dervishes', zh: '从伊斯坦布尔乘飞机 · 科尼亚私人一日游 · 梅夫拉纳博物馆与旋转舞' },
     summary: {
       en: 'Fly to Konya, city of Rumi: the Mevlana Museum, the Seljuk tile and stone museums, the Alaeddin Mosque and the famous etli ekmek for lunch.',
@@ -609,7 +603,6 @@ export const istanbulTours: Tour[] = [
     departures: { ...year, weekdays: [1, 3, 4, 5, 6] },
     image: 'cappadocia-balloons',
     gallery: ['istanbul-hagia-sophia', 'ephesus'],
-    ledBy: { en: 'In Istanbul, Mesut or Özlem depending on their availability, otherwise a licensed WellXplore guide; licensed local partner guides in Ephesus and Cappadocia.', zh: '伊斯坦布尔段视档期由 Mesut 或 Özlem 亲自带领，否则由 WellXplore 持证导游带领；以弗所和卡帕多奇亚段由当地持证合作导游带领。' },
     title: { en: '5 Day Istanbul, Ephesus & Cappadocia Private Tour — Flights Included', zh: '伊斯坦布尔、以弗所与卡帕多奇亚私人五日游（含机票）' },
     summary: {
       en: 'Türkiye’s top three in five days: Istanbul’s old city with your guide, a flight to Ephesus, a flight on to Cappadocia and a cave hotel.',
@@ -690,7 +683,6 @@ export const istanbulTours: Tour[] = [
     departures: { ...year, weekdays: [1, 2, 3, 7] },
     image: 'pamukkale',
     gallery: ['istanbul-blue-mosque', 'ephesus'],
-    ledBy: { en: 'In Istanbul, Mesut or Özlem depending on their availability, otherwise a licensed WellXplore guide; licensed local partner guides in Ephesus and Pamukkale.', zh: '伊斯坦布尔段视档期由 Mesut 或 Özlem 亲自带领，否则由 WellXplore 持证导游带领；以弗所和棉花堡段由当地持证合作导游带领。' },
     title: { en: '6 Day Istanbul, Ephesus & Pamukkale Private Tour — Flights Included', zh: '伊斯坦布尔、以弗所与棉花堡私人六日游（含机票）' },
     summary: {
       en: 'Two days in Istanbul with your guide, then fly to the Aegean for Ephesus, Şirince and the white terraces of Pamukkale.',

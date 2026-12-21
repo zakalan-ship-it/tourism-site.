@@ -12,10 +12,6 @@ const partner: L = {
   en: 'Run with our trusted licensed partner guides based in Cappadocia.',
   zh: '由我们信赖的卡帕多奇亚当地持证合作导游带领。',
 };
-const partnerFromIstanbul: L = {
-  en: 'Cappadocia days with our licensed partner guides; in Istanbul, Mesut or Özlem depending on their availability, otherwise a licensed WellXplore guide.',
-  zh: '卡帕多奇亚段由当地持证合作导游带领；伊斯坦布尔段视档期由 Mesut 或 Özlem 亲自带领，否则由 WellXplore 持证导游带领。',
-};
 const year = { from: '2026-12-08', to: '2027-12-31' };
 
 const flightsIncl: L = { en: 'Domestic flights in economy class, with checked bag', zh: '国内段经济舱机票（含托运行李）' };
@@ -276,7 +272,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'cappadocia-balloons',
     gallery: ['goreme', 'cappadocia'],
-    ledBy: partner,
     title: {
       en: 'Private Cappadocia Day Trip from Istanbul by Plane — Flights Included',
       zh: '从伊斯坦布尔乘飞机 · 卡帕多奇亚私人一日游（含机票）',
@@ -321,7 +316,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'cappadocia-balloons',
     gallery: ['goreme', 'cappadocia'],
-    ledBy: partner,
     title: {
       en: '2 Day Cappadocia Tour from Istanbul by Plane — Small Group, Optional Balloon Flight',
       zh: '从伊斯坦布尔乘飞机 · 卡帕多奇亚两日游 · 小团（可选热气球）',
@@ -376,7 +370,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'cappadocia-balloon-couple',
     gallery: ['goreme', 'cap-rose-valley'],
-    ledBy: partner,
     title: {
       en: '2 Day Private Cappadocia Tour from Istanbul by Plane — Optional Balloon Flight',
       zh: '从伊斯坦布尔乘飞机 · 卡帕多奇亚私人两日游（可选热气球）',
@@ -430,7 +423,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'cappadocia-group-balloons-walk',
     gallery: ['cappadocia-balloons', 'cap-rose-valley'],
-    ledBy: partner,
     title: {
       en: '3 Day Cappadocia Tour from Istanbul by Plane — Small Group, Optional Balloon Flight',
       zh: '从伊斯坦布尔乘飞机 · 卡帕多奇亚三日游 · 小团（可选热气球）',
@@ -492,7 +484,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'cap-rose-valley',
     gallery: ['cap-balloon-basket', 'goreme'],
-    ledBy: partner,
     title: {
       en: '3 Day Private Cappadocia Tour from Istanbul by Plane — Cave Hotel & Optional Balloon Flight',
       zh: '从伊斯坦布尔乘飞机 · 卡帕多奇亚私人三日游 · 洞穴酒店（可选热气球）',
@@ -554,7 +545,6 @@ export const cappadociaTours: Tour[] = [
     departures: { ...year, weekdays: [1, 3, 4, 5, 6] },
     image: 'istanbul-hagia-sophia',
     gallery: ['cappadocia-balloons', 'goreme'],
-    ledBy: partnerFromIstanbul,
     title: {
       en: '4 Day Istanbul & Cappadocia Private Tour — Flights Included',
       zh: '伊斯坦布尔与卡帕多奇亚私人四日游（含机票）',
@@ -564,8 +554,8 @@ export const cappadociaTours: Tour[] = [
       zh: '由导游带您游伊斯坦布尔老城，然后飞往卡帕多奇亚，两天游览山谷、地下城并入住洞穴酒店。',
     },
     overview: {
-      en: 'Türkiye’s two favourites in four days. In Istanbul you have a private guide in English or Chinese; in Cappadocia a licensed local partner guide and private car take over. Hotels, flights and transfers are all arranged.',
-      zh: '四天游览土耳其最受欢迎的两个目的地。伊斯坦布尔由专属导游陪同（中文或英语）；卡帕多奇亚由当地持证合作导游和私人专车接待。酒店、机票和接送全部安排妥当。',
+      en: 'Türkiye’s two favourites in four days. In Istanbul and Cappadocia you have a private licensed guide in English or Chinese, with a private car in Cappadocia. Hotels, flights and transfers are all arranged.',
+      zh: '四天游览土耳其最受欢迎的两个目的地。伊斯坦布尔和卡帕多奇亚均由专属持证导游陪同（中文或英语），卡帕多奇亚另配私人专车。酒店、机票和接送全部安排妥当。',
     },
     highlights: [
       { en: 'Hagia Sophia, the Blue Mosque, Topkapı and the Grand Bazaar', zh: '圣索菲亚、蓝色清真寺、托普卡帕宫和大巴扎' },
@@ -628,7 +618,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'ephesus',
     gallery: ['cappadocia-balloons', 'goreme'],
-    ledBy: partner,
     title: {
       en: '3 Day Cappadocia & Ephesus Private Tour from Istanbul by Plane',
       zh: '从伊斯坦布尔乘飞机 · 卡帕多奇亚与以弗所私人三日游',
@@ -694,7 +683,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'pamukkale-travertine-pools-valley',
     gallery: ['cappadocia-balloons', 'ephesus'],
-    ledBy: partner,
     title: {
       en: '4 Day Cappadocia, Ephesus & Pamukkale Private Tour from Istanbul by Plane',
       zh: '从伊斯坦布尔乘飞机 · 卡帕多奇亚、以弗所与棉花堡私人四日游',
@@ -769,7 +757,6 @@ export const cappadociaTours: Tour[] = [
     departures: { from: '2026-12-15', to: '2027-03-31' },
     image: 'erciyes-ski',
     gallery: ['cappadocia-balloons', 'goreme'],
-    ledBy: partner,
     title: {
       en: '3 Day Cappadocia & Mt Erciyes Ski Tour from Istanbul — Flights Included',
       zh: '从伊斯坦布尔出发 · 卡帕多奇亚与埃尔吉耶斯山滑雪三日游（含机票）',
@@ -839,7 +826,6 @@ export const cappadociaTours: Tour[] = [
     departures: year,
     image: 'ephesus',
     gallery: ['pamukkale', 'cappadocia'],
-    ledBy: partner,
     title: {
       en: '3 Day Ephesus & Pamukkale Private Tour from Cappadocia by Plane',
       zh: '从卡帕多奇亚乘飞机 · 以弗所与棉花堡私人三日游',

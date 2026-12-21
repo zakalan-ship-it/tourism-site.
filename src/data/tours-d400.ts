@@ -390,10 +390,6 @@ export const turkeyD400Tours: Tour[] = [
     departures: year,
     image: 'd400-kaputas',
     gallery: ['istanbul-skyline', 'cappadocia-balloons', 'pamukkale', 'kas-beach'],
-    ledBy: {
-      en: 'Istanbul: Mesut or Özlem depending on their availability, otherwise a licensed WellXplore guide; Cappadocia, Pamukkale and the D400 with our licensed partner guides.',
-      zh: '伊斯坦布尔视档期由 Mesut 或 Özlem 亲自带领，否则由 WellXplore 持证导游带领；卡帕多奇亚、棉花堡和D400由我们的持证合作导游带领。',
-    },
     title: {
       en: 'Türkiye in 8 Days: Istanbul, Cappadocia, Pamukkale & the D400 Coastal Road',
       zh: '土耳其8天私人游：伊斯坦布尔、卡帕多奇亚、棉花堡与D400最美海岸公路',
@@ -445,10 +441,6 @@ export const turkeyD400Tours: Tour[] = [
     departures: year,
     image: 'd400-kaputas-bay',
     gallery: ['istanbul-skyline', 'cappadocia-balloons', 'ephesus', 'pamukkale', 'kekova'],
-    ledBy: {
-      en: 'Istanbul: Mesut or Özlem depending on their availability, otherwise a licensed WellXplore guide; the rest of the country with our licensed partner guides.',
-      zh: '伊斯坦布尔视档期由 Mesut 或 Özlem 亲自带领，否则由 WellXplore 持证导游带领；其他地区由我们的持证合作导游带领。',
-    },
     title: {
       en: 'Grand Türkiye 12 Days with the D400: Istanbul, Cappadocia, Ephesus, Pamukkale, Kaş & Antalya',
       zh: '土耳其12天全景私人游（含D400）：伊斯坦布尔、卡帕多奇亚、以弗所、棉花堡、卡什与安塔利亚',
