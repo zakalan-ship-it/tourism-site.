@@ -157,6 +157,58 @@ export const moreArticles: Article[] = [
     related: ['tours/istanbul-cappadocia-6-days', 'tours/istanbul-ephesus-cappadocia-5-days-private', 'tours/aegean-history-7-days', 'tours/grand-turkiye-11-days'],
   },
   {
+    slug: 'is-turkey-safe-to-travel',
+    destination: 'turkiye',
+    image: 'istanbul-tram',
+    ...d,
+    title: { en: 'Is Türkiye Safe to Travel? Practical Safety Tips', zh: '去土耳其旅游安全吗？实用安全贴士' },
+    metaTitle: { en: 'Is Turkey Safe to Travel? Tips from Local Guides', zh: '土耳其旅游安全吗？当地导游的实用建议' },
+    description: {
+      en: 'Is Türkiye safe for tourists? Practical advice from licensed local guides on Istanbul and Cappadocia, common scams, taxis, women travelling, earthquakes and emergency numbers.',
+      zh: '土耳其对游客安全吗？当地持证导游分享伊斯坦布尔和卡帕多奇亚的安全建议、常见骗局、出租车、女性出行、地震常识和紧急电话。',
+    },
+    lead: {
+      en: 'Türkiye’s main tourist areas — Istanbul, Cappadocia, Ephesus, Pamukkale and the Antalya coast — welcome millions of visitors every year, and most trips go smoothly. As in any big destination, the usual risks are pickpocketing in crowds, taxi overcharging and tourist scams. Before you travel, always check your own government’s official travel advice, which also covers areas to avoid.',
+      zh: '土耳其的主要旅游地区——伊斯坦布尔、卡帕多奇亚、以弗所、棉花堡和安塔利亚海岸——每年接待数以百万计的游客，绝大多数行程都很顺利。和其他热门目的地一样，常见风险是人群中的扒窃、出租车多收费和针对游客的骗局。出行前请务必查看本国政府发布的官方旅行建议，其中也会说明需要避开的地区。',
+    },
+    sections: [
+      {
+        h: { en: 'Common scams and how to avoid them', zh: '常见骗局及防范方法' },
+        ordered: true,
+        items: [
+          { name: { en: 'Taxi overcharging', zh: '出租车多收费' }, text: { en: 'Make sure the meter is on, use a taxi app or book a transfer in advance, and keep small notes for the fare.', zh: '确认打表计价，使用打车软件或提前预约接送，准备好零钱付车费。' } },
+          { name: { en: 'The friendly bar invitation', zh: '“热情”邀请去酒吧' }, text: { en: 'Be careful if a stranger invites you to a bar or club, especially around Taksim — the bill can be huge. Choose places yourself.', zh: '如果陌生人邀请您去酒吧或夜店，尤其在塔克西姆一带，要格外小心——账单可能高得离谱。请自己选择去处。' } },
+          { name: { en: 'The dropped shoe brush', zh: '掉落的擦鞋刷' }, text: { en: 'A shoe shiner drops his brush, you pick it up, and he offers a “free” shine — then asks for money. Just walk on.', zh: '擦鞋匠故意掉下刷子，您帮忙捡起后，他会提出“免费”擦鞋，然后向您要钱。直接走开即可。' } },
+          { name: { en: 'Unofficial guides', zh: '非正规导游' }, text: { en: 'People who approach you at the big sights offering to “show you around” are often not licensed. Licensed guides carry an official badge.', zh: '在大景点主动上前提出“带您参观”的人往往没有执照。持证导游都佩戴官方导游证。' } },
+          { name: { en: 'Currency confusion', zh: '货币混淆' }, text: { en: 'Check prices are in Turkish lira, count your change, and pay by card where possible.', zh: '确认价格以土耳其里拉计算，核对找零，尽量刷卡支付。' } },
+        ],
+      },
+      {
+        h: { en: 'Everyday safety tips', zh: '日常安全建议' },
+        items: [
+          { name: { en: 'Crowds', zh: '人多的地方' }, text: { en: 'Keep bags closed and phones in front pockets in bazaars, trams and ferries.', zh: '在巴扎、电车和轮渡上，拉好包，手机放在前面的口袋里。' } },
+          { name: { en: 'Traffic', zh: '交通' }, text: { en: 'Cars do not always stop at crossings — cross carefully.', zh: '车辆在人行横道前不一定会停车，过马路要小心。' } },
+          { name: { en: 'Women travelling', zh: '女性出行' }, text: { en: 'Many women travel in Türkiye on their own. Dress a little more modestly outside the big cities and beach resorts, and ignore unwanted attention.', zh: '很多女性独自在土耳其旅行。在大城市和海滨度假区以外，着装稍微保守一些；遇到骚扰直接不予理会。' } },
+          { name: { en: 'Earthquakes', zh: '地震' }, text: { en: 'Türkiye is in an earthquake zone. Note your hotel’s emergency exits and follow the instructions of local authorities if anything happens.', zh: '土耳其位于地震带。请留意酒店的紧急出口，如遇情况请听从当地政府的指示。' } },
+          { name: { en: 'Water and food', zh: '饮水与饮食' }, text: { en: 'Drink bottled water and choose busy restaurants.', zh: '饮用瓶装水，选择客流多的餐厅。' } },
+        ],
+      },
+      {
+        h: { en: 'Emergency numbers', zh: '紧急电话' },
+        p: [{
+          en: 'The general emergency number in Türkiye is 112 (ambulance, police and fire). Save your hotel’s phone number and your embassy’s contact details before you travel. Travelling with WellXplore, you can reach our team on WhatsApp or WeChat throughout your trip.',
+          zh: '土耳其的统一紧急电话是 112（急救、报警和火警）。出行前请保存酒店电话和本国使领馆的联系方式。通过 WellXplore 出行，整个行程中都可以通过 WhatsApp 或微信联系我们的团队。',
+        }],
+      },
+    ],
+    faq: [
+      { q: { en: 'Is Istanbul safe for tourists?', zh: '伊斯坦布尔对游客安全吗？' }, a: { en: 'The main tourist areas of Istanbul are busy and well policed. The most common problems are pickpocketing, taxi overcharging and bar scams, which you can avoid with the tips above.', zh: '伊斯坦布尔的主要旅游区人流密集，警力充足。最常见的问题是扒窃、出租车多收费和酒吧骗局，按照上述建议可以避免。' } },
+      { q: { en: 'Is Cappadocia safe?', zh: '卡帕多奇亚安全吗？' }, a: { en: 'Cappadocia is a quiet, rural area popular with families and couples. Balloon flights only go ahead when the civil aviation authority approves the weather each morning.', zh: '卡帕多奇亚是一个宁静的乡村地区，深受家庭和情侣游客欢迎。热气球只有在民航局每天早晨批准天气条件后才会起飞。' } },
+      { q: { en: 'Where should I check official travel advice?', zh: '在哪里查看官方旅行建议？' }, a: { en: 'Check your own government’s travel advice for Türkiye before you book and again before you leave — for example your foreign ministry’s website.', zh: '预订前和出发前，请查看本国政府发布的土耳其旅行建议，例如外交部网站。' } },
+    ],
+    related: ['tours/istanbul-2-day-private-guide', 'tours/istanbul-cappadocia-6-days', 'activities/private-guide-istanbul'],
+  },
+  {
     slug: 'turkey-travel-tips-for-chinese-visitors',
     destination: 'turkiye',
     image: 'istanbul-galata',
