@@ -99,3 +99,14 @@ The 34 questions in the Balloon Supplier Verification Checklist and the TR/EN co
 3. Child seats: available on every vehicle? Free?
 4. Night and 24/7 availability, as currently advertised.
 5. Tolls and parking included, as advertised.
+
+---
+
+## Decisions recorded 21 December 2026 — cancellation policy approved for the development site
+
+- **Tours, private tours, experiences, transfers:** free cancellation up to 48 hours before the start; later cancellations and no-shows not refunded.
+- **Balloon flights:** free cancellation up to 48 hours before the flight; full refund if the flight is cancelled because of the weather. The VERIFY-BALLOON-REFUND flags were removed.
+- **Multi-day packages:** the deposit shown in the offer is non-refundable for cancellations less than 30 days and at least 48 hours before departure. A cancellation 30 days or more before departure gets a full refund, as the Package Tour Contracts Regulation (Arts. 16 and 18) requires. Under 48 hours or no-show: no refund.
+- **Date changes:** free up to 48 hours before the start, subject to availability.
+- **Refunds:** paid within 14 days, by the original payment method.
+- The policy is live on the development site only (`cancellationApproved = true`); wellxplore.com is not live. The photo-tour rain promise (VERIFY-PROMISE) is unchanged.

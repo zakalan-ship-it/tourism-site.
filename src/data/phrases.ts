@@ -67,7 +67,6 @@ export const phrases: Record<string, L> = {
   dressCode: { en: 'Shoulders and knees must be covered in mosques; women need a headscarf.', zh: '进入清真寺须遮盖肩膀和膝盖，女士需佩戴头巾。' },
   mosqueClosures: { en: 'Mosques close to visitors during prayer times and Friday midday prayers.', zh: '礼拜时间及周五午间聚礼期间，清真寺不对游客开放。' },
   walking: { en: 'Comfortable walking shoes are recommended — ancient sites have uneven ground.', zh: '建议穿舒适的步行鞋——古迹地面不平。' },
-  // VERIFY-BALLOON-REFUND: refund/rebooking promise not yet confirmed with balloon suppliers. Do not copy or extend; see docs/05-cancellation-policy-draft.md.
   balloonWeather: { en: 'Balloon flights depend on weather and are confirmed the evening before; if cancelled, you receive a full refund.', zh: '热气球飞行视天气而定，于前一晚确认；如取消将全额退款。' },
   childrenPolicy: { en: 'Children under 2 travel free; ages 2–11 receive a discount when sharing with two adults.', zh: '2岁以下儿童免费；2–11岁儿童与两名成人同住可享优惠。' },
   minAge: { en: 'Minimum age 12; participants must be in good health.', zh: '最低年龄12岁；参与者须身体健康。' },

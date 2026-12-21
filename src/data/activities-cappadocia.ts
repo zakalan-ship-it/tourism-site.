@@ -26,7 +26,6 @@ export const cappadociaActivities: Activity[] = [
     includes: ['hotelPickup', 'flightCertificate', 'insurance', { en: 'Breakfast at the launch site', zh: '起飞点早餐' }],
     meetingPoint: sunrisePickup,
     goodToKnow: [
-      // VERIFY-BALLOON-REFUND: refund/rebooking promise not yet confirmed with balloon suppliers. Do not copy or extend; see docs/05-cancellation-policy-draft.md.
       { en: 'Flights depend on the weather and are confirmed the evening before. Cancelled flights are fully refunded.', zh: '飞行视天气而定，于前一晚确认。航班取消将全额退款。' },
       { en: 'Not suitable for children under 6 or during pregnancy.', zh: '不适合6岁以下儿童或孕妇。' },
     ],
@@ -50,7 +49,6 @@ export const cappadociaActivities: Activity[] = [
     meetingPoint: sunrisePickup,
     goodToKnow: [
       { en: 'Book early: private baskets are limited, especially from April to October.', zh: '请尽早预订：专属吊篮数量有限，4–10月尤其紧俏。' },
-      // VERIFY-BALLOON-REFUND: refund/rebooking promise not yet confirmed with balloon suppliers. Do not copy or extend; see docs/05-cancellation-policy-draft.md.
       { en: 'Flights depend on the weather and are confirmed the evening before. Cancelled flights are fully refunded.', zh: '飞行视天气而定，于前一晚确认。航班取消将全额退款。' },
     ],
   },

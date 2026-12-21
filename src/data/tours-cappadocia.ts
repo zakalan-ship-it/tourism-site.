@@ -889,7 +889,6 @@ export const cappadociaTours: Tour[] = [
       zh: '一天体验卡帕多奇亚精华：日出热气球、早餐，随后参加小团红线游，含午餐和门票。',
     },
     overview: {
-      // VERIFY-BALLOON-REFUND: refund/rebooking promise not yet confirmed with balloon suppliers. Do not copy or extend; see docs/05-cancellation-policy-draft.md.
       en: 'One booking for the two things everyone comes to Cappadocia for. After your flight you have time for breakfast at the hotel before the Red Tour picks you up. If the balloons cannot fly, you receive a full refund for the flight and still enjoy the tour.',
       zh: '一次预订，搞定来卡帕多奇亚必做的两件事。飞行结束后有时间回酒店吃早餐，然后红线游接您出发。如热气球停飞，飞行费用全额退款，一日游照常进行。',
     },
